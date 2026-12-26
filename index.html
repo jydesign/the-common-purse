@@ -8,7 +8,7 @@
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) 350px;overflow:hidden}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 Figtree,system-ui,sans-serif;display:grid;grid-template:auto auto auto minmax(0,1fr)/minmax(0,1fr) 350px;overflow:hidden}
 header{grid-column:1/-1;display:flex;gap:8px 28px;align-items:end;padding:18px 20px 10px;flex-wrap:wrap}
 h1{font-size:clamp(25px,3.1vw,40px);line-height:1.05;font-weight:800;letter-spacing:-.02em;margin:0;text-wrap:balance}
 header p{margin:4px 0 0;color:var(--mute);font-size:15px}
@@ -25,8 +25,7 @@ main{position:relative;display:flex;flex-direction:column;overflow:hidden}
 #stage{position:relative;flex:1;min-height:0;overflow:hidden}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
 canvas.hit{cursor:pointer}
-.modes{position:absolute;left:20px;top:14px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;pointer-events:none}
-.modes>*{pointer-events:auto}
+.modes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:4px 20px 8px}
 .seg{display:flex;background:var(--soft);border-radius:22px;padding:3px}
 .seg button{min-height:38px;padding:0 15px;border-radius:19px;font-weight:600;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -39,10 +38,10 @@ canvas.hit{cursor:pointer}
 select{font:inherit;font-size:15px;font-weight:600;min-height:38px;border:0;border-radius:19px;padding:0 8px;background:var(--soft);color:var(--ink);max-width:170px}
 .cmp{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;background:var(--bg);border-radius:22px;padding:0 6px 0 12px}
 #lab{position:absolute;inset:0;background:var(--bg);overflow-y:auto;display:flex;flex-direction:column;padding:14px 20px 18px;z-index:2}
-#lab .bar{display:flex;flex-wrap:wrap;gap:8px 14px}#cols{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 10px;align-content:center;padding:20px 0 12px;text-align:center}
+#cols{flex:1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px 10px;align-content:center;padding:20px 0 12px;text-align:center}
 #cols .ball{display:flex;flex-direction:column;align-items:center;justify-content:flex-end}#cols .disc{border-radius:50%;background:#257de0;color:#fff;display:grid;place-items:center;font-weight:800;transition:width .8s,height .8s}#cols .over{font-weight:800;font-size:15px;margin-bottom:4px}
 #cols h4{margin:8px 0 0;font-size:16px;line-height:1.2}#cols small{display:block;font-size:13px;line-height:1.3;color:var(--mute)}#cols .part{height:12px;border-radius:6px;overflow:hidden;background:var(--line);margin:9px 4px 5px}#cols .part i{display:block;height:100%;background:var(--ink)}
-#own{position:absolute;inset:0;background:var(--bg);overflow-y:auto;display:flex;flex-direction:column;padding:14px 20px 10px;z-index:2}#own .bar{display:flex;flex-wrap:wrap;gap:8px 14px}
+#own{position:absolute;inset:0;background:var(--bg);overflow-y:auto;display:flex;flex-direction:column;padding:14px 20px 10px;z-index:2}
 #gc{flex:1 0 auto;display:grid;gap:12px 10px;padding:12px 0 8px;align-content:center}#gc button{display:block;padding:4px 4px 10px;border-radius:18px;text-align:center}#gc button:hover{background:var(--soft)}#gc button[aria-pressed=true]{background:var(--soft)}
 #gc svg{display:block;width:100%;overflow:visible}#gc circle{transition:cx .7s,cy .7s,r .7s}#gc text{font-weight:800;text-anchor:middle}#gc .drag circle{transition:none}#gc h4{margin:4px 0 2px;font-size:17px;line-height:1.2}#gc small{display:block;font-size:14px;line-height:1.35;color:var(--mute)}
 #ownkey{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute)}#ownkey span{display:inline-flex;align-items:center;gap:6px}#ownkey svg,.keyed svg.ic{width:22px;height:22px;flex:none}
@@ -52,7 +51,7 @@ ul.quad li{display:grid;grid-template-columns:minmax(0,1fr) repeat(var(--n),50px
 #labkey{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;color:var(--mute)}#labkey span{display:inline-flex;align-items:center;gap:7px}#labkey i{width:22px;height:12px;border-radius:6px}
 .tag{flex:none;display:inline-flex;align-items:center;min-height:32px;padding:0 13px;border-radius:16px;background:#f2a600;color:#1f1500;font-weight:600;font-size:15px}.note{font-size:15px;color:var(--mute);align-self:center;flex:0 1 auto}
 aside ol{margin:6px 0;padding-left:20px;font-size:15px}aside ol li{margin:7px 0}ul.duo li{display:grid;grid-template-columns:minmax(0,1fr) 78px 78px}ul.duo b{text-align:right;margin:0}
-@media(max-width:820px){#lab{padding:8px 12px 12px}#cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;padding:14px 0}#cols h4{font-size:15px}#cols h4+small{display:none}.note{flex:none;white-space:nowrap}}@media(max-width:820px){#own{padding:8px 12px 10px}#gc h4{font-size:16px}#otime{position:sticky;bottom:-10px;background:var(--bg);padding:6px 0}#on{display:none}.bar .seg,.modes #by{max-width:100%}.bar .seg button,#by button{padding:0 11px;font-size:14px}}@media(prefers-reduced-motion:reduce){#gc circle{transition:none}#cols .disc{transition:none}}
+@media(max-width:820px){#lab{padding:8px 12px 12px}#cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 8px;padding:14px 0}#cols h4{font-size:15px}#cols h4+small{display:none}.note{flex:none;white-space:nowrap}}@media(max-width:820px){#own{padding:8px 12px 10px}#gc h4{font-size:16px}#otime{position:sticky;bottom:-10px;background:var(--bg);padding:6px 0}#on{display:none}.modes .seg{max-width:100%}#by button{padding:0 11px;font-size:14px}}@media(prefers-reduced-motion:reduce){#gc circle{transition:none}#cols .disc{transition:none}}
 [hidden]{display:none!important}.nw{display:none}@media(max-width:820px){.nw{display:inline}}#kc{display:flex;flex-wrap:wrap;align-items:center;gap:0 5px;color:var(--ink)}#kc u{width:14px;height:14px;border-radius:50%;flex:none;margin-left:8px}#kc u:first-child{margin-left:0}#kc u.o{border:1.5px dashed var(--ink)}
 #time{flex:none;border-top:1px solid var(--line);display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:4px 16px;align-items:center;padding:10px 20px 8px}
 #play{width:52px;height:52px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center}#play svg{width:22px;height:22px;fill:currentColor}
@@ -81,31 +80,31 @@ details{margin-top:20px;font-size:14px;color:var(--mute)}summary{cursor:pointer;
 details p{font-size:14px}a{color:inherit}
 #tip{position:fixed;left:0;top:0;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:10px;padding:8px 12px;font-size:14px;line-height:1.3;max-width:260px;opacity:0;z-index:5}
 #tip b{display:block;font-size:17px}
-@media(max-width:820px){body{grid-template:auto auto minmax(420px,64%) minmax(0,1fr)/minmax(0,1fr)}
-aside{border-left:0;border-top:1px solid var(--line);padding:12px 16px 28px}header{padding:12px 16px 6px}nav{padding:2px 16px 6px}.find{flex:1 1 100%;margin:0;gap:8px}#flow button{padding:0 11px;font-size:15px}.find input{padding:0 12px}.modes{left:12px;top:8px;gap:4px 8px}.key{left:8px;bottom:8px}.zoom{right:10px;bottom:8px}.big{font-size:36px}.vote,.cmp{font-size:14px;padding:0 8px;min-height:36px}.seg button{min-height:34px;padding:0 11px;font-size:14px}select{font-size:16px;max-width:140px;min-height:34px}#time{padding:6px 12px 2px;gap:0 10px}#yr{font-size:28px;min-width:64px}#play{width:44px;height:44px}.track{height:66px}#y,#y::-webkit-slider-runnable-track,#y::-webkit-slider-thumb{height:32px}#wt,.w{display:none}#kc{order:2;padding-bottom:6px}.key{font-size:13px}.zoom button{width:38px;height:38px}}
+@media(max-width:820px){body{grid-template:auto auto auto minmax(300px,48%) minmax(0,1fr)/minmax(0,1fr)}
+aside{border-left:0;border-top:1px solid var(--line);padding:12px 16px 28px}header{padding:12px 16px 6px}nav{padding:2px 16px 6px}.find{flex:1 1 100%;margin:0;gap:8px}#flow button{padding:0 11px;font-size:15px}.find input{padding:0 12px}.modes{padding:2px 12px 4px;gap:4px 8px}.key{left:8px;bottom:8px}.zoom{right:10px;bottom:8px}.big{font-size:36px}.vote,.cmp{font-size:14px;padding:0 8px;min-height:36px}.seg button{min-height:34px;padding:0 11px;font-size:14px}select{font-size:16px;max-width:140px;min-height:34px}#time{padding:6px 12px 2px;gap:0 10px}#yr{font-size:28px;min-width:64px}#play{width:44px;height:44px}.track{height:66px}#y,#y::-webkit-slider-runnable-track,#y::-webkit-slider-thumb{height:32px}#wt,.w{display:none}#kc{order:2;padding-bottom:6px}.key{font-size:13px}.zoom button{width:38px;height:38px}}
 @media(max-width:820px) and (max-height:900px){header p{display:none}}
 </style></head><body>
 <header><div><h1 id="title">Where the 2027 federal budget goes</h1><p id="sub"></p></div>
 <div class="find"><div class="seg" id="flow" role="group" aria-label="Which side of the budget"><button id="fo" aria-pressed="true">Money out</button><button id="fi" aria-pressed="false">Money in</button></div><input type="search" id="q" placeholder="Find a program, like Pell" aria-label="Find a program"></div></header>
-<nav id="tabs" aria-label="Topics"></nav>
-<main><div id="stage"><canvas id="c" role="img" aria-label="Circles sized by federal dollars. The list beside the map holds the same figures."></canvas>
-<div class="modes"><div class="seg" id="vw" role="group" aria-label="View"><button id="mg" aria-pressed="true">Grouped</button><button id="ma" aria-pressed="false">Every circle</button></div>
-<div class="seg" id="by" role="group" aria-label="Group money in" hidden><button id="bs" aria-pressed="true">By source</button><button id="bw" aria-pressed="false">By who pays</button><button id="bx" aria-pressed="false"><span class="w">What counts as income</span><span class="nw">What counts</span></button><button id="bo" aria-pressed="false"><span class="w">What wealth is made of</span><span class="nw">Wealth</span></button></div>
+<div class="modes" role="group" aria-label="Choose a view"><div class="seg" id="by" role="group" aria-label="Group money in" hidden><button id="bs" aria-pressed="true">By source</button><button id="bw" aria-pressed="false">By who pays</button><button id="bx" aria-pressed="false"><span class="w">What counts as income</span><span class="nw">What counts</span></button><button id="bo" aria-pressed="false"><span class="w">What wealth is made of</span><span class="nw">Wealth</span></button></div>
+<div class="seg" id="lt" hidden role="group" aria-label="What the tax is measured against"><button id="lr" aria-pressed="true">Reported income</button><button id="lg" aria-pressed="false">All gains, sold or not</button></div>
+<div class="seg" id="oby" hidden role="group" aria-label="Group households"><button data-k="wealth">By wealth</button><button data-k="race"><span class="w">By race and ethnicity</span><span class="nw">By race</span></button><button data-k="sex">Women and men</button></div>
+<div class="seg" id="om" hidden role="group" aria-label="What the circles show"><button data-k="per">Per $100 owned</button><button data-k="avg">True size</button><button data-k="debt">Debt up close</button></div>
+<div class="seg" id="vw" role="group" aria-label="View"><button id="mg" aria-pressed="true">Grouped</button><button id="ma" aria-pressed="false">Every circle</button></div>
 <label class="vote"><input type="checkbox" id="vote"><span><span class="w">Only what Congress votes on yearly</span><span class="nw">Yearly vote only</span></span></label>
 <div class="seg" id="sp" role="group" aria-label="Arrange the yearly vote" hidden><button id="s0" aria-pressed="true">By topic</button><button id="s1" aria-pressed="false">Defense and the rest</button></div>
 <div class="seg" id="ms" role="group" aria-label="What the circles show" hidden><button id="mi" aria-pressed="false">Income</button><button id="mt" aria-pressed="true">Taxes paid</button><button id="ml" aria-pressed="false">Left after taxes and aid</button></div>
 <label class="cmp"><span>Compare<span class="w"> with</span></span> <select id="cmp"><option value="">nothing</option><option value="1">the year before</option><option value="10">10 years before</option><optgroup label="A set year" id="cy"></optgroup></select></label></div>
+<nav id="tabs" aria-label="Topics"></nav>
+<main><div id="stage"><canvas id="c" role="img" aria-label="Circles sized by federal dollars. The list beside the map holds the same figures."></canvas>
 <div class="key"><i id="ki"></i><span id="kt"></span></div>
 <div class="zoom"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="zf" aria-label="Show the whole budget"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div></div>
 <div id="time"><button id="play" aria-label="Play through the years"></button><div><div id="yr">2027</div><div id="ys"></div></div>
 <div class="track"><svg id="tr" aria-hidden="true"></svg><input type="range" id="y" min="1976" max="2027" step="1" value="2027" aria-label="Budget year"></div>
 <div class="what"><span id="kc" hidden></span><span id="wt"></span><label id="al"><input type="checkbox" id="adj" checked>Adjust for inflation</label></div></div>
-<section id="lab" aria-label="What counts as income, experimental" hidden><div class="bar"><div class="seg" role="group" aria-label="Group money in"><button id="ls" aria-pressed="false">By source</button><button id="lw" aria-pressed="false">By who pays</button><button aria-pressed="true"><span class="w">What counts as income</span><span class="nw">What counts</span></button><button id="lo" aria-pressed="false"><span class="w">What wealth is made of</span><span class="nw">Wealth</span></button></div>
-<div class="seg" role="group" aria-label="What the tax is measured against"><button id="lr" aria-pressed="true">Reported income</button><button id="lg" aria-pressed="false">All gains, sold or not</button></div></div>
+<section id="lab" aria-label="What counts as income, experimental" hidden>
 <div id="cols"></div><div id="labkey"><span><i style="background:var(--ink)"></i>gains that counted as income</span><span><i style="background:var(--line)"></i>gains not sold, so not taxed</span></div></section>
-<section id="own" aria-label="What wealth is made of" hidden><div class="bar"><div class="seg" role="group" aria-label="Group money in"><button id="os" aria-pressed="false">By source</button><button id="ow" aria-pressed="false">By who pays</button><button id="ox" aria-pressed="false"><span class="w">What counts as income</span><span class="nw">What counts</span></button><button aria-pressed="true"><span class="w">What wealth is made of</span><span class="nw">Wealth</span></button></div>
-<div class="seg" id="oby" role="group" aria-label="Group households"><button data-k="wealth">By wealth</button><button data-k="race"><span class="w">By race and ethnicity</span><span class="nw">By race</span></button><button data-k="sex">Women and men</button></div>
-<div class="seg" id="om" role="group" aria-label="What the circles show"><button data-k="per">Per $100 owned</button><button data-k="avg">True size</button><button data-k="debt">Debt up close</button></div></div>
+<section id="own" aria-label="What wealth is made of" hidden>
 <div id="gc"></div><div id="ownkey"></div>
 <div id="otime"><button id="oplay" aria-label="Play through the years"></button><div id="oy"></div><input type="range" id="or" min="0" step="1" aria-label="Year"><div id="on"></div></div></section></main>
 <aside id="side" aria-live="polite"><p>Loading the budget…</p></aside><div id="tip"></div>
@@ -194,15 +193,15 @@ function pack(kids,m,n){
 }
 // how much room each group needs under its circle: name, amount, then one dot for every million people
 const foot=()=>W<600?{pitch:4.7,dot:1.7,cap:0,text:32,all:66,cell:84}:W<720?{pitch:6.4,dot:2.3,cap:18,text:36,all:114,cell:126}:W<790?{pitch:5.7,dot:2,cap:18,text:36,all:114,cell:87}:{pitch:6.4,dot:2.3,cap:18,text:36,all:114,cell:96};
-function whoGrid(kids){const F=foot(),rows=W<720?[kids.slice(0,4),kids.slice(4)]:[kids],tall=d3.sum(rows,r=>2*Math.max(...r.map(k=>k.big))),fh=H-document.querySelector('.modes').offsetHeight-22-54;
+function whoGrid(kids){const F=foot(),rows=W<720?[kids.slice(0,4),kids.slice(4)]:[kids],tall=d3.sum(rows,r=>2*Math.max(...r.map(k=>k.big))),fh=H-14-54;
   let k=Math.max(.012,(fh-rows.length*F.all)/tall);const wide=k=>Math.max(...rows.map(r=>d3.sum(r,n=>Math.max(2*n.big*k+8,F.cell))));while(wide(k)>W-20&&k>.012)k*=.97;
   let y=0;const cells=[];for(const r of rows){const c=n=>Math.max(2*n.big+8/k,F.cell/k);let x=-d3.sum(r,c)/2;y+=2*Math.max(...r.map(n=>n.big));for(const n of r){cells.push({k:n,x:x+c(n)/2,y});x+=c(n)}y+=F.all/k}
   return{cells,k,h:y}}
 const settle=n=>{n.cx=n.tx??0;n.cy=n.ty??0;n.cR=n.tR??n.r;n.cS=n.tS;n.cP=n.tP;n.o=n.open?1:0;n.a=n.ta??1};
 const at=n=>{let x=0,y=0;for(let p=n;p.parent;p=p.parent){x+=p.tx;y+=p.ty}return[x,y,n.tR]};
 const fit=n=>{
-  if(n===root&&side==='who'){const g=whoGrid(n.kids),t=document.querySelector('.modes').offsetHeight+22,fh=H-t-54;return{x:0,y:g.h/2-(t+fh/2-H/2)/g.k,k:g.k}} // centre a circle (or everything) in the space the controls leave free
-  let[x,y,r]=at(n);r=Math.max(r,Math.sqrt(n.top)*.12);let w=r*2.1,h=w;const top=document.querySelector('.modes').offsetHeight+(n===root?(parted()?82:22):34),fh=H-top-(W<600?70:16)-(n.g?foot().all+6:0),fw=W-28;
+  if(n===root&&side==='who'){const g=whoGrid(n.kids),t=14,fh=H-t-54;return{x:0,y:g.h/2-(t+fh/2-H/2)/g.k,k:g.k}} // centre a circle (or everything) in the space the controls leave free
+  let[x,y,r]=at(n);r=Math.max(r,Math.sqrt(n.top)*.12);let w=r*2.1,h=w;const top=n===root?(parted()?74:14):26,fh=H-top-(W<600?70:n===root&&parted()?58:16)-(n.g?foot().all+6:0),fw=W-28;
   if(n===root&&n.kids.some(k=>k.tR>0)){const e=(f,s)=>d3[s](n.kids.filter(k=>k.tR>0),f),x0=e(k=>k.tx-k.tR,'min'),x1=e(k=>k.tx+k.tR,'max'),y0=e(k=>k.ty-k.tR,'min'),y1=e(k=>k.ty+k.tR,'max');x=(x0+x1)/2;y=(y0+y1)/2;w=x1-x0;h=y1-y0}
   const k=Math.min(fw/w,fh/h);return{x,y:y-(top+fh/2-H/2)/k,k}};
 
@@ -270,7 +269,7 @@ function draw(){
     cx.fillStyle=ink;font(a,800);cx.fillText(Math.round(100*V/amt(root))+'%',x,y);font(b);const t=`${d?'Defense':'Everything else'}, ${short(V)}`,w=cx.measureText(t).width/2;cx.fillText(t,x,y+a*.5+b*.75);used.push([x-w,y-a/2,x+w,y+a*.5+b*1.4])}
   // names for open rings sit on the ring; names for small topics sit under the circle where there is room
   later.sort((a,b)=>b.sr-a.sr);
-  for(const n of later)n.side=false;const kb=document.querySelector('.key'),keyW=kb.offsetWidth+26,keyH=kb.offsetHeight+16,topBar=document.querySelector('.modes').offsetHeight+16;
+  for(const n of later)n.side=false;const kb=document.querySelector('.key'),keyW=kb.offsetWidth+26,keyH=kb.offsetHeight+16,topBar=8;
   const free=(b,n)=>b[0]>=0&&b[2]<=W&&b[1]>=topBar&&b[3]<=H-(W<600?46:0)&&!(b[0]<keyW&&b[3]>H-keyH)&&!(b[2]>W-168&&b[3]>H-66)&&!used.some(u=>u[0]<b[2]&&u[2]>b[0]&&u[1]<b[3]&&u[3]>b[1])&&(!n||root.kids.every(k=>{if(!k.sr)return true;const dx=Math.max(b[0]+4-k.sx,0,k.sx-b[2]+4),dy=Math.max(b[1]+2-k.sy,0,k.sy-b[3]+2);return Math.hypot(dx,dy)>=k.sr}));
   for(let i=0;i<later.length;i++){const n=later[i],ringed=n.o>.6&&n.sr>70&&!n.side,s=ringed&&n.parent===root?16:13;font(s,ringed?800:600);
     const ls=ringed?[`${n.name}  ${ci<0?short(amt(n)):pc(n)}`]:wrap(n.name,100),w=Math.max(...ls.map(l=>cx.measureText(l).width)),h=ls.length*s*1.12;
@@ -316,8 +315,8 @@ function homeFit(){if(side==='who'){layout();const f=fit(root);return{...f,base:
   for(const o in trees)if(o!==was&&o!=='who'){use(o);for(const m of all)if(m!==root)m.open=mode==='all'&&!!m.kids;layout();k=Math.min(k,fit(root).k)}use(was);
   if(sp){split=true;for(const n of all)n.r=ci<0?n.tS:Math.max(n.tS,n.tP);all.forEach((n,i)=>[n.tx,n.ty,n.tR]=keep[i])}
   return{...f,k:sp?f.k:k,base:k}}
-function controls(){const w=side==='who',p=(i,v)=>$(i).setAttribute('aria-pressed',v);p('fo',side==='out');p('fi',side!=='out');p('bs',!w);p('bw',w);p('s0',!split);p('s1',split);
-  $('by').hidden=side==='out';$('ms').hidden=!w;p('mi',meas==='income');p('mt',meas==='tax');p('ml',meas==='left');$('vw').hidden=w;$('al').hidden=w;document.querySelector('.vote').hidden=side!=='out';document.querySelector('.key').hidden=w&&W<600;$('sp').hidden=side!=='out'||!voteOn}
+function controls(){const w=side==='who',p=(i,v)=>$(i).setAttribute('aria-pressed',v);p('fo',side==='out');p('fi',side!=='out');p('bs',!w&&!labOn);p('bw',w&&!labOn);p('bx',labOn==='lab');p('bo',labOn==='own');p('s0',!split);p('s1',split);
+  $('by').hidden=side==='out';$('ms').hidden=!w||!!labOn;$('lt').hidden=labOn!=='lab';$('oby').hidden=$('om').hidden=labOn!=='own';document.querySelector('.cmp').hidden=!!labOn;p('mi',meas==='income');p('mt',meas==='tax');p('ml',meas==='left');$('vw').hidden=w||!!labOn;$('al').hidden=w;document.querySelector('.vote').hidden=side!=='out';document.querySelector('.key').hidden=w&&W<600;$('sp').hidden=side!=='out'||!voteOn}
 function show(m){if(m===meas)return;measure(trees.who.root,m);controls();refresh(900)}
 function part(v){split=v;if(v&&!voteOn){voteOn=true;$('vote').checked=true}controls();values();for(const m of all)if(m!==root)m.open=mode==='all'&&!!m.kids;home();head()}
 function flow(sd,quiet){closeLab(quiet);if(sd===side)return;stop();
@@ -341,7 +340,7 @@ const LAB=[['Bottom 50%','of households by wealth',1.7,1.7,98],['Next 40%','weal
 let labOn=false,all100=false;
 const per=v=>'$'+v.toFixed(2);
 function labDraw(){const box=$('cols');if(!box.children.length)for(const g of LAB)box.append(el('div',{},el('div',{className:'ball'},el('div',{className:'over'}),el('div',{className:'disc'})),el('h4',{},g[0]),el('small',{},g[1]),el('div',{className:'part',role:'img','aria-label':`${g[4]}% of gains counted as income`},el('i',{style:`width:${g[4]}%`})),el('small',{},`${g[4]}% counted`)));
-  const phone=innerWidth<=820,D=Math.min(box.clientWidth/(phone?3:6)-16,phone?66:Math.max(90,$('lab').clientHeight-330));
+  const phone=innerWidth<=820,D=Math.min(box.clientWidth/(phone?3:6)-16,phone?66:Math.max(90,$('lab').clientHeight-285));
   LAB.forEach((g,i)=>{const v=g[all100?3:2],d=D*Math.sqrt(v/24.3),b=box.children[i],disc=b.querySelector('.disc'),inn=d>=62;b.querySelector('.ball').style.height=D+24+'px';disc.style.width=disc.style.height=d+'px';disc.style.fontSize=Math.min(26,d*.23)+'px';disc.textContent=inn?per(v):'';b.querySelector('.over').textContent=inn?'':per(v)});
   $('lr').setAttribute('aria-pressed',!all100);$('lg').setAttribute('aria-pressed',all100)}
 function labPanel(){const s=$('side'),st=s.scrollTop,w=data.who.wealth,ks=Object.keys(w),a=w[ks[0]],z=w[ks.at(-1)],P=(...t)=>el('p',{},...t),H=t=>el('h3',{},t);
@@ -366,10 +365,10 @@ function labPanel(){const s=$('side'),st=s.scrollTop,w=data.who.wealth,ks=Object
       P(A('https://www.propublica.org/article/the-secret-irs-files-trove-of-never-before-seen-records-reveal-how-the-wealthiest-avoid-income-tax?image','ProPublica'),' reported in 2021 that the 25 richest Americans gained $401 billion in wealth from 2014 to 2018 and paid $13.6 billion in federal income tax. It used leaked tax returns, which the public cannot check.'),
       P(A('https://taxfoundation.org/blog/super-rich-pay-effective-tax-rates/','The Tax Foundation'),' argues that the very rich pay higher rates than others once more taxes are counted and income is measured differently.')));
   s.scrollTop=st}
-function openLab(){if(!root)return;stop();if(side==='out')flow('in');ownStop();labOn='lab';$('q').value='';$('own').hidden=true;$('lab').hidden=false;$('stage').inert=$('time').inert=true;$('tip').style.opacity=0;
+function openLab(){if(!root)return;stop();if(side==='out')flow('in');ownStop();labOn='lab';controls();$('q').value='';$('own').hidden=true;$('lab').hidden=false;$('stage').inert=$('time').inert=true;$('tip').style.opacity=0;
   $('tabs').replaceChildren(el('span',{className:'tag'},'Experimental'),el('span',{className:'note'},'Estimates from one study, averaged over 2004 to 2022. There are no yearly figures.'));
   $('side').scrollTop=0;labDraw();labPanel();head();setHash(root)}
-function closeLab(quiet){if(!labOn)return;ownStop();labOn=false;$('lab').hidden=$('own').hidden=true;$('stage').inert=$('time').inert=false;$('tabs').replaceChildren();if(!quiet){tabs();head();panel(focus);setHash(focus)}}
+function closeLab(quiet){if(!labOn)return;ownStop();labOn=false;controls();$('lab').hidden=$('own').hidden=true;$('stage').inert=$('time').inert=false;$('tabs').replaceChildren();if(!quiet){tabs();head();panel(focus);setHash(focus)}}
 // ---------- what wealth is made of: household assets and debts, kept apart from federal money ----------
 const OHASH={wealth:'wealth',race:'wealth-by-race',sex:'wealth-women-men'},dark=()=>matchMedia('(prefers-color-scheme:dark)').matches?document.documentElement.dataset.theme!=='light':document.documentElement.dataset.theme==='dark';
 const grey=()=>dark()?['#c4c6cc','#15161a']:['#62666f','#fff'];
@@ -394,7 +393,7 @@ function ownDraw(still){const box=$('gc'),G=OG[ob],N=G.length,Y=ownYears(),phone
       b.addEventListener('pointerleave',()=>$('tip').style.opacity=0);return b}))}
   // one scale for every group and every year
   let mR=0,mD=0;for(const y of Y)for(let i=0;i<N;i++){const q=holds(i,y);mR=Math.max(mR,clump(parts(q)).r);mD=Math.max(mD,Math.sqrt(owed(q)))}
-  const w=box.clientWidth/cols-18,rows=N/cols>1?2:1,room=$('own').clientHeight-$('own').querySelector('.bar').offsetHeight-$('ownkey').offsetHeight-$('otime').offsetHeight-60,h=Math.max(phone?150:195,Math.min(phone?210:460,room/rows-92)),gap=debt?0:16,z=Math.min(w/2/mR,(h-gap)/2/(mR+mD)),cy0=debt?h/2:mR*z,cyD=2*mR*z+gap+mD*z;
+  const w=box.clientWidth/cols-18,rows=N/cols>1?2:1,room=$('own').clientHeight-$('ownkey').offsetHeight-$('otime').offsetHeight-60,h=Math.max(phone?150:195,Math.min(phone?210:460,room/rows-92)),gap=debt?0:16,z=Math.min(w/2/mR,(h-gap)/2/(mR+mD)),cy0=debt?h/2:mR*z,cyD=2*mR*z+gap+mD*z;
   G.forEach((g,i)=>{const b=box.children[i],q=holds(i,oyr),v=d3.select(b).select('svg').attr('viewBox',`0 0 ${w} ${h}`).style('height',h+'px').classed('drag',!!still),P=parts(q),c=clump(P).c.map((a,k)=>[w/2+a.x*z,cy0+a.y*z,a.r*z,P[k],tone(K[k]),K[k][1]]);
     const oT=om==='avg'?`owes ${big(q.owe)}`:(o=>{const r=Math.sqrt(o)*z;return r*1.72/(.6*(''+Math.round(o)).length+.6)>=12.9&&r>=12?'owed':`owes $${Math.round(o)}`})(owed(q)),oX=w/2-oT.length*3.6;if(!debt)c.push([oX,cyD,Math.sqrt(owed(q))*z,owed(q),[ink,bg],null]);
     v.selectAll('.b').data(c).each(function(a){const[x,y,r,val,t,ic]=a,e=d3.select(this),big_=r>=30&&ic,txt=om==='per'?'$'+Math.round(val):big(Math.round(val)),fs=Math.min(22,Math.max(13,r*.5),r*1.72/(.6*txt.length)),fit_=fs>=12.9&&r>=12;
@@ -410,7 +409,7 @@ function ownDraw(still){const box=$('gc'),G=OG[ob],N=G.length,Y=ownYears(),phone
 function ownStop(){clearTimeout(oplaying);oplaying=0;$('oplay').innerHTML=PLAY;$('oplay').setAttribute('aria-label','Play through the years')}
 function ownPlay(){if(oplaying){ownStop();return}const Y=ownYears();if(oyr===Y.at(-1)){oyr=Y[0];oend=false;ownAll()}$('oplay').innerHTML=PAUSE;$('oplay').setAttribute('aria-label','Pause');const step=()=>{const k=Y.indexOf(oyr)+1;if(k>=Y.length){ownStop();return}oyr=Y[k];oend=k===Y.length-1;ownAll();oplaying=setTimeout(step,svy()?1100:650)};oplaying=setTimeout(step,700)}
 function ownAll(){ownDraw();ownPanel();head()}
-function openOwn(by){if(!root)return;stop();ownStop();if(side==='out')flow('in');if(by&&by!==ob){ob=by;osel={wealth:3,race:0,sex:1}[by]}labOn='own';if(!oyr)oyr=ownYears().at(-1);$('q').value='';$('lab').hidden=true;$('own').hidden=false;$('stage').inert=$('time').inert=true;$('tip').style.opacity=0;
+function openOwn(by){if(!root)return;stop();ownStop();if(side==='out')flow('in');if(by&&by!==ob){ob=by;osel={wealth:3,race:0,sex:1}[by]}labOn='own';controls();if(!oyr)oyr=ownYears().at(-1);$('q').value='';$('lab').hidden=true;$('own').hidden=false;$('stage').inert=$('time').inert=true;$('tip').style.opacity=0;
   $('tabs').replaceChildren(el('span',{className:'tag',style:'background:var(--soft);color:var(--ink)'},'Background'),el('span',{className:'note'},'What households own and owe. None of this is federal money.'));$('side').scrollTop=0;ownAll();setHash(root)}
 function ownPanel(){const s=$('side'),st=s.scrollTop,P=(...t)=>el('p',{},...t),M=t=>el('p',{className:'m'},t),H=t=>el('h3',{},t),G=OG[ob],q=holds(osel,oyr),T=d3.sum(q.own),r=near(oyr),R1=data.own.survey.at(-1),x=sv(r,osel),x0=sv(r,0),f=[],u1=v=>v>0&&v<.5?'<$1':'$'+Math.round(v),c=v=>u1(100*v/T),cap=t=>t[0].toUpperCase()+t.slice(1),tot=d3.sum(x.owe);
   const F=i=>{const a=holds(i,oyr);return 100*a.own[1]/d3.sum(a.own)};
@@ -577,8 +576,8 @@ function panel(n,keep){if(labOn){labOn==='own'?ownPanel():labPanel();return}cons
 $('q').addEventListener('input',e=>{if(!root)return;const q=e.target.value.trim().toLowerCase();if(q.length<2){panel(focus);return}
   const w=q.split(/\s+/),r=[...trees.out.all,...trees.in.all,...trees.who.all].filter(n=>n.parent&&w.every(x=>`${n.name} ${n.sub||''}`.toLowerCase().includes(x))).sort((a,b)=>b.now-a.now||b.top-a.top),c=r.slice(0,40);
   $('side').replaceChildren(el('h2',{},r.length?`${r.length} match${r.length>1?'es':''}`:'No match'),el('p',{className:'m'},r.length?(r.length>40?'Showing the 40 largest.':'Pick one to fly to it.'):'Try a shorter word, or an agency name.'),el('ul',{},...c.map(n=>row(n,Math.max(1,...c.map(k=>ci<0?amt(k):Math.abs(diff(k))))))))});
-$('fo').onclick=()=>flow('out');$('fi').onclick=()=>flow('in');$('mg').onclick=()=>setMode('grouped');$('ma').onclick=()=>setMode('all');$('bx').onclick=openLab;$('ls').onclick=()=>{closeLab();flow('in')};$('lw').onclick=()=>{closeLab();flow('who')};$('lr').onclick=()=>{all100=false;labDraw();labPanel()};$('lg').onclick=()=>{all100=true;labDraw();labPanel()};new ResizeObserver(()=>{if(labOn==='lab')labDraw()}).observe($('lab'));new ResizeObserver(()=>{if(labOn==='own')ownDraw(true)}).observe($('own'));
-$('bo').onclick=$('lo').onclick=()=>openOwn();$('ox').onclick=openLab;$('os').onclick=()=>{closeLab();flow('in')};$('ow').onclick=()=>{closeLab();flow('who')};
+$('fo').onclick=()=>flow('out');$('fi').onclick=()=>flow('in');$('mg').onclick=()=>setMode('grouped');$('ma').onclick=()=>setMode('all');$('bx').onclick=openLab;$('lr').onclick=()=>{all100=false;labDraw();labPanel()};$('lg').onclick=()=>{all100=true;labDraw();labPanel()};new ResizeObserver(()=>{if(labOn==='lab')labDraw()}).observe($('lab'));new ResizeObserver(()=>{if(labOn==='own')ownDraw(true)}).observe($('own'));
+$('bo').onclick=()=>openOwn();
 for(const b of $('oby').children)b.onclick=()=>openOwn(b.dataset.k);for(const b of $('om').children)b.onclick=()=>{ownStop();om=b.dataset.k;ownAll()};
 $('or').oninput=e=>{ownStop();oyr=ownYears()[+e.target.value];oend=oyr===ownYears().at(-1);ownAll()};$('oplay').onclick=ownPlay;$('oplay').innerHTML=PLAY;$('bs').onclick=()=>flow('in');$('bw').onclick=()=>flow('who');$('mi').onclick=()=>show('income');$('mt').onclick=()=>show('tax');$('ml').onclick=()=>show('left');$('s0').onclick=()=>part(false);$('s1').onclick=()=>part(true);
 $('vote').onchange=e=>{voteOn=e.target.checked;if(!voteOn&&split){part(false);return}controls();refresh()};$('adj').onchange=e=>{adj=e.target.checked;refresh();minK=homeFit().base;draw()};
