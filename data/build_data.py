@@ -114,6 +114,26 @@ who=[dict(id=i,name=n,tax=[round(x) for x in total['federal_taxes']*at(shr,g,'fe
 w=pd.read_csv(f'{F}/dfa-networth-shares.csv'); w['y']=w.Date.str[:4].astype(int); w=w.pivot(index='Date',columns='Category',values='Net worth')
 W={}
 for q in w.index: W[q[:4]]=[q[5:],round(w.loc[q,'Bottom50'],1),round(w.loc[q,'Next40'],1),round(w.loc[q,'Next9'],1),round(w.loc[q,'RemainingTop1'],1),round(w.loc[q,'TopPt1'],1)]
-j['who']=dict(first=1979,groups=who,wealth=W); json.dump(j,open(out,'w'),ensure_ascii=False,separators=(',',':'))
+j['who']=dict(first=1979,groups=who,wealth=W)
+# ---------- what wealth is made of: Fed yearly accounts by wealth and race, plus the three-yearly survey (built by build_survey.py) ----------
+def accounts(f,groups):
+    d=pd.read_csv(f'{F}/{f}'); d['y']=d.Date.str[:4].astype(int); d=d[d.Date.eq(d.groupby('y').Date.transform('max'))]; o=[]
+    for cats in groups:
+        q=d[d.Category.isin(cats)].groupby('y').sum(numeric_only=True); all_=d.groupby('y').sum(numeric_only=True); n=q['Household count']; k=1e6/n/gd.reindex([str(y) for y in q.index]).set_axis(q.index)*gd.loc['2027']
+        inv=q['Corporate equities and mutual fund shares']+q['Miscellaneous other equity']; ret=q['DC pension entitlements']+q['DB pension entitlements']; rest=q['Assets']-q['Real estate']-inv-ret
+        o.append(dict(n=(n/1e6).round(2).tolist(),hh=(100*n/all_['Household count']).round(1).tolist(),share=(100*q['Net worth']/all_['Net worth']).round(1).tolist(),own=[(x*k).round(-2).astype(int).tolist() for x in(q['Real estate'],inv,ret,rest)],owe=(q['Liabilities']*k).round(-2).astype(int).tolist(),con=(100*q['Consumer credit']/all_['Consumer credit']).round(1).tolist()))
+    return o
+sv=json.load(open(f'{F}/scf-groups.json')); up25=gd.loc['2027']/gd.loc['2025']
+for r in sv:
+    r['median']=round(r['median']*up25)
+    N=sum(x['n'] for x in r['wealth'])
+    for b in('wealth','race','sex'):
+        for x in r[b]: x['typ']=round(x['typ']*up25,-2); x['own']=[round(v*up25,-2) for v in x['own']]; x['owe']=[round(v*up25,-2) for v in x['owe']]; x['hh']=round(100*x['n']/N,1)
+j['own']=dict(first=1989,wealth=accounts('dfa-networth-levels-detail.csv',[['Bottom50'],['Next40'],['Next9'],['RemainingTop1','TopPt1']]),race=accounts('dfa-race-levels-detail.csv',[['White'],['Black'],['Hispanic'],['Other']]),survey=sv)
+json.dump(j,open(out,'w'),ensure_ascii=False,separators=(',',':'))
 for a in(0,-1): print(cy[a],'taxes $B',round(total['federal_taxes'].iloc[a]/1e3),'share sum',round(sum(g['share'][a] for g in who),1),'income sum',round(sum(g['inc'][a] for g in who),1),[(g['name'],g['share'][a],g['inc'][a],g['rate'][a]) for g in who])
 print('CBO total vs receipts 2023, 2027$B',round(total['federal_taxes'].iloc[-1]/1e3),round(R0['2023']/1e3*gd.loc['2027']/gd.loc['2023'])); print({k:W[k] for k in('1989','2023','2026')}, w.loc['2026:Q2'].to_dict())
+
+for k in('wealth','race'):
+    for g in j['own'][k]: print(k,len(g['n']),g['hh'][-1],g['share'][0],g['share'][-1],[x[-1] for x in g['own']],g['owe'][-1],g['con'][-1])
+print([(x['typ'],x['share'],x['own'],x['owe']) for x in sv[-1]['sex']],up25)
