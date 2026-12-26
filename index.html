@@ -275,8 +275,8 @@ const disc=(x,y,r)=>{cx.beginPath();cx.arc(x,y,Math.max(r,.4),0,7);cx.fill()},ri
 const tight=v=>v>=999500?'$'+(v/1e6).toFixed(2)+'M':v>=9950?'$'+Math.round(v/1e3)+'K':v>=950?'$'+(v/1e3).toFixed(1)+'K':'$'+v;
 function people(n,x,y,a){const F=foot(),v=n.g.people[gi()],c=Math.round(v),w=13;cx.globalAlpha=a;cx.fillStyle=ink;cx.textAlign='center';cx.textBaseline='middle';
   font(W<600?13:15);cx.fillText(n.name,x,y+11);font(W<600?13:15,800);cx.fillText(short(amt(n)),x,y+(W<600?25:29));
-  const wide=Math.min(c,w)*F.pitch,X=x-wide/2+F.pitch/2,Y=y+F.text+F.pitch/2+4;cx.beginPath();for(let i=0;i<c;i++){const px=X+i%w*F.pitch,py=Y+Math.floor(i/w)*F.pitch;cx.moveTo(px+F.dot,py);cx.arc(px,py,F.dot,0,7)}cx.fill();
-  if(F.cap){font(13);cx.fillStyle=mute;const cy=Y+Math.ceil(c/w)*F.pitch+7;cx.fillText(`${v<10?v.toFixed(1):c}M people`,x,cy);cx.fillText('avg '+tight(n.g.avg[MEAS[meas].avg][gi()]),x,cy+17)}cx.globalAlpha=1}
+  const wide=Math.min(c,w)*F.pitch,X=x-wide/2+F.pitch/2,Y=y+F.text+F.pitch/2+4,grown=Math.round(n.g.adults[gi()]);for(const kid of[false,true]){cx.beginPath();for(let i=kid?grown:0;i<(kid?c:grown);i++){const px=X+i%w*F.pitch,py=Y+Math.floor(i/w)*F.pitch;cx.moveTo(px+F.dot,py);cx.arc(px,py,F.dot,0,7)}cx.globalAlpha=a*(kid?.28:1);cx.fill()}cx.globalAlpha=a;
+  if(F.cap){font(13);cx.fillStyle=mute;const cy=Y+Math.ceil(c/w)*F.pitch+7;cx.fillText(`${v<10?n.g.adults[gi()].toFixed(1):grown}M adults`,x,cy);cx.fillText('avg '+tight(n.g.avg[MEAS[meas].avg][gi()]),x,cy+17)}cx.globalAlpha=1}
 function draw(){
   const dp=Math.min(devicePixelRatio||1,2);cx.setTransform(dp,0,0,dp,0,0);cx.globalAlpha=1;cx.clearRect(0,0,W,H);later=[];words=[];feet=[];paint(root,0,0,1,1);for(const f of feet)people(...f);
   cx.globalAlpha=1;const used=[];cx.textAlign='center';cx.textBaseline='middle';
@@ -387,7 +387,7 @@ function closeLab(quiet){if(!labOn)return;labOn=false;$('lab').hidden=true;$('st
 function head(){const y=yr(yi);$('sub').textContent=labOn?'Circles show federal income tax for every $100, from the least to the most wealthy.':'Every solid circle is drawn to the same scale: its area is its dollars. Double-click one to open it.';$('y').value=y;$('yr').textContent=y;$('ys').textContent=side==='who'?(yi===hi?'latest data':'CBO data'):y===2027?'request':y===2026?'estimate':'actual';$('title').textContent=labOn?'What counts as income?':side==='who'?MEAS[meas].title(y):parted()?`Defense and everything else in ${y}`:side==='in'?(y>2025?`Where the ${y} federal money comes from`:`Where the ${y} federal money came from`):y>2025?`Where the ${y} federal budget goes`:`Where the ${y} federal budget went`;
   $('y').setAttribute('aria-valuetext',`${y}, ${money(amt(root))}`);
   const k=$('kc'),who=side==='who'&&ci<0,two=parted()&&ci<0&&focus===root,pair=(st,t)=>el('span',{style:'display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin-right:8px'},el('u',{style:st+';margin:0'}),t);k.hidden=ci<0&&!who&&!two;
-  if(who)k.replaceChildren(pair('background:var(--ink);width:6px;height:6px','1 million people'),W<600?'':'avg: per household');
+  if(who)k.replaceChildren(pair('background:var(--ink);width:6px;height:6px','1 million adults'),pair('background:var(--ink);opacity:.28;width:6px;height:6px','1 million children'),W<600?'':'avg: per household');
   if(two)k.replaceChildren(pair(`background:${FAM.security[0]}`,'Defense'),pair('background:var(--ink)','Everything else'));
   $('wt').hidden=ci>=0&&innerWidth<1300;if(ci>=0)k.replaceChildren(el('u',{style:`background:${DOWN[1]}`}),'shrank',el('u',{style:`background:${SAME}`}),'same',el('u',{style:`background:${UP[1]}`}),'grew',el('u',{className:'o'}),`size in ${yr(ci)}`)}
 const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>';
@@ -442,9 +442,9 @@ function whoPanel(n){const f=[],y=yr(yi),g=n.g;
   if(n===root){const t=root.kids[7],b=root.kids[0];
     const line=(k,l)=>el('li',{},l,el('b',{},gv(k,'inc')+'%'),el('b',{},gv(k,'share')+'%'),el('b',{},gv(k,'leftShare')+'%'));
     f.push(el('p',{},{income:'All income before taxes and aid, split by who received it.',tax:'All income, payroll, company and excise taxes, split by who paid them.',left:'Income, plus aid such as Medicaid and food help, minus federal taxes.'}[meas]),
-      el('p',{className:'m'},'Circles stay at one dollar scale when you switch between Income, Taxes paid and Left. Each dot is about a million people, children included.'),
+      el('p',{className:'m'},'Circles stay at one dollar scale when you switch between Income, Taxes paid and Left. Each dark dot is about a million adults, and each pale dot a million children. Children are part of each group because taxes and income are counted by household.'),
       el('h3',{},'Each group\'s share'),el('ul',{className:'keyed tri'},el('li',{},el('span'),el('b',{},'Income'),el('b',{},'Taxes'),el('b',{},'Left')),...root.kids.map(k=>line(k,k.name))));return f}
-  const v0=g.avg.map(a=>a[gi()]);f.push(el('p',{className:'m'},SPOT[n.topic]),el('p',{},`About ${ppl(n)} in ${g.homes[gi()].toFixed(1)} million households. ${g.kids[gi()]}% are children and ${g.old[gi()]}% are 65 or older.`));
+  const v0=g.avg.map(a=>a[gi()]);f.push(el('p',{className:'m'},SPOT[n.topic]),el('p',{},`About ${ppl(n)} in ${g.homes[gi()].toFixed(1)} million households: ${g.adults[gi()].toFixed(1)} million adults and ${(g.people[gi()]-g.adults[gi()]).toFixed(1)} million children. ${g.old[gi()]}% are 65 or older.`));
   f.push(el('p',{},`This group had ${gv(n,'inc')}% of all income, paid ${gv(n,'share')}% of federal taxes, and had ${gv(n,'leftShare')}% of what was left.`),el('p',{},`On average this group paid ${gv(n,'rate')}% of its income in federal taxes.`));
   const fl=g.floor[gi()];if(fl)f.push(el('p',{className:'m'},`A two-person household needed at least $${fl.toLocaleString('en-US')} of income to be in this group.`));
   f.push(el('h3',{},'The average household'),el('ul',{className:'keyed'},...[['Income',v0[0],''],['Aid, such as Medicaid and food help',v0[1],'+'],['Federal taxes',v0[2],'−'],['Left after both',v0[3],'']].map(([a,v,p])=>el('li',{},a,el('b',{},p+usd(v))))));
