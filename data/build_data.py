@@ -107,6 +107,7 @@ up=gd.loc['2027']/gd.loc['2023']; total={c:at(tax,'all_quintiles',c)*hh*up for c
 two=mins[mins.household_size.eq(2)].set_index('year').loc[cy]
 who=[dict(id=i,name=n,tax=[round(x) for x in total['federal_taxes']*at(shr,g,'federal_taxes')/100],inc=at(inc,g,'inc_before_transfers_taxes').tolist(),share=at(shr,g,'federal_taxes').tolist(),
   rate=at(rate,g,'federal_taxes').tolist(),kinds=[[round(x) for x in total[c]*at(shr,g,c)/100] for c in KIND],floor=[round(x*up,-3) for x in two[g]],
+  income=[round(x) for x in at(avg,'all_quintiles','inc_before_transfers_taxes')*hh*up*at(inc,g,'inc_before_transfers_taxes')/100],left=[round(x) for x in at(avg,'all_quintiles','inc_after_transfers_taxes')*hh*up*at(inc,g,'inc_after_transfers_taxes')/100],leftShare=at(inc,g,'inc_after_transfers_taxes').tolist(),
   # millions of people and households; share who are children and 65 or older; average household dollars, in 2027 dollars
   people=at(demo,g,'num_people').tolist(),homes=at(demo,g,'num_households').tolist(),kids=[round(100*x) for x in at(demo,g,'num_children')/at(demo,g,'num_people')],old=[round(100*x) for x in at(demo,g,'num_elderly')/at(demo,g,'num_people')],
   avg=[[round(x*up,-2) for x in at(avg,g,c)] for c in('inc_before_transfers_taxes','means_tested_transfers','federal_taxes','inc_after_transfers_taxes')]) for i,n,g in GR]

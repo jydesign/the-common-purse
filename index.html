@@ -47,7 +47,7 @@ select{font:inherit;font-size:15px;font-weight:600;min-height:38px;border:0;bord
 #y::-webkit-slider-runnable-track{height:42px;background:none}#y::-webkit-slider-thumb{-webkit-appearance:none;width:4px;height:42px;background:var(--ink);border-radius:2px}
 #y::-moz-range-track{height:42px;background:none}#y::-moz-range-thumb{width:4px;height:42px;border:0;background:var(--ink);border-radius:2px}
 .what{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 16px;font-size:14px;color:var(--mute);align-items:center}.what label{display:flex;gap:8px;align-items:center;min-height:32px;cursor:pointer;color:var(--ink);font-weight:600}.what input{width:18px;height:18px;margin:0;accent-color:var(--ink)}
-.keyed li{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0}.keyed li b{margin-left:auto}.keyed u{width:13px;height:13px;border-radius:3px;flex:none}li small{display:block;color:var(--mute);font-size:13px}.link{padding:0;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:32px;font-size:15px;text-align:left}
+.keyed li{display:flex;align-items:center;gap:8px;font-size:14px;padding:4px 0}.keyed li b{margin-left:auto}.keyed u{width:13px;height:13px;border-radius:3px;flex:none}ul.tri li{display:grid;grid-template-columns:minmax(0,1fr) 58px 58px 58px}ul.tri b{text-align:right;margin:0}li small{display:block;color:var(--mute);font-size:13px}.link{padding:0;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:32px;font-size:15px;text-align:left}
 aside{border-left:1px solid var(--line);overflow-y:auto;padding:16px 20px 28px}
 .crumb{display:flex;flex-wrap:wrap;gap:2px 6px;font-size:14px;color:var(--mute);margin-bottom:8px}
 .crumb button{padding:4px 0;text-decoration:underline;text-underline-offset:3px;text-align:left}
@@ -78,6 +78,7 @@ aside{border-left:0;border-top:1px solid var(--line);padding:12px 16px 28px}head
 <div class="seg" id="by" role="group" aria-label="Group money in" hidden><button id="bs" aria-pressed="true">By source</button><button id="bw" aria-pressed="false">By who pays</button></div>
 <label class="vote"><input type="checkbox" id="vote"><span><span class="w">Only what Congress votes on yearly</span><span class="nw">Yearly vote only</span></span></label>
 <div class="seg" id="sp" role="group" aria-label="Arrange the yearly vote" hidden><button id="s0" aria-pressed="true">By topic</button><button id="s1" aria-pressed="false">Defense and the rest</button></div>
+<div class="seg" id="ms" role="group" aria-label="What the circles show" hidden><button id="mi" aria-pressed="false">Income</button><button id="mt" aria-pressed="true">Taxes paid</button><button id="ml" aria-pressed="false">Left after taxes and aid</button></div>
 <label class="cmp"><span>Compare<span class="w"> with</span></span> <select id="cmp"><option value="">nothing</option><option value="1">the year before</option><option value="10">10 years before</option><optgroup label="A set year" id="cy"></optgroup></select></label></div>
 <div class="key"><i id="ki"></i><span id="kt"></span></div>
 <div class="zoom"><button id="zo" aria-label="Zoom out">−</button><button id="zi" aria-label="Zoom in">+</button><button id="zf" aria-label="Show the whole budget"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3M21 8V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3M16 21h3a2 2 0 0 0 2-2v-3"/></svg></button></div></div>
@@ -122,8 +123,9 @@ const FAMOF={'social-security':'care',income:'care',medicare:'health',health:'he
 const $=i=>document.getElementById(i),cv=$('c'),cx=cv.getContext('2d'),main=$('stage');
 const css=v=>{const e=document.createElement('i');e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
 let ink,bg,mute,W=0,H=0,root,all=[],focus,side='out',trees={},cam={x:0,y:0,k:1},voteOn=false,data,Y0=1976,N=52,yi=51,cmp='',ci=-1,adj=true,playing=0,moved=false,flight=null,mode='grouped',hover=null,anim=null,minK=.08,split=false,lo=0,hi=51,back=-1;
-// income groups run light to dark, lowest to highest
-const STEP=[['#b9d2fa','#0d1a33'],['#a0c2f8','#0d1a33'],['#86b0f5','#0d1a33'],['#6a9cf0','#0d1a33'],['#5289ea','#0b1220'],['#3f76df','#fff'],['#2f65d0','#fff'],['#2253b8','#fff']],WEALTH=['#8fd6bd','#3fae8b','#17795d','#0b4a39'];
+// the three things a circle can stand for in the who pays view, all drawn at one dollar scale
+let meas='tax';const MEAS={income:{share:'inc',avg:0,of:'of income',title:y=>`Who had the income in ${y}`,name:'Income, by group',line:'All household income'},tax:{share:'share',avg:2,of:'of taxes',title:y=>`Who paid federal taxes in ${y}`,name:'Federal taxes, by income group',line:'All federal taxes counted'},left:{share:'leftShare',avg:3,of:'of what is left',title:y=>`What was left after taxes and aid in ${y}`,name:'Left after taxes and aid',line:'All income left after taxes and aid'}};
+const WEALTH=['#8fd6bd','#3fae8b','#17795d','#0b4a39'];
 const cutTo=()=>{lo=side==='who'?data.who.first-Y0:0;hi=side==='who'?lo+data.who.groups[0].tax.length-1:N-1};
 const parted=()=>split&&voteOn&&side==='out';
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
@@ -160,11 +162,12 @@ function build(j){
   for(const n of all)if(n.kids){const rr=k=>n===root?Math.sqrt(k.S[N-1]):Math.sqrt(k.top),m=n===root?22:Math.sqrt(n.top)*.012;
     const c=[...n.kids].sort((a,b)=>rr(b)-rr(a)).map(k=>({k,r:rr(k)+m}));d3.packSiblings(c);const e=d3.packEnclose(c);c.forEach(q=>{q.k.bx=q.x-e.x;q.k.by=q.y-e.y;q.k.br=q.r})}
   for(const n of all)n.a=1;trees[sd]={root,all}}
-  {const w=j.who,o=w.first-Y0,ser=a=>{const z=new Float64Array(N);a.forEach((v,i)=>z[o+i]=Math.max(0,v));return z},total=w.groups[0].tax.map((_,i)=>d3.sum(w.groups,g=>g.tax[i]));
-  root={name:'All households',parent:null,open:true,flow:'who',a:1};root.kids=w.groups.map((g,i)=>({name:g.name,parent:root,kids:null,open:false,flow:'who',topic:g.id,g,c:STEP[i],S:ser(g.tax),D:new Float64Array(N),G:ser(g.inc.map((v,q)=>v*total[q]/100)),a:1,bx:0,by:0,br:1}));for(const n of root.kids)n.big=Math.sqrt(Math.max(...n.S,...n.G));
-  root.S=ser(total);root.D=new Float64Array(N);all=[root,...root.kids];for(const n of all)n.top=Math.max(...n.S);trees.who={root,all}}
+  {const w=j.who,o=w.first-Y0,ser=a=>{const z=new Float64Array(N);a.forEach((v,i)=>z[o+i]=Math.max(0,v));return z},KS=Object.keys(MEAS);
+  root={name:'All households',parent:null,open:true,flow:'who',a:1};root.kids=w.groups.map((g,i)=>({name:g.name,parent:root,kids:null,open:false,flow:'who',topic:g.id,g,c:FAM.care,M:Object.fromEntries(KS.map(k=>[k,ser(g[k])])),D:new Float64Array(N),a:1,bx:0,by:0,br:1}));for(const n of root.kids)n.big=Math.sqrt(Math.max(...KS.flatMap(k=>[...n.M[k]])));
+  root.M=Object.fromEntries(KS.map(k=>[k,ser(w.groups[0][k].map((_,i)=>d3.sum(w.groups,g=>g[k][i])))]));measure(root,'tax');root.D=new Float64Array(N);all=[root,...root.kids];trees.who={root,all}}
   values();for(const sd of['who','in','out']){use(sd);layout();for(const n of all)settle(n)}
 }
+const measure=(r,m)=>{meas=m;for(const n of[r,...r.kids]){n.S=n.M[m];n.top=Math.max(...n.S)}};
 const use=sd=>{side=sd;root=trees[sd].root;all=trees[sd].all;cutTo()};
 const wi=i=>Math.min(Math.max(i,data.who.first-Y0),data.who.first-Y0+data.who.groups[0].tax.length-1);
 const inYear=(n,i,d=voteOn)=>n.flow==='who'?n.S[wi(i)]:(d?n.D:n.S)[i]/(adj?data.deflator[i]:1);
@@ -172,7 +175,7 @@ const inYear=(n,i,d=voteOn)=>n.flow==='who'?n.S[wi(i)]:(d?n.D:n.S)[i]/(adj?data.
 function values(){
   ci=cmp===''?-1:+cmp<1000?yi-cmp:+cmp-Y0;if(ci<lo||ci>hi||ci===yi)ci=-1;
   for(const sd in trees)for(const n of trees[sd].all){n.v=inYear(n,yi,false);n.d=inYear(n,yi,true);n.now=amt(n);n.prev=ci<0?0:inYear(n,ci);n.p=yi?inYear(n,yi-1):0;
-    n.inc=n.G?n.G[wi(yi)]:0;n.r=Math.sqrt(ci>=0?Math.max(n.now,n.prev):n.G?Math.max(n.v,n.inc):parted()&&n.flow==='out'?n.now:n.v);n.tS=Math.sqrt(n.now);n.tP=Math.sqrt(ci<0?n.inc:n.prev)}}
+    n.r=Math.sqrt(ci>=0?Math.max(n.now,n.prev):parted()&&n.flow==='out'?n.now:n.v);n.tS=Math.sqrt(n.now);n.tP=Math.sqrt(ci<0?0:n.prev)}}
 // a closed circle keeps its true size; an open one becomes a ring big enough to hold its parts
 function layout(n=root){
   if(!n.kids||!n.open){n.tR=n.r;if(n.kids)for(const k of n.kids){k.tx=k.bx*.5;k.ty=k.by*.5;k.tR=k.r}return}
@@ -194,15 +197,15 @@ function pack(kids,m,n){
   const e=d3.packEnclose(q);for(const a of q){a.k.tx=a.x-e.x;a.k.ty=a.y-e.y}return e.r;
 }
 // how much room each group needs under its circle: name, amount, then one dot for every million people
-const foot=()=>W<600?{pitch:4.7,dot:1.7,cap:0,text:32,all:66,cell:84}:{pitch:6.4,dot:2.3,cap:18,text:36,all:96,cell:126};
-function whoGrid(kids){const F=foot(),rows=[kids.slice(0,4),kids.slice(4)],tall=d3.sum(rows,r=>2*Math.max(...r.map(k=>k.big))),fh=H-document.querySelector('.modes').offsetHeight-22-(W<900?54:12);
-  let k=Math.max(.012,(fh-2*F.all)/tall);const wide=k=>Math.max(...rows.map(r=>d3.sum(r,n=>Math.max(2*n.big*k+16,F.cell))));while(wide(k)>W-20&&k>.012)k*=.97;
-  let y=0;const cells=[];for(const r of rows){const c=n=>Math.max(2*n.big+16/k,F.cell/k);let x=-d3.sum(r,c)/2;y+=2*Math.max(...r.map(n=>n.big));for(const n of r){cells.push({k:n,x:x+c(n)/2,y});x+=c(n)}y+=F.all/k}
+const foot=()=>W<600?{pitch:4.7,dot:1.7,cap:0,text:32,all:66,cell:84}:W<720?{pitch:6.4,dot:2.3,cap:18,text:36,all:114,cell:126}:W<790?{pitch:5.7,dot:2,cap:18,text:36,all:114,cell:87}:{pitch:6.4,dot:2.3,cap:18,text:36,all:114,cell:96};
+function whoGrid(kids){const F=foot(),rows=W<720?[kids.slice(0,4),kids.slice(4)]:[kids],tall=d3.sum(rows,r=>2*Math.max(...r.map(k=>k.big))),fh=H-document.querySelector('.modes').offsetHeight-22-54;
+  let k=Math.max(.012,(fh-rows.length*F.all)/tall);const wide=k=>Math.max(...rows.map(r=>d3.sum(r,n=>Math.max(2*n.big*k+8,F.cell))));while(wide(k)>W-20&&k>.012)k*=.97;
+  let y=0;const cells=[];for(const r of rows){const c=n=>Math.max(2*n.big+8/k,F.cell/k);let x=-d3.sum(r,c)/2;y+=2*Math.max(...r.map(n=>n.big));for(const n of r){cells.push({k:n,x:x+c(n)/2,y});x+=c(n)}y+=F.all/k}
   return{cells,k,h:y}}
 const settle=n=>{n.cx=n.tx??0;n.cy=n.ty??0;n.cR=n.tR??n.r;n.cS=n.tS;n.cP=n.tP;n.o=n.open?1:0;n.a=n.ta??1};
 const at=n=>{let x=0,y=0;for(let p=n;p.parent;p=p.parent){x+=p.tx;y+=p.ty}return[x,y,n.tR]};
 const fit=n=>{
-  if(n===root&&side==='who'){const g=whoGrid(n.kids),t=document.querySelector('.modes').offsetHeight+22,fh=H-t-(W<900?54:12);return{x:0,y:g.h/2-(t+fh/2-H/2)/g.k,k:g.k}} // centre a circle (or everything) in the space the controls leave free
+  if(n===root&&side==='who'){const g=whoGrid(n.kids),t=document.querySelector('.modes').offsetHeight+22,fh=H-t-54;return{x:0,y:g.h/2-(t+fh/2-H/2)/g.k,k:g.k}} // centre a circle (or everything) in the space the controls leave free
   let[x,y,r]=at(n);r=Math.max(r,Math.sqrt(n.top)*.12);let w=r*2.1,h=w;const top=document.querySelector('.modes').offsetHeight+(n===root?(parted()?82:22):34),fh=H-top-(W<600?70:16)-(n.g?foot().all+6:0),fw=W-28;
   if(n===root&&n.kids.some(k=>k.tR>0)){const e=(f,s)=>d3[s](n.kids.filter(k=>k.tR>0),f),x0=e(k=>k.tx-k.tR,'min'),x1=e(k=>k.tx+k.tR,'max'),y0=e(k=>k.ty-k.tR,'min'),y1=e(k=>k.ty+k.tR,'max');x=(x0+x1)/2;y=(y0+y1)/2;w=x1-x0;h=y1-y0}
   const k=Math.min(fw/w,fh/h);return{x,y:y-(top+fh/2-H/2)/k,k}};
@@ -250,19 +253,19 @@ function paint(n,px,py,sc,al){
       if(q<.995){cx.globalAlpha=s*.16;cx.fillStyle=c;disc(X,Y,r);cx.globalAlpha=s*.75;cx.strokeStyle=c;cx.lineWidth=1.25;if(ci>=0&&r>20)cx.setLineDash([5,4]);ring(X,Y,r);cx.setLineDash([])}
       if(R>0){cx.globalAlpha=s;cx.fillStyle=c;disc(X,Y+O,R)}
       if(ci>=0&&n.prev>0&&n.prev<n.now*.995&&r>14){cx.globalAlpha=s*.55;cx.strokeStyle=tc;cx.lineWidth=1.25;cx.setLineDash([5,4]);ring(X,Y,n.cP*z);cx.setLineDash([])}
-      if(who&&n.cP<n.cS*.995&&r>10){cx.globalAlpha=s*.8;cx.strokeStyle=tc;cx.lineWidth=1.5;ring(X,Y,n.cP*z)}
       cx.globalAlpha=s;if(n===hover){cx.strokeStyle=ink;cx.lineWidth=3;ring(X,Y,r+3)}
       if(n.o<.5&&A>.5){let done;
-        if(n.g){done=true;feet.push([n,X,Y+r,A]);const t=ci<0?Math.round(gv(n,'share'))+'%':pc(n),u=ci<0?'of taxes':'',m=Math.min(R,n.cP<n.cS?Math.max(n.cP*z*.94,R*(ci<0?.7:.45)):R);cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=tc;let a=Math.min(30,m*.62);font(a,800);a=Math.min(a,a*m*1.6/cx.measureText(t).width);if(a>=11){const two=u&&m>30;font(a,800);cx.fillText(t,X,Y-(two?a*.28:0));if(two){font(Math.max(11,a*.5));cx.fillText(u,X,Y+a*.58)}}}else if(q<.62){const up=ci<0?r-R:r;done=r>14&&label(n,X,Y-(ci<0?R:0),up,ink)}else done=label(n,X,Y+O,ci<0?R:r*Math.max(q,.8),tc);
+        if(n.g){done=true;feet.push([n,X,Y+r,A]);const t=ci<0?(gv(n,MEAS[meas].share)<1?gv(n,MEAS[meas].share):Math.round(gv(n,MEAS[meas].share)))+'%':pc(n),u=ci<0&&meas!=='left'?MEAS[meas].of:'',m=Math.min(R,ci>=0&&n.cP<n.cS?Math.max(n.cP*z*.94,R*.45):R);cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=tc;let a=Math.min(30,m*.62);font(a,800);a=Math.min(a,a*m*1.6/cx.measureText(t).width);if(a>=11){font(Math.max(11,a*.5));const two=u&&m>30&&cx.measureText(u).width<m*1.6;font(a,800);cx.fillText(t,X,Y-(two?a*.28:0));if(two){font(Math.max(11,a*.5));cx.fillText(u,X,Y+a*.58)}}else{cx.fillStyle=ink;font(13,800);cx.fillText(t,X,Y-r-10)}}else if(q<.62){const up=ci<0?r-R:r;done=r>14&&label(n,X,Y-(ci<0?R:0),up,ink)}else done=label(n,X,Y+O,ci<0?R:r*Math.max(q,.8),tc);
         if(n.parent===root&&done!==true)later.push(n)}}
   }
   if(n.kids&&n.o>0){for(const k of n.kids)paint(k,x,y,sc*(n===root?1:1),n===root?1:A*n.o)}
   if(n!==root&&n.o>.6&&A>.5&&(r>70||n.parent===root))later.push(n)}
 const disc=(x,y,r)=>{cx.beginPath();cx.arc(x,y,Math.max(r,.4),0,7);cx.fill()},ring=(x,y,r)=>{cx.beginPath();cx.arc(x,y,r,0,7);cx.stroke()};
+const tight=v=>v>=999500?'$'+(v/1e6).toFixed(2)+'M':v>=9950?'$'+Math.round(v/1e3)+'K':v>=950?'$'+(v/1e3).toFixed(1)+'K':'$'+v;
 function people(n,x,y,a){const F=foot(),v=n.g.people[gi()],c=Math.round(v),w=13;cx.globalAlpha=a;cx.fillStyle=ink;cx.textAlign='center';cx.textBaseline='middle';
   font(W<600?13:15);cx.fillText(n.name,x,y+11);font(W<600?13:15,800);cx.fillText(short(amt(n)),x,y+(W<600?25:29));
   const wide=Math.min(c,w)*F.pitch,X=x-wide/2+F.pitch/2,Y=y+F.text+F.pitch/2+4;cx.beginPath();for(let i=0;i<c;i++){const px=X+i%w*F.pitch,py=Y+Math.floor(i/w)*F.pitch;cx.moveTo(px+F.dot,py);cx.arc(px,py,F.dot,0,7)}cx.fill();
-  if(F.cap){font(13);cx.fillStyle=mute;cx.fillText(`${v<10?v.toFixed(1):c} million people`,x,Y+Math.ceil(c/w)*F.pitch+7)}cx.globalAlpha=1}
+  if(F.cap){font(13);cx.fillStyle=mute;const cy=Y+Math.ceil(c/w)*F.pitch+7;cx.fillText(`${v<10?v.toFixed(1):c}M people`,x,cy);cx.fillText('avg '+tight(n.g.avg[MEAS[meas].avg][gi()]),x,cy+17)}cx.globalAlpha=1}
 function draw(){
   const dp=Math.min(devicePixelRatio||1,2);cx.setTransform(dp,0,0,dp,0,0);cx.globalAlpha=1;cx.clearRect(0,0,W,H);later=[];words=[];feet=[];paint(root,0,0,1,1);for(const f of feet)people(...f);
   cx.globalAlpha=1;const used=[];cx.textAlign='center';cx.textBaseline='middle';
@@ -297,7 +300,7 @@ function pick(x,y){let hit=null;const f=n=>{for(const k of n.kids){if(!(k.sr>.2)
   return hit}
 const xy=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
 cv.addEventListener('pointermove',e=>{if(anim||e.pointerType==='touch'||!root)return;const n=pick(...xy(e));if(n!==hover){hover=n;draw()}cv.classList.toggle('hit',!!n);
-  const t=$('tip');if(!n||e.buttons){t.style.opacity=0;return}t.replaceChildren(el('b',{},ci<0?money(amt(n)):`${pc(n)}, ${n.now>=n.prev?'up':'down'} ${money(Math.abs(n.now-n.prev))}`),n.name+(n.sub?`, ${n.sub}`:''),ci<0?(n.g?`: ${ppl(n)}, ${gv(n,'share')}% of federal taxes, ${gv(n,'inc')}% of income`:''):` (${short(n.prev)} in ${yr(ci)}, ${short(n.now)} in ${yr(yi)})`);
+  const t=$('tip');if(!n||e.buttons){t.style.opacity=0;return}t.replaceChildren(el('b',{},ci<0?money(amt(n)):`${pc(n)}, ${n.now>=n.prev?'up':'down'} ${money(Math.abs(n.now-n.prev))}`),n.name+(n.sub?`, ${n.sub}`:''),ci<0?(n.g?`: ${ppl(n)}, ${gv(n,MEAS[meas].share)}% ${MEAS[meas].of}`:''):` (${short(n.prev)} in ${yr(ci)}, ${short(n.now)} in ${yr(yi)})`);
   t.style.opacity=1;const w=t.offsetWidth,h=t.offsetHeight;t.style.transform=`translate(${Math.min(e.clientX+16,innerWidth-w-8)}px,${e.clientY+20+h>innerHeight?e.clientY-h-12:e.clientY+20}px)`});
 cv.addEventListener('pointerleave',()=>{$('tip').style.opacity=0;if(hover){hover=null;draw()}});
 let last=0,lastN=null,selected=null;
@@ -318,7 +321,8 @@ function homeFit(){if(side==='who'){layout();const f=fit(root);return{...f,base:
   if(sp){split=true;for(const n of all)n.r=ci<0?n.tS:Math.max(n.tS,n.tP);all.forEach((n,i)=>[n.tx,n.ty,n.tR]=keep[i])}
   return{...f,k:sp?f.k:k,base:k}}
 function controls(){const w=side==='who',p=(i,v)=>$(i).setAttribute('aria-pressed',v);p('fo',side==='out');p('fi',side!=='out');p('bs',!w);p('bw',w);p('s0',!split);p('s1',split);
-  $('by').hidden=side==='out';$('vw').hidden=w;$('al').hidden=w;document.querySelector('.vote').hidden=side!=='out';document.querySelector('.key').hidden=w&&W<600;$('sp').hidden=side!=='out'||!voteOn}
+  $('by').hidden=side==='out';$('ms').hidden=!w;p('mi',meas==='income');p('mt',meas==='tax');p('ml',meas==='left');$('vw').hidden=w;$('al').hidden=w;document.querySelector('.vote').hidden=side!=='out';document.querySelector('.key').hidden=w&&W<600;$('sp').hidden=side!=='out'||!voteOn}
+function show(m){if(m===meas)return;measure(trees.who.root,m);controls();refresh(900)}
 function part(v){split=v;if(v&&!voteOn){voteOn=true;$('vote').checked=true}controls();values();for(const m of all)if(m!==root)m.open=mode==='all'&&!!m.kids;home();head()}
 function flow(sd,quiet){if(sd===side)return;stop();
   if(sd!=='out'&&voteOn){voteOn=split=false;$('vote').checked=false}
@@ -335,10 +339,10 @@ function setMode(m){mode=m;for(const n of all)if(n!==root&&n.kids)n.open=m==='al
 function refresh(ms=450,even){values();layout();
   let to=null;if(!moved&&side==='who'){to=focus===root?homeFit():fit(focus);if(even&&focus!==root)to.k=Math.min(to.k,cam.k)}else if(!moved){let g=focus;while(g!==root&&!(g.r>0))g=g.parent;const f=g===root?homeFit():fit(g);to={x:f.x,y:f.y,k:parted()?f.k:Math.min(f.k,cam.k)};if(even)to.k=cam.k}
   go(to,ms,even);head();if(!$('q').value)panel(selected||focus,true);track()}
-function head(){const y=yr(yi);$('y').value=y;$('yr').textContent=y;$('ys').textContent=side==='who'?(yi===hi?'latest data':'CBO data'):y===2027?'request':y===2026?'estimate':'actual';$('title').textContent=side==='who'?`Who paid federal taxes in ${y}`:parted()?`Defense and everything else in ${y}`:side==='in'?(y>2025?`Where the ${y} federal money comes from`:`Where the ${y} federal money came from`):y>2025?`Where the ${y} federal budget goes`:`Where the ${y} federal budget went`;
+function head(){const y=yr(yi);$('y').value=y;$('yr').textContent=y;$('ys').textContent=side==='who'?(yi===hi?'latest data':'CBO data'):y===2027?'request':y===2026?'estimate':'actual';$('title').textContent=side==='who'?MEAS[meas].title(y):parted()?`Defense and everything else in ${y}`:side==='in'?(y>2025?`Where the ${y} federal money comes from`:`Where the ${y} federal money came from`):y>2025?`Where the ${y} federal budget goes`:`Where the ${y} federal budget went`;
   $('y').setAttribute('aria-valuetext',`${y}, ${money(amt(root))}`);
   const k=$('kc'),who=side==='who'&&ci<0,two=parted()&&ci<0&&focus===root,pair=(st,t)=>el('span',{style:'display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin-right:8px'},el('u',{style:st+';margin:0'}),t);k.hidden=ci<0&&!who&&!two;
-  if(who)k.replaceChildren(pair(`background:${STEP[6][0]}`,'federal taxes paid'),pair('border:1.5px solid var(--ink)','share of income, same scale'),pair('background:var(--ink);width:6px;height:6px','1 million people'));
+  if(who)k.replaceChildren(pair('background:var(--ink);width:6px;height:6px','1 million people'),W<600?'':'avg: per household');
   if(two)k.replaceChildren(pair(`background:${FAM.security[0]}`,'Defense'),pair('background:var(--ink)','Everything else'));
   $('wt').hidden=ci>=0&&innerWidth<1300;if(ci>=0)k.replaceChildren(el('u',{style:`background:${DOWN[1]}`}),'shrank',el('u',{style:`background:${SAME}`}),'same',el('u',{style:`background:${UP[1]}`}),'grew',el('u',{className:'o'}),`size in ${yr(ci)}`)}
 const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>';
@@ -357,7 +361,7 @@ function track(){const n=selected||focus,g=$('tr'),w=g.clientWidth,h=g.clientHei
     (ci>=0?`<path d="M${x(ci)},${t}V${b}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="4 3"/>`:'')+
     (side==='who'?[1979,1990,2000,2010,2023]:[1976,1980,1990,2000,2010,2020,2027]).filter(q=>w>600||q!==1980&&(w>420||q!==2020)).map(q=>tx(x(q-Y0),h-3,q,q===yr(lo)?'start':q===yr(hi)?'end':'')).join('')+
     (mx>1&&!duo?tx(Math.min(w,Math.max(0,x(pk+lo))),t-5,`Peak ${short(v[pk])} in ${yr(pk+lo)}`,x(pk+lo)>w-90?'end':x(pk+lo)<90?'start':''):'');
-  $('wt').textContent=`${n===root?(side==='who'?'All federal taxes counted':side==='in'?'All money in':'Whole budget'):n.name}${voteOn?', yearly vote only':''}, ${adj||side==='who'?'in 2027 dollars':'dollars as reported at the time'}`}
+  $('wt').textContent=`${n===root?(side==='who'?MEAS[meas].line:side==='in'?'All money in':'Whole budget'):n.name}${voteOn?', yearly vote only':''}, ${adj||side==='who'?'in 2027 dollars':'dollars as reported at the time'}`}
 const up=()=>{if(focus===root)return;const p=focus.parent;if(mode==='grouped')focus.open=false;p===root?home():enter(p)};
 const setHash=n=>{const t=n.topic||(side==='who'?'who-pays':side==='in'?'money-in':parted()?'yearly-vote':'');try{if(location.hash.slice(1)!==t)history.replaceState(null,'',t?'#'+t:location.pathname+location.search)}catch{}};
 function tabs(){const b=$('tabs'),cur=focus.topic;if(!b.children.length){
@@ -368,7 +372,7 @@ function tabs(){const b=$('tabs'),cur=focus.topic;if(!b.children.length){
 
 // ---------- side panel ----------
 const diff=n=>n.now-n.prev,sg=x=>(x<0?'−':'+')+short(Math.abs(x));
-function row(k,max){const w=ci<0?amt(k):Math.abs(diff(k));return el('li',{},el('button',{onclick:()=>enter(k)},el('span',{},k.name+(k.flow!==side?` (${k.g?'who pays':'money '+k.flow})`:''),k.g&&ci<0?el('small',{},`${ppl(k)}, ${gv(k,'share')}% of taxes, ${gv(k,'inc')}% of income`):''),el('b',{},ci<0?short(w):`${sg(diff(k))}, ${pc(k)}`),el('i',{style:`width:${100*w/max}%;background:${ci<0?own(k)[0]:diff(k)<0?DOWN[1]:UP[1]}`})))}
+function row(k,max){const w=ci<0?amt(k):Math.abs(diff(k));return el('li',{},el('button',{onclick:()=>enter(k)},el('span',{},k.name+(k.flow!==side?` (${k.g?'who pays':'money '+k.flow})`:''),k.g&&ci<0?el('small',{},`${ppl(k)}, ${gv(k,MEAS[meas].share)}% ${MEAS[meas].of}`):''),el('b',{},ci<0?short(w):`${sg(diff(k))}, ${pc(k)}`),el('i',{style:`width:${100*w/max}%;background:${ci<0?own(k)[0]:diff(k)<0?DOWN[1]:UP[1]}`})))}
 // money in: what was spent, what came in, and the gap that was borrowed
 const inn=k=>{const m=data.money_in,v=k==='gap'?m.outlays[yi]-m.receipts[yi]:m[k][yi];return v/(adj?data.deflator[yi]:1)};
 const pay=()=>({b:100*inn('gap')/inn('outlays')});
@@ -391,10 +395,12 @@ function wealth(){const w=data.who.wealth,ks=Object.keys(w),q=w[Math.max(yr(yi),
     el('p',{},NOTAX)]}
 function whoPanel(n){const f=[],y=yr(yi),g=n.g;
   if(n===root){const t=root.kids[7],b=root.kids[0];
-    f.push(el('p',{},`The top 1% by income, ${ppl(t)}, had ${gv(t,'inc')}% of all income and paid ${gv(t,'share')}% of these taxes. The lowest 20%, ${ppl(b)}, had ${gv(b,'inc')}% of income and paid ${gv(b,'share')}%.`),
-      el('p',{className:'m'},'Solid circles are taxes paid. Outlines show each group\'s share of income at the same scale, so a solid circle past its outline means a larger share of taxes than of income. Each dot is about a million people, children included.'));return f}
+    const line=(k,l)=>el('li',{},l,el('b',{},gv(k,'inc')+'%'),el('b',{},gv(k,'share')+'%'),el('b',{},gv(k,'leftShare')+'%'));
+    f.push(el('p',{},{income:'All income before taxes and aid, split by who received it.',tax:'All income, payroll, company and excise taxes, split by who paid them.',left:'Income, plus aid such as Medicaid and food help, minus federal taxes.'}[meas]),
+      el('p',{className:'m'},'Circles stay at one dollar scale when you switch between Income, Taxes paid and Left. Each dot is about a million people, children included.'),
+      el('h3',{},'Each group\'s share'),el('ul',{className:'keyed tri'},el('li',{},el('span'),el('b',{},'Income'),el('b',{},'Taxes'),el('b',{},'Left')),...root.kids.map(k=>line(k,k.name))));return f}
   const v0=g.avg.map(a=>a[gi()]);f.push(el('p',{className:'m'},SPOT[n.topic]),el('p',{},`About ${ppl(n)} in ${g.homes[gi()].toFixed(1)} million households. ${g.kids[gi()]}% are children and ${g.old[gi()]}% are 65 or older.`));
-  f.push(el('p',{},`${gv(n,'share')}% of federal taxes, with ${gv(n,'inc')}% of all income.`),el('p',{},`On average this group paid ${gv(n,'rate')}% of its income in federal taxes.`));
+  f.push(el('p',{},`This group had ${gv(n,'inc')}% of all income, paid ${gv(n,'share')}% of federal taxes, and had ${gv(n,'leftShare')}% of what was left.`),el('p',{},`On average this group paid ${gv(n,'rate')}% of its income in federal taxes.`));
   const fl=g.floor[gi()];if(fl)f.push(el('p',{className:'m'},`A two-person household needed at least $${fl.toLocaleString('en-US')} of income to be in this group.`));
   f.push(el('h3',{},'The average household'),el('ul',{className:'keyed'},...[['Income',v0[0],''],['Aid, such as Medicaid and food help',v0[1],'+'],['Federal taxes',v0[2],'−'],['Left after both',v0[3],'']].map(([a,v,p])=>el('li',{},a,el('b',{},p+usd(v))))));
   const nm=['Income tax','Payroll tax','Company tax','Fuel and other excise taxes'],v=g.kinds.map(k=>k[gi()]);
@@ -406,6 +412,7 @@ const whoNotes=()=>[el('h3',{},'What this can and cannot show'),
   el('details',{},el('summary',{},'What these numbers are'),
     el('p',{},'Income is counted before taxes and before aid such as Medicaid and food assistance. It includes wages, business and investment income, and Social Security and Medicare benefits. Everyone is ranked by household income, adjusted for household size, then split into five groups of nearly equal numbers of people. The government calls these quintiles, or fifths. The top 20% is split further because incomes spread out so much there.'),
     el('p',{},'Taxes are income, payroll, company and excise taxes. Company taxes are assigned to the people estimated to bear them, mostly owners of investments and partly workers. Payroll taxes include the employer\'s share. State and local taxes, tariffs and estate taxes are not included, so the total is lower than on the By source view.'),
+    el('p',{},'Left after taxes and aid is not the same as cash in hand. Aid includes health coverage counted at what it costs the government, and Medicaid and children\'s health insurance made up about two thirds of aid to the lowest 20% in 2023. State and local taxes have not been taken off.'),
     el('p',{},'Group totals are worked out from the published averages and shares. Averages are rounded to the nearest $100 and shown in 2027 dollars. An average can sit well above what a typical household has, above all in the top 1%.'),
     el('p',{},'Sources: Congressional Budget Office, ',A('https://www.cbo.gov/publication/62761','The Distribution of Household Income, 2023'),'. Federal Reserve, ',A('https://www.federalreserve.gov/releases/z1/dataviz/dfa','Distributional Financial Accounts'),', last quarter of each year, or the latest available.'))];
 // defense beside everything else, counted only within the yearly vote
@@ -418,7 +425,7 @@ function partPanel(){const f=[],y=yr(yi),d=root.kids.find(k=>k.topic==='defense'
   f.push(el('p',{className:'m'},'Everything else includes veterans\' health care, border security and foreign aid, as well as housing, education and research. Nearly all of Social Security, Medicare and Medicaid is missing because it does not need a yearly vote.'));return f}
 function panel(n,keep){const s=$('side'),f=[],y=yr(yi),j=data,st=s.scrollTop;
   if(n!==root){const c=el('div',{className:'crumb'});const path=[];for(let p=n.parent;p;p=p.parent)path.unshift(p);path.forEach((p,i)=>c.append(el('button',{onclick:()=>enter(p)},p.name),i<path.length-1?'/':''));f.push(c)}
-  const V=amt(n),tot=amt(root),C=ci>=0,nm=n===root?(side==='who'?'Federal taxes, by income group':side==='in'?'Taxes and borrowing':voteOn?'What Congress votes on each year':y===2027?'The whole request':'The whole budget'):n.name;
+  const V=amt(n),tot=amt(root),C=ci>=0,nm=n===root?(side==='who'?MEAS[meas].name:side==='in'?'Taxes and borrowing':voteOn?'What Congress votes on each year':y===2027?'The whole request':'The whole budget'):n.name;
   f.push(el('h2',{},nm),el('div',{className:'big'},C?(Math.abs(diff(n))<.5?'No change':`${diff(n)<0?'Down':'Up'} ${short(Math.abs(diff(n)))}`):money(V)));
   if(C){f.push(el('p',{},n.prev<=0?`Nothing here in ${yr(ci)}, ${money(n.now)} in ${y}.`:n.now<=0?`${money(n.prev)} in ${yr(ci)}, nothing in ${y}.`:`From ${money(n.prev)} in ${yr(ci)} to ${money(n.now)} in ${y}, ${pct(n)>=10?`${Math.round(pct(n)+1)} times as much`:pct(n)<0?`${pc(n).slice(1)} less`:pc(n)==='No change'?'about the same':`${pc(n).slice(1)} more`}${unit()}.`));
     if(n.sub)f.push(el('p',{className:'m'},n.sub));
@@ -466,7 +473,7 @@ function panel(n,keep){const s=$('side'),f=[],y=yr(yi),j=data,st=s.scrollTop;
 $('q').addEventListener('input',e=>{if(!root)return;const q=e.target.value.trim().toLowerCase();if(q.length<2){panel(focus);return}
   const w=q.split(/\s+/),r=[...trees.out.all,...trees.in.all,...trees.who.all].filter(n=>n.parent&&w.every(x=>`${n.name} ${n.sub||''}`.toLowerCase().includes(x))).sort((a,b)=>b.now-a.now||b.top-a.top),c=r.slice(0,40);
   $('side').replaceChildren(el('h2',{},r.length?`${r.length} match${r.length>1?'es':''}`:'No match'),el('p',{className:'m'},r.length?(r.length>40?'Showing the 40 largest.':'Pick one to fly to it.'):'Try a shorter word, or an agency name.'),el('ul',{},...c.map(n=>row(n,Math.max(1,...c.map(k=>ci<0?amt(k):Math.abs(diff(k))))))))});
-$('fo').onclick=()=>flow('out');$('fi').onclick=()=>flow('in');$('mg').onclick=()=>setMode('grouped');$('ma').onclick=()=>setMode('all');$('bs').onclick=()=>flow('in');$('bw').onclick=()=>flow('who');$('s0').onclick=()=>part(false);$('s1').onclick=()=>part(true);
+$('fo').onclick=()=>flow('out');$('fi').onclick=()=>flow('in');$('mg').onclick=()=>setMode('grouped');$('ma').onclick=()=>setMode('all');$('bs').onclick=()=>flow('in');$('bw').onclick=()=>flow('who');$('mi').onclick=()=>show('income');$('mt').onclick=()=>show('tax');$('ml').onclick=()=>show('left');$('s0').onclick=()=>part(false);$('s1').onclick=()=>part(true);
 $('vote').onchange=e=>{voteOn=e.target.checked;if(!voteOn&&split){part(false);return}controls();refresh()};$('adj').onchange=e=>{adj=e.target.checked;refresh();minK=homeFit().base;draw()};
 for(let y=2026;y>=1976;y--)$('cy').append(el('option',{value:y},y));
 const compare=v=>{cmp=v;$('cmp').value=v;refresh(600)};$('cmp').onchange=e=>compare(e.target.value);
