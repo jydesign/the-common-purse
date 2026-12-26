@@ -93,3 +93,23 @@ print('circles minus receipts, largest $M',(shown-R0).abs().max(),(shown-R0).abs
 j=json.load(open(out)); j['money_in']=dict(receipts=[round(x) for x in R0],outlays=[round(x) for x in O0],topics=src)
 json.dump(j,open(out,'w'),ensure_ascii=False,separators=(',',':'))
 for t in src: print(t['name'],[(a[0],a[1][-1] if a[1][0]+len(a[1])-2==51 else 0) for a in t['groups'][0][2]])
+
+# ---------- who pays: CBO, The Distribution of Household Income 2023; wealth: Federal Reserve Distributional Financial Accounts ----------
+import glob
+F=sys.argv[7]; cb=lambda k:(lambda q:q[q.household_type.eq('all_households')] if 'household_type' in q else q)(pd.read_csv(glob.glob(f'{F}/*_table_{k}_*')[0]))
+demo,mins,tax,rate,inc,shr=[cb(k) for k in('01','02','07','09','10','12')]
+cy=list(range(1979,2024)); at=lambda q,g,c:q[q.income_group.eq(g)].set_index('year')[c].loc[cy]
+GR=[('lowest-fifth','Lowest fifth','lowest_quintile'),('second-fifth','Second fifth','second_quintile'),('middle-fifth','Middle fifth','middle_quintile'),('fourth-fifth','Fourth fifth','fourth_quintile'),
+ ('81-to-90','81st to 90th percent','percentiles_81_90'),('91-to-95','91st to 95th percent','percentiles_91_95'),('96-to-99','96th to 99th percent','percentiles_96_99'),('top-1-percent','Top 1%','top_1_percent')]
+KIND=['individual_inc_tax','payroll_taxes','corporate_inc_tax','excise_taxes']; hh=at(demo,'all_quintiles','num_households')
+# CBO reports every year in 2023 dollars; one GDP price step brings that to 2027 dollars. Values in $ millions
+up=gd.loc['2027']/gd.loc['2023']; total={c:at(tax,'all_quintiles',c)*hh*up for c in ['federal_taxes']+KIND}
+two=mins[mins.household_size.eq(2)].set_index('year').loc[cy]
+who=[dict(id=i,name=n,tax=[round(x) for x in total['federal_taxes']*at(shr,g,'federal_taxes')/100],inc=at(inc,g,'inc_before_transfers_taxes').tolist(),share=at(shr,g,'federal_taxes').tolist(),
+  rate=at(rate,g,'federal_taxes').tolist(),kinds=[[round(x) for x in total[c]*at(shr,g,c)/100] for c in KIND],floor=[int(x) for x in two[g]]) for i,n,g in GR]
+w=pd.read_csv(f'{F}/dfa-networth-shares.csv'); w['y']=w.Date.str[:4].astype(int); w=w.pivot(index='Date',columns='Category',values='Net worth')
+W={}
+for q in w.index: W[q[:4]]=[q[5:],round(w.loc[q,'Bottom50'],1),round(w.loc[q,'Next40'],1),round(w.loc[q,'Next9'],1),round(w.loc[q,'RemainingTop1'],1),round(w.loc[q,'TopPt1'],1)]
+j['who']=dict(first=1979,groups=who,wealth=W); json.dump(j,open(out,'w'),ensure_ascii=False,separators=(',',':'))
+for a in(0,-1): print(cy[a],'taxes $B',round(total['federal_taxes'].iloc[a]/1e3),'share sum',round(sum(g['share'][a] for g in who),1),'income sum',round(sum(g['inc'][a] for g in who),1),[(g['name'],g['share'][a],g['inc'][a],g['rate'][a]) for g in who])
+print('CBO total vs receipts 2023, 2027$B',round(total['federal_taxes'].iloc[-1]/1e3),round(R0['2023']/1e3*gd.loc['2027']/gd.loc['2023'])); print({k:W[k] for k in('1989','2023','2026')}, w.loc['2026:Q2'].to_dict())
