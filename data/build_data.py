@@ -65,3 +65,31 @@ chk=pd.DataFrame(dict(net=net,drawn=drawn,back=bk,undist=U,resid=res,err=drawn-b
 print('accounts',sum(len(c[2]) for t in topics for c in t['groups']))
 print((I/1e3).round(1).T.to_string())
 json.dump(dict(first=1976,deflator=[round(x/gd.iloc[-1],5) for x in gd],net=[round(x) for x in net],other=[round(x) for x in U-res],topics=topics),open(out,'w'),ensure_ascii=False,separators=(',',':'))
+
+# ---------- money in: receipts by source, plus borrowing (outlays minus receipts) ----------
+rec,outl=sys.argv[4:6]   # BUDGET-2027-DB-3.xlsx (receipts), BUDGET-2027-DB-2.xlsx (outlays)
+r=pd.read_excel(rec); o=pd.read_excel(outl)
+for c in Y:
+    r[c]=pd.to_numeric(r[c],errors='coerce').fillna(0)/1e3; o[c]=pd.to_numeric(o[c],errors='coerce').fillna(0)/1e3
+code=r['Source Category Code'].astype(int); an=r['Account Name'].astype(str); sub=r['Source Subcategory Name'].astype(str)
+SRC=[('income-tax','Income taxes on people',931,[]),
+ ('payroll-tax','Payroll taxes',933,[('FOASI','Social Security: retirement and survivors'),('FDI','Social Security: disability'),('FHI','Medicare hospital insurance'),('State Accounts','State unemployment taxes'),('FUTA','Federal unemployment tax'),('Unemployment','Unemployment taxes (before they were split out)'),('Rail','Railroad retirement taxes'),('retirement|Retirement','Federal employees paying into their pensions'),('.','Other payroll contributions')]),
+ ('corporate-tax','Income taxes on companies',932,[]),
+ ('tariffs','Tariffs and customs',936,[('America First','America First tariffs (as named in the budget)'),('Harbor|Maritime','Harbor and shipping fees'),('.','Other tariffs and customs duties')]),
+ ('excise-tax','Excise taxes',934,[('Highway Trust Fund, Deposits|Transportation Fuels','Fuel and truck taxes, less fuel credits'),('Airport','Air travel taxes'),('Alcohol','Alcohol'),('Tobacco','Tobacco'),('Stock Repurchase','Company stock buybacks'),('Pharmaceutical','Brand-name drug makers fee'),('Health Insurance Providers','Health insurers fee'),('Windfall','Windfall profit tax on oil'),('Telephone','Telephone tax'),('.','Other excise taxes')]),
+ ('estate-tax','Estate and gift taxes',935,[]),
+ ('other-revenue','Fees, fines and other revenue',937,[('Federal Reserve','Federal Reserve earnings'),('Risk Adjustment','Health insurer risk payments'),('Universal Service','Phone and internet access fund'),('Fines|Forfeit|Penalt','Fines and forfeitures'),('.','Other fees and receipts')])]
+R0=r[Y].sum(); O0=o[Y].sum(); src=[]; shown=0
+for k,n,c,rules in SRC:
+    s=r[code.eq(c)]; lab=s['Account Name'].astype(str).map(lambda a:next((l for p,l in rules if re.search(p,a)),n))
+    q=s.groupby(lab)[Y].sum().round(); q=q.where(q>=1,0); shown=shown+q.sum()
+    src.append(dict(id=k,name=n,groups=[[n,n,[[l,pack(q.loc[l])] for l in q.index if pack(q.loc[l])]]]))
+gap=O0-R0
+src.append(dict(id='borrowing',name='Borrowing',groups=[['Borrowing','Borrowing',[['Borrowing',pack(gap.clip(lower=0).round())]]]]))
+h=pd.read_excel(sys.argv[6],header=None)   # Historical Table 1.1 (BUDGET-2027-TAB-2-1.xlsx): independent check
+h=h[h[0].astype(str).str.match(r'^\d{4}$')].copy(); h.index=h[0].astype(str); yy=[y for y in Y if y in h.index]
+print('vs table 1.1, largest gap $M: receipts',(R0[yy]-h.loc[yy,1].astype(float)).abs().max(),'outlays',(O0[yy]-h.loc[yy,2].astype(float)).abs().max(),'years',yy[0],yy[-1])
+print('circles minus receipts, largest $M',(shown-R0).abs().max(),(shown-R0).abs().idxmax(),'surplus years',[y for y in Y if gap[y]<0])
+j=json.load(open(out)); j['money_in']=dict(receipts=[round(x) for x in R0],outlays=[round(x) for x in O0],topics=src)
+json.dump(j,open(out,'w'),ensure_ascii=False,separators=(',',':'))
+for t in src: print(t['name'],[(a[0],a[1][-1] if a[1][0]+len(a[1])-2==51 else 0) for a in t['groups'][0][2]])
