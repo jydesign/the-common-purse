@@ -161,7 +161,7 @@ function build(j){
     const c=[...n.kids].sort((a,b)=>rr(b)-rr(a)).map(k=>({k,r:rr(k)+m}));d3.packSiblings(c);const e=d3.packEnclose(c);c.forEach(q=>{q.k.bx=q.x-e.x;q.k.by=q.y-e.y;q.k.br=q.r})}
   for(const n of all)n.a=1;trees[sd]={root,all}}
   {const w=j.who,o=w.first-Y0,ser=a=>{const z=new Float64Array(N);a.forEach((v,i)=>z[o+i]=Math.max(0,v));return z},total=w.groups[0].tax.map((_,i)=>d3.sum(w.groups,g=>g.tax[i]));
-  root={name:'All households',parent:null,open:true,flow:'who',a:1};root.kids=w.groups.map((g,i)=>({name:g.name,parent:root,kids:null,open:false,flow:'who',topic:g.id,g,c:STEP[i],S:ser(g.tax),D:new Float64Array(N),G:ser(g.inc.map((v,q)=>v*total[q]/100)),a:1,bx:0,by:0,br:1}));
+  root={name:'All households',parent:null,open:true,flow:'who',a:1};root.kids=w.groups.map((g,i)=>({name:g.name,parent:root,kids:null,open:false,flow:'who',topic:g.id,g,c:STEP[i],S:ser(g.tax),D:new Float64Array(N),G:ser(g.inc.map((v,q)=>v*total[q]/100)),a:1,bx:0,by:0,br:1}));for(const n of root.kids)n.big=Math.sqrt(Math.max(...n.S,...n.G));
   root.S=ser(total);root.D=new Float64Array(N);all=[root,...root.kids];for(const n of all)n.top=Math.max(...n.S);trees.who={root,all}}
   values();for(const sd of['who','in','out']){use(sd);layout();for(const n of all)settle(n)}
 }
@@ -178,7 +178,7 @@ function layout(n=root){
   if(!n.kids||!n.open){n.tR=n.r;if(n.kids)for(const k of n.kids){k.tx=k.bx*.5;k.ty=k.by*.5;k.tR=k.r}return}
   for(const k of n.kids)layout(k);
   if(n.flow==='who'){ // two rows in income order: the lower four fifths, then the top fifth in four parts
-    let y=0;n.tR=1e5;const gapY=54/Math.max(minK,.04);for(const row of[n.kids.slice(0,4),n.kids.slice(4)]){const h=Math.max(...row.map(k=>k.tR)),cell=k=>Math.max(2*k.tR+130,66/Math.max(minK,.04)),w=d3.sum(row,cell);let x=-w/2;y+=h;for(const k of row){const c=cell(k);k.tx=x+c/2;k.ty=y;x+=c}y+=h+gapY}return}
+    const g=whoGrid(n.kids);for(const{k,x,y}of g.cells){k.tx=x;k.ty=y-k.tR}n.tR=1e5;return}
   if(n===root&&parted()){const g=n.kids.filter(k=>k.topic==='defense'),o=n.kids.filter(k=>k.topic!=='defense'),a=pack(g,14,n),b=pack(o,14,n),gap=Math.max(a,b)*.3;
     for(const k of g)k.tx-=a+gap/2;for(const k of o)k.tx+=b+gap/2;n.tR=1e5;return}
   const e=pack(n.kids,n===root?22:n.r*.012,n);n.tR=e?e+(n===root?0:n.r*.02):n.r}
@@ -193,10 +193,17 @@ function pack(kids,m,n){
         const d=Math.sqrt(dd)||1,o=(R-d)/d,w=a.r*a.r/(a.r*a.r+b.r*b.r);a.x-=dx*o*(1-w);a.y-=dy*o*(1-w);b.x+=dx*o*w;b.y+=dy*o*w}}}}
   const e=d3.packEnclose(q);for(const a of q){a.k.tx=a.x-e.x;a.k.ty=a.y-e.y}return e.r;
 }
+// how much room each group needs under its circle: name, amount, then one dot for every million people
+const foot=()=>W<600?{pitch:4.7,dot:1.7,cap:0,text:32,all:66,cell:84}:{pitch:6.4,dot:2.3,cap:18,text:36,all:96,cell:126};
+function whoGrid(kids){const F=foot(),rows=[kids.slice(0,4),kids.slice(4)],tall=d3.sum(rows,r=>2*Math.max(...r.map(k=>k.big))),fh=H-document.querySelector('.modes').offsetHeight-22-(W<900?54:12);
+  let k=Math.max(.012,(fh-2*F.all)/tall);const wide=k=>Math.max(...rows.map(r=>d3.sum(r,n=>Math.max(2*n.big*k+16,F.cell))));while(wide(k)>W-20&&k>.012)k*=.97;
+  let y=0;const cells=[];for(const r of rows){const c=n=>Math.max(2*n.big+16/k,F.cell/k);let x=-d3.sum(r,c)/2;y+=2*Math.max(...r.map(n=>n.big));for(const n of r){cells.push({k:n,x:x+c(n)/2,y});x+=c(n)}y+=F.all/k}
+  return{cells,k,h:y}}
 const settle=n=>{n.cx=n.tx??0;n.cy=n.ty??0;n.cR=n.tR??n.r;n.cS=n.tS;n.cP=n.tP;n.o=n.open?1:0;n.a=n.ta??1};
 const at=n=>{let x=0,y=0;for(let p=n;p.parent;p=p.parent){x+=p.tx;y+=p.ty}return[x,y,n.tR]};
-const fit=n=>{ // centre a circle (or everything) in the space the controls leave free
-  let[x,y,r]=at(n);r=Math.max(r,Math.sqrt(n.top)*.12);let w=r*2.1,h=w;const top=document.querySelector('.modes').offsetHeight+(n===root?(parted()?82:22):34),fh=H-top-(W<600?70:16)-(n.g?36:0),fw=W-28;
+const fit=n=>{
+  if(n===root&&side==='who'){const g=whoGrid(n.kids),t=document.querySelector('.modes').offsetHeight+22,fh=H-t-(W<900?54:12);return{x:0,y:g.h/2-(t+fh/2-H/2)/g.k,k:g.k}} // centre a circle (or everything) in the space the controls leave free
+  let[x,y,r]=at(n);r=Math.max(r,Math.sqrt(n.top)*.12);let w=r*2.1,h=w;const top=document.querySelector('.modes').offsetHeight+(n===root?(parted()?82:22):34),fh=H-top-(W<600?70:16)-(n.g?foot().all+6:0),fw=W-28;
   if(n===root&&n.kids.some(k=>k.tR>0)){const e=(f,s)=>d3[s](n.kids.filter(k=>k.tR>0),f),x0=e(k=>k.tx-k.tR,'min'),x1=e(k=>k.tx+k.tR,'max'),y0=e(k=>k.ty-k.tR,'min'),y1=e(k=>k.ty+k.tR,'max');x=(x0+x1)/2;y=(y0+y1)/2;w=x1-x0;h=y1-y0}
   const k=Math.min(fw/w,fh/h);return{x,y:y-(top+fh/2-H/2)/k,k}};
 
@@ -231,7 +238,7 @@ function label(n,x,y,r,c){ // name and amount inside a circle, only when they tr
     if(ic)icon(n.topic,x,y-h/2+ic/2,ic,c);cx.fillStyle=c;cx.textAlign='center';cx.textBaseline='middle';
     ls.forEach((l,i)=>cx.fillText(l,x,y+yy+(i+.5)*s*1.12));font(s*1.08,800);cx.fillText(val,x,y+h/2-s*.62);if(cx.globalAlpha>.5)words.push([x-r*.72,y-h/2,x+r*.72,y+h/2]);return true}
   if(T){icon(n.topic,x,y,Math.min(r*.95,30),c);return 1}return false}
-let later,words;
+let later,words,feet;
 function paint(n,px,py,sc,al){
   const x=px+n.cx*sc,y=py+n.cy*sc,X=(x-cam.x)*cam.k+W/2,Y=(y-cam.y)*cam.k+H/2,r=n.cR*sc*cam.k;n.sx=X;n.sy=Y;n.sr=r;
   if(X+r<0||X-r>W||Y+r<0||Y-r>H)return;
@@ -246,14 +253,18 @@ function paint(n,px,py,sc,al){
       if(who&&n.cP<n.cS*.995&&r>10){cx.globalAlpha=s*.8;cx.strokeStyle=tc;cx.lineWidth=1.5;ring(X,Y,n.cP*z)}
       cx.globalAlpha=s;if(n===hover){cx.strokeStyle=ink;cx.lineWidth=3;ring(X,Y,r+3)}
       if(n.o<.5&&A>.5){let done;
-        if(who)done=q>.6&&r>24&&label(n,X,Y,Math.min(R,Math.max(n.cP*z,R*.7)),tc);else if(q<.62){const up=ci<0?r-R:r;done=r>14&&label(n,X,Y-(ci<0?R:0),up,ink)}else done=label(n,X,Y+O,ci<0?R:r*Math.max(q,.8),tc);
+        if(n.g){done=true;feet.push([n,X,Y+r,A]);const t=ci<0?Math.round(gv(n,'share'))+'%':pc(n),u=ci<0?'of taxes':'',m=Math.min(R,n.cP<n.cS?Math.max(n.cP*z*.94,R*(ci<0?.7:.45)):R);cx.textAlign='center';cx.textBaseline='middle';cx.fillStyle=tc;let a=Math.min(30,m*.62);font(a,800);a=Math.min(a,a*m*1.6/cx.measureText(t).width);if(a>=11){const two=u&&m>30;font(a,800);cx.fillText(t,X,Y-(two?a*.28:0));if(two){font(Math.max(11,a*.5));cx.fillText(u,X,Y+a*.58)}}}else if(q<.62){const up=ci<0?r-R:r;done=r>14&&label(n,X,Y-(ci<0?R:0),up,ink)}else done=label(n,X,Y+O,ci<0?R:r*Math.max(q,.8),tc);
         if(n.parent===root&&done!==true)later.push(n)}}
   }
   if(n.kids&&n.o>0){for(const k of n.kids)paint(k,x,y,sc*(n===root?1:1),n===root?1:A*n.o)}
   if(n!==root&&n.o>.6&&A>.5&&(r>70||n.parent===root))later.push(n)}
 const disc=(x,y,r)=>{cx.beginPath();cx.arc(x,y,Math.max(r,.4),0,7);cx.fill()},ring=(x,y,r)=>{cx.beginPath();cx.arc(x,y,r,0,7);cx.stroke()};
+function people(n,x,y,a){const F=foot(),v=n.g.people[gi()],c=Math.round(v),w=13;cx.globalAlpha=a;cx.fillStyle=ink;cx.textAlign='center';cx.textBaseline='middle';
+  font(W<600?13:15);cx.fillText(n.name,x,y+11);font(W<600?13:15,800);cx.fillText(short(amt(n)),x,y+(W<600?25:29));
+  const wide=Math.min(c,w)*F.pitch,X=x-wide/2+F.pitch/2,Y=y+F.text+F.pitch/2+4;cx.beginPath();for(let i=0;i<c;i++){const px=X+i%w*F.pitch,py=Y+Math.floor(i/w)*F.pitch;cx.moveTo(px+F.dot,py);cx.arc(px,py,F.dot,0,7)}cx.fill();
+  if(F.cap){font(13);cx.fillStyle=mute;cx.fillText(`${v<10?v.toFixed(1):c} million people`,x,Y+Math.ceil(c/w)*F.pitch+7)}cx.globalAlpha=1}
 function draw(){
-  const dp=Math.min(devicePixelRatio||1,2);cx.setTransform(dp,0,0,dp,0,0);cx.globalAlpha=1;cx.clearRect(0,0,W,H);later=[];words=[];paint(root,0,0,1,1);
+  const dp=Math.min(devicePixelRatio||1,2);cx.setTransform(dp,0,0,dp,0,0);cx.globalAlpha=1;cx.clearRect(0,0,W,H);later=[];words=[];feet=[];paint(root,0,0,1,1);for(const f of feet)people(...f);
   cx.globalAlpha=1;const used=[];cx.textAlign='center';cx.textBaseline='middle';
   if(parted()&&focus===root)for(const d of[true,false]){const ks=root.kids.filter(k=>(k.topic==='defense')===d&&k.sr>1);if(!ks.length)continue;
     const x=(Math.min(...ks.map(k=>k.sx-k.sr))+Math.max(...ks.map(k=>k.sx+k.sr)))/2,y=Math.min(...ks.map(k=>k.sy-k.sr))-(W<600?40:50),V=d3.sum(ks,amt),a=W<600?20:28,b=W<600?13:16;
@@ -263,10 +274,9 @@ function draw(){
   for(const n of later)n.side=false;const kb=document.querySelector('.key'),keyW=kb.offsetWidth+26,keyH=kb.offsetHeight+16,topBar=document.querySelector('.modes').offsetHeight+16;
   const free=(b,n)=>b[0]>=0&&b[2]<=W&&b[1]>=topBar&&b[3]<=H-(W<600?46:0)&&!(b[0]<keyW&&b[3]>H-keyH)&&!(b[2]>W-168&&b[3]>H-66)&&!used.some(u=>u[0]<b[2]&&u[2]>b[0]&&u[1]<b[3]&&u[3]>b[1])&&(!n||root.kids.every(k=>{if(!k.sr)return true;const dx=Math.max(b[0]+4-k.sx,0,k.sx-b[2]+4),dy=Math.max(b[1]+2-k.sy,0,k.sy-b[3]+2);return Math.hypot(dx,dy)>=k.sr}));
   for(let i=0;i<later.length;i++){const n=later[i],ringed=n.o>.6&&n.sr>70&&!n.side,s=ringed&&n.parent===root?16:13;font(s,ringed?800:600);
-    const ls=ringed?[`${n.name}  ${ci<0?short(amt(n)):pc(n)}`]:(n.g?wrap(W<600&&/percent/.test(n.name)?n.name.replace(/(\d+)\w+ to (\d+)\w+ percent/,'$1–$2%'):n.name,Math.max(46,n.sr*2+4)).concat(ci<0?short(amt(n)):pc(n)):wrap(n.name,100)),w=Math.max(...ls.map(l=>cx.measureText(l).width)),h=ls.length*s*1.12;
+    const ls=ringed?[`${n.name}  ${ci<0?short(amt(n)):pc(n)}`]:wrap(n.name,100),w=Math.max(...ls.map(l=>cx.measureText(l).width)),h=ls.length*s*1.12;
     if(ringed){let X,Y,b;const ok=[1,.84].some(f=>[270,90,300,240,60,120,325,215,35,145].some(d=>{const t=d*Math.PI/180;X=n.sx+n.sr*f*Math.cos(t);Y=n.sy+n.sr*f*Math.sin(t);b=[X-w/2-10,Y-h/2-6,X+w/2+10,Y+h/2+6];return free(b)&&root.kids.every(k=>k===n||inside(n,k)||k.a<.5||Math.hypot(Math.max(b[0]-k.sx,0,k.sx-b[2]),Math.max(b[1]-k.sy,0,k.sy-b[3]))>k.sr-7)&&!words.some(u=>u[0]<b[2]&&u[2]>b[0]&&u[1]<b[3]&&u[3]>b[1])}));if(!ok||w>n.sr*1.9){if(n.parent===root&&focus===root){n.side=true;i--}continue}used.push(b);
       cx.fillStyle=bg;cx.beginPath();cx.roundRect(b[0],b[1],w+20,h+12,14);cx.fill();cx.strokeStyle=col(n)[0];cx.lineWidth=1.5;cx.stroke();cx.fillStyle=ink;cx.textAlign='center';cx.fillText(ls[0],X,Y+1);continue}
-    if(n.g){cx.fillStyle=ink;cx.textAlign='center';ls.forEach((l,i)=>cx.fillText(l,n.sx,n.sy+n.sr+4+(i+.55)*s*1.12));continue}
     const g=n.sr+4,q=n.sr*.72+5; // try each side of the circle, outward first
     const spots=[[1,g,-h/2],[-1,-g-w,-h/2],[0,-w/2,g],[0,-w/2,-g-h],[1,q,q-4],[-1,-q-w,q-4],[1,q,-q-h+4],[-1,-q-w,-q-h+4]].sort((a,b)=>(n.sx>W/2?b[0]-a[0]:a[0]-b[0]));
     for(const[al,dx,dy]of spots){const X=n.sx+dx,Y=n.sy+dy,b=[X-2,Y,X+w+2,Y+h];if(!free(b,n))continue;used.push(b);cx.fillStyle=ink;cx.textAlign=al>0?'left':al<0?'right':'center';
@@ -287,7 +297,7 @@ function pick(x,y){let hit=null;const f=n=>{for(const k of n.kids){if(!(k.sr>.2)
   return hit}
 const xy=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
 cv.addEventListener('pointermove',e=>{if(anim||e.pointerType==='touch'||!root)return;const n=pick(...xy(e));if(n!==hover){hover=n;draw()}cv.classList.toggle('hit',!!n);
-  const t=$('tip');if(!n||e.buttons){t.style.opacity=0;return}t.replaceChildren(el('b',{},ci<0?money(amt(n)):`${pc(n)}, ${n.now>=n.prev?'up':'down'} ${money(Math.abs(n.now-n.prev))}`),n.name+(n.sub?`, ${n.sub}`:''),ci<0?(n.g?`: ${gv(n,'share')}% of federal taxes, ${gv(n,'inc')}% of income`:''):` (${short(n.prev)} in ${yr(ci)}, ${short(n.now)} in ${yr(yi)})`);
+  const t=$('tip');if(!n||e.buttons){t.style.opacity=0;return}t.replaceChildren(el('b',{},ci<0?money(amt(n)):`${pc(n)}, ${n.now>=n.prev?'up':'down'} ${money(Math.abs(n.now-n.prev))}`),n.name+(n.sub?`, ${n.sub}`:''),ci<0?(n.g?`: ${ppl(n)}, ${gv(n,'share')}% of federal taxes, ${gv(n,'inc')}% of income`:''):` (${short(n.prev)} in ${yr(ci)}, ${short(n.now)} in ${yr(yi)})`);
   t.style.opacity=1;const w=t.offsetWidth,h=t.offsetHeight;t.style.transform=`translate(${Math.min(e.clientX+16,innerWidth-w-8)}px,${e.clientY+20+h>innerHeight?e.clientY-h-12:e.clientY+20}px)`});
 cv.addEventListener('pointerleave',()=>{$('tip').style.opacity=0;if(hover){hover=null;draw()}});
 let last=0,lastN=null,selected=null;
@@ -302,13 +312,13 @@ function enter(n,solo){if(n.flow!==side){flow(n.flow,n!==root);if(n===root)retur
   for(let p=n;p;p=p.parent)if(p.kids)p.open=true;
   $('q').value='';focus=n;selected=null;moved=false;layout();go(fit(n));panel(n);tabs();setHash(n);track();head()}
 // both sides share one dollar scale, so switching never changes what an inch of circle is worth
-function homeFit(){const was=side,sp=parted(),f=fit(root);let k=f.k;if(sp){split=false;for(const n of all)n.r=Math.sqrt(n.v)}const keep=all.map(n=>[n.tx,n.ty,n.tR]);
+function homeFit(){if(side==='who'){layout();const f=fit(root);return{...f,base:f.k}}const was=side,sp=parted(),f=fit(root);let k=f.k;if(sp){split=false;for(const n of all)n.r=Math.sqrt(n.v)}const keep=all.map(n=>[n.tx,n.ty,n.tR]);
   if(sp){layout();k=fit(root).k}
-  for(const o in trees)if(o!==was){use(o);for(const m of all)if(m!==root)m.open=mode==='all'&&!!m.kids;layout();k=Math.min(k,fit(root).k)}use(was);
+  for(const o in trees)if(o!==was&&o!=='who'){use(o);for(const m of all)if(m!==root)m.open=mode==='all'&&!!m.kids;layout();k=Math.min(k,fit(root).k)}use(was);
   if(sp){split=true;for(const n of all)n.r=ci<0?n.tS:Math.max(n.tS,n.tP);all.forEach((n,i)=>[n.tx,n.ty,n.tR]=keep[i])}
   return{...f,k:sp?f.k:k,base:k}}
 function controls(){const w=side==='who',p=(i,v)=>$(i).setAttribute('aria-pressed',v);p('fo',side==='out');p('fi',side!=='out');p('bs',!w);p('bw',w);p('s0',!split);p('s1',split);
-  $('by').hidden=side==='out';$('vw').hidden=w;$('al').hidden=w;document.querySelector('.vote').hidden=side!=='out';$('sp').hidden=side!=='out'||!voteOn}
+  $('by').hidden=side==='out';$('vw').hidden=w;$('al').hidden=w;document.querySelector('.vote').hidden=side!=='out';document.querySelector('.key').hidden=w&&W<600;$('sp').hidden=side!=='out'||!voteOn}
 function part(v){split=v;if(v&&!voteOn){voteOn=true;$('vote').checked=true}controls();values();for(const m of all)if(m!==root)m.open=mode==='all'&&!!m.kids;home();head()}
 function flow(sd,quiet){if(sd===side)return;stop();
   if(sd!=='out'&&voteOn){voteOn=split=false;$('vote').checked=false}
@@ -323,12 +333,12 @@ function setMode(m){mode=m;for(const n of all)if(n!==root&&n.kids)n.open=m==='al
 // ---------- time ----------
 // dollars keep one scale as years change; the view only backs off when a year would not fit
 function refresh(ms=450,even){values();layout();
-  let to=null;if(!moved){let g=focus;while(g!==root&&!(g.r>0))g=g.parent;const f=g===root?homeFit():fit(g);to={x:f.x,y:f.y,k:parted()?f.k:Math.min(f.k,cam.k)};if(even)to.k=cam.k}
+  let to=null;if(!moved&&side==='who'){to=focus===root?homeFit():fit(focus);if(even&&focus!==root)to.k=Math.min(to.k,cam.k)}else if(!moved){let g=focus;while(g!==root&&!(g.r>0))g=g.parent;const f=g===root?homeFit():fit(g);to={x:f.x,y:f.y,k:parted()?f.k:Math.min(f.k,cam.k)};if(even)to.k=cam.k}
   go(to,ms,even);head();if(!$('q').value)panel(selected||focus,true);track()}
 function head(){const y=yr(yi);$('y').value=y;$('yr').textContent=y;$('ys').textContent=side==='who'?(yi===hi?'latest data':'CBO data'):y===2027?'request':y===2026?'estimate':'actual';$('title').textContent=side==='who'?`Who paid federal taxes in ${y}`:parted()?`Defense and everything else in ${y}`:side==='in'?(y>2025?`Where the ${y} federal money comes from`:`Where the ${y} federal money came from`):y>2025?`Where the ${y} federal budget goes`:`Where the ${y} federal budget went`;
   $('y').setAttribute('aria-valuetext',`${y}, ${money(amt(root))}`);
   const k=$('kc'),who=side==='who'&&ci<0,two=parted()&&ci<0&&focus===root,pair=(st,t)=>el('span',{style:'display:inline-flex;align-items:center;gap:5px;white-space:nowrap;margin-right:8px'},el('u',{style:st+';margin:0'}),t);k.hidden=ci<0&&!who&&!two;
-  if(who)k.replaceChildren(pair(`background:${STEP[6][0]}`,'federal taxes paid'),pair('border:1.5px solid var(--ink)','share of income, same scale'));
+  if(who)k.replaceChildren(pair(`background:${STEP[6][0]}`,'federal taxes paid'),pair('border:1.5px solid var(--ink)','share of income, same scale'),pair('background:var(--ink);width:6px;height:6px','1 million people'));
   if(two)k.replaceChildren(pair(`background:${FAM.security[0]}`,'Defense'),pair('background:var(--ink)','Everything else'));
   $('wt').hidden=ci>=0&&innerWidth<1300;if(ci>=0)k.replaceChildren(el('u',{style:`background:${DOWN[1]}`}),'shrank',el('u',{style:`background:${SAME}`}),'same',el('u',{style:`background:${UP[1]}`}),'grew',el('u',{className:'o'}),`size in ${yr(ci)}`)}
 const PLAY='<svg viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.86l12-7.5a1 1 0 0 0 0-1.72l-12-7.5A1 1 0 0 0 7 4.5z"/></svg>',PAUSE='<svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="1"/><rect x="14" y="4" width="5" height="16" rx="1"/></svg>';
@@ -337,7 +347,7 @@ function play(){if(playing){stop();return}
   $('play').innerHTML=PAUSE;$('play').setAttribute('aria-label','Pause');if(yi===hi)yi=lo;
   // back off once, far enough for this circle's biggest year, then hold that scale for the whole run
   selected=null;moved=false;values();layout();const f=focus===root?homeFit():fit(focus),big=Math.max(...Array.from({length:N},(_,i)=>inYear(focus,i,ci<0&&!parted()?false:voteOn))),now=ci<0?(parted()?focus.now:focus.v):Math.max(focus.now,focus.prev);
-  f.k*=Math.min(1,Math.sqrt(Math.max(now,1)/big))*.97;go(f,900);head();panel(focus,true);track();
+  if(side!=='who')f.k*=Math.min(1,Math.sqrt(Math.max(now,1)/big))*.97;go(f,900);head();panel(focus,true);track();
   const tick=()=>{if(yi>=hi){stop();panel(focus);return}yi++;refresh(700,true);playing=setTimeout(tick,calm.matches?900:720)};playing=setTimeout(tick,1300)}
 function track(){const n=selected||focus,g=$('tr'),w=g.clientWidth,h=g.clientHeight;if(!w)return;
   const duo=parted()&&n===root,df=root.kids.find(k=>k.topic==='defense'),v=Array.from({length:hi-lo+1},(_,i)=>duo?inYear(df,i+lo):inYear(n,i+lo)),v2=duo?v.map((z,i)=>inYear(n,i+lo)-z):[],mx=Math.max(...v,...v2,1),x=i=>2+(i-lo)*(w-4)/(hi-lo),t=18,b=h-18,yy=z=>b-(b-t)*z/mx,c=own(duo?df:n===root?{topic:'interest'}:n)[0],pk=v.indexOf(Math.max(...v));
@@ -358,7 +368,7 @@ function tabs(){const b=$('tabs'),cur=focus.topic;if(!b.children.length){
 
 // ---------- side panel ----------
 const diff=n=>n.now-n.prev,sg=x=>(x<0?'−':'+')+short(Math.abs(x));
-function row(k,max){const w=ci<0?amt(k):Math.abs(diff(k));return el('li',{},el('button',{onclick:()=>enter(k)},el('span',{},k.name+(k.flow!==side?` (${k.g?'who pays':'money '+k.flow})`:''),k.g&&ci<0?el('small',{},`${gv(k,'share')}% of taxes, ${gv(k,'inc')}% of income`):''),el('b',{},ci<0?short(w):`${sg(diff(k))}, ${pc(k)}`),el('i',{style:`width:${100*w/max}%;background:${ci<0?own(k)[0]:diff(k)<0?DOWN[1]:UP[1]}`})))}
+function row(k,max){const w=ci<0?amt(k):Math.abs(diff(k));return el('li',{},el('button',{onclick:()=>enter(k)},el('span',{},k.name+(k.flow!==side?` (${k.g?'who pays':'money '+k.flow})`:''),k.g&&ci<0?el('small',{},`${ppl(k)}, ${gv(k,'share')}% of taxes, ${gv(k,'inc')}% of income`):''),el('b',{},ci<0?short(w):`${sg(diff(k))}, ${pc(k)}`),el('i',{style:`width:${100*w/max}%;background:${ci<0?own(k)[0]:diff(k)<0?DOWN[1]:UP[1]}`})))}
 // money in: what was spent, what came in, and the gap that was borrowed
 const inn=k=>{const m=data.money_in,v=k==='gap'?m.outlays[yi]-m.receipts[yi]:m[k][yi];return v/(adj?data.deflator[yi]:1)};
 const pay=()=>({b:100*inn('gap')/inn('outlays')});
@@ -367,6 +377,9 @@ const ABOUT={'income-tax':'Paid by people on wages, investments and other income
 const NOTAX='There is no yearly federal tax on owning wealth, so there is no circle for one. Wealth is mostly taxed when something is sold, when it pays income, or when a large estate is passed on. Drawing a circle would mean inventing a tax rate, and whether there should be such a tax is a question for you, not this map.';
 const LINKS={'income-tax':[['who-pays','See who pays, by income']],'corporate-tax':[['who-pays','See who pays, by income']],out:[['money-in','See where the money comes from']],who:[['money-in','See the same money by source']],in:[['who-pays','See who pays, by income'],['money-out','See where it goes']],borrowing:[['interest','See interest on the debt']],interest:[['borrowing','See how much is borrowed each year']],'payroll-tax':[['social-security','See Social Security'],['medicare','See Medicare']],'social-security':[['payroll-tax','See the payroll taxes behind it']],medicare:[['payroll-tax','See the payroll taxes behind part of it']],transportation:[['excise-tax','See the fuel and air taxes behind part of it']],'excise-tax':[['transportation','See Transportation']]};
 const unit=()=>adj||side==='who'?', after adjusting for inflation':'';
+const ppl=n=>{const v=n.g.people[gi()];return`${v<10?v.toFixed(1):Math.round(v)} million people`},usd=v=>'$'+Math.round(v).toLocaleString('en-US');
+// where each group sits, in words
+const SPOT={'lowest-20':'The fifth of people with the lowest incomes.','second-20':'More income than the lowest 20% of people, less than the middle.','middle-20':'The fifth of people in the middle.','fourth-20':'More income than 60% of people, less than the top 20%.','next-10':'More income than 80% of people, less than the top 10%.','next-5':'More income than 90% of people, less than the top 5%.','next-4':'More income than 95% of people, less than the top 1%.','top-1-percent':'More income than 99% of people.'};
 const gi=()=>wi(yi)-(data.who.first-Y0),gv=(n,k)=>n.g[k][gi()].toFixed(1).replace('.0','');
 const A=(h,t)=>el('a',{href:h,target:'_blank',rel:'noopener'},t);
 const bar=(p,label)=>el('div',{className:'split',role:'img','aria-label':label},...p.map(([v,bgc,fg,t])=>el('span',{style:`flex:${v} 0 0;background:${bgc};color:${fg};padding:0 ${v>12?9:0}px`},v>12?t:'')));
@@ -378,20 +391,22 @@ function wealth(){const w=data.who.wealth,ks=Object.keys(w),q=w[Math.max(yr(yi),
     el('p',{},NOTAX)]}
 function whoPanel(n){const f=[],y=yr(yi),g=n.g;
   if(n===root){const t=root.kids[7],b=root.kids[0];
-    f.push(el('p',{},`The top 1% by income had ${gv(t,'inc')}% of all income and paid ${gv(t,'share')}% of these taxes. The lowest fifth had ${gv(b,'inc')}% of income and paid ${gv(b,'share')}%.`),
-      el('p',{className:'m'},'Solid circles are taxes paid. Outlines show each group\'s share of income at the same scale, so a solid circle past its outline means a larger share of taxes than of income.'));return f}
+    f.push(el('p',{},`The top 1% by income, ${ppl(t)}, had ${gv(t,'inc')}% of all income and paid ${gv(t,'share')}% of these taxes. The lowest 20%, ${ppl(b)}, had ${gv(b,'inc')}% of income and paid ${gv(b,'share')}%.`),
+      el('p',{className:'m'},'Solid circles are taxes paid. Outlines show each group\'s share of income at the same scale, so a solid circle past its outline means a larger share of taxes than of income. Each dot is about a million people, children included.'));return f}
+  const v0=g.avg.map(a=>a[gi()]);f.push(el('p',{className:'m'},SPOT[n.topic]),el('p',{},`About ${ppl(n)} in ${g.homes[gi()].toFixed(1)} million households. ${g.kids[gi()]}% are children and ${g.old[gi()]}% are 65 or older.`));
   f.push(el('p',{},`${gv(n,'share')}% of federal taxes, with ${gv(n,'inc')}% of all income.`),el('p',{},`On average this group paid ${gv(n,'rate')}% of its income in federal taxes.`));
-  const fl=g.floor[gi()];if(fl)f.push(el('p',{className:'m'},`A two-person household needed at least $${fl.toLocaleString('en-US')} of income to be in this group, in 2023 dollars.`));
+  const fl=g.floor[gi()];if(fl)f.push(el('p',{className:'m'},`A two-person household needed at least $${fl.toLocaleString('en-US')} of income to be in this group.`));
+  f.push(el('h3',{},'The average household'),el('ul',{className:'keyed'},...[['Income',v0[0],''],['Aid, such as Medicaid and food help',v0[1],'+'],['Federal taxes',v0[2],'−'],['Left after both',v0[3],'']].map(([a,v,p])=>el('li',{},a,el('b',{},p+usd(v))))));
   const nm=['Income tax','Payroll tax','Company tax','Fuel and other excise taxes'],v=g.kinds.map(k=>k[gi()]);
-  f.push(el('h3',{},'Which taxes'),el('ul',{className:'keyed'},...nm.map((a,i)=>el('li',{},a,el('b',{},v[i]<0?'−'+short(-v[i]):short(v[i]))))));
+  f.push(el('h3',{},'Which taxes, for the whole group'),el('ul',{className:'keyed'},...nm.map((a,i)=>el('li',{},a,el('b',{},v[i]<0?'−'+short(-v[i]):short(v[i]))))));
   if(v[0]<0)f.push(el('p',{className:'m'},'Income tax is below zero because refundable tax credits paid this group more than it owed.'));return f}
 const whoNotes=()=>[el('h3',{},'What this can and cannot show'),
   el('p',{},'Each year is a snapshot. People move between groups as they age, change jobs or retire, so this shows how concentrated income and taxes are, not whether people are stuck.'),
   el('p',{},'Experts disagree about the very richest. ',A('https://eml.berkeley.edu/~saez/BSYZ2025NBER.pdf','One study'),' puts the 400 richest at about 24% of their income in total taxes, against 30% for everyone. ',A('https://taxfoundation.org/blog/super-rich-pay-effective-tax-rates/','Another reading'),' finds higher rates for the wealthy. Much depends on what counts as income.'),
   el('details',{},el('summary',{},'What these numbers are'),
-    el('p',{},'Income is counted before taxes and before aid such as Medicaid and food assistance. It includes wages, business and investment income, and Social Security and Medicare benefits. Each fifth holds the same number of people, ranked by household income adjusted for household size.'),
+    el('p',{},'Income is counted before taxes and before aid such as Medicaid and food assistance. It includes wages, business and investment income, and Social Security and Medicare benefits. Everyone is ranked by household income, adjusted for household size, then split into five groups of nearly equal numbers of people. The government calls these quintiles, or fifths. The top 20% is split further because incomes spread out so much there.'),
     el('p',{},'Taxes are income, payroll, company and excise taxes. Company taxes are assigned to the people estimated to bear them, mostly owners of investments and partly workers. Payroll taxes include the employer\'s share. State and local taxes, tariffs and estate taxes are not included, so the total is lower than on the By source view.'),
-    el('p',{},'Dollar amounts are worked out from the published averages and shares, and are shown in 2027 dollars.'),
+    el('p',{},'Group totals are worked out from the published averages and shares. Averages are rounded to the nearest $100 and shown in 2027 dollars. An average can sit well above what a typical household has, above all in the top 1%.'),
     el('p',{},'Sources: Congressional Budget Office, ',A('https://www.cbo.gov/publication/62761','The Distribution of Household Income, 2023'),'. Federal Reserve, ',A('https://www.federalreserve.gov/releases/z1/dataviz/dfa','Distributional Financial Accounts'),', last quarter of each year, or the latest available.'))];
 // defense beside everything else, counted only within the yearly vote
 function partPanel(){const f=[],y=yr(yi),d=root.kids.find(k=>k.topic==='defense'),V=100*d.d/root.d,real=(n,i)=>n.D[i]/data.deflator[i],L=2026-Y0,ups=g=>{let c=0;for(let i=1;i<=L;i++)if(g(i)>g(i-1))c++;return c},ch=g=>100*(g(yi)/g(yi-1)-1),D=i=>real(d,i),O=i=>real(root,i)-D(i),w=x=>Math.abs(x)<.5?'stayed level':`${x>0?'rose':'fell'} ${Math.abs(x).toFixed(0)}%`;

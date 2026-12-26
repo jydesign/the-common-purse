@@ -97,16 +97,19 @@ for t in src: print(t['name'],[(a[0],a[1][-1] if a[1][0]+len(a[1])-2==51 else 0)
 # ---------- who pays: CBO, The Distribution of Household Income 2023; wealth: Federal Reserve Distributional Financial Accounts ----------
 import glob
 F=sys.argv[7]; cb=lambda k:(lambda q:q[q.household_type.eq('all_households')] if 'household_type' in q else q)(pd.read_csv(glob.glob(f'{F}/*_table_{k}_*')[0]))
-demo,mins,tax,rate,inc,shr=[cb(k) for k in('01','02','07','09','10','12')]
+demo,mins,avg,tax,rate,inc,shr=[cb(k) for k in('01','02','03','07','09','10','12')]
 cy=list(range(1979,2024)); at=lambda q,g,c:q[q.income_group.eq(g)].set_index('year')[c].loc[cy]
-GR=[('lowest-fifth','Lowest fifth','lowest_quintile'),('second-fifth','Second fifth','second_quintile'),('middle-fifth','Middle fifth','middle_quintile'),('fourth-fifth','Fourth fifth','fourth_quintile'),
- ('81-to-90','81st to 90th percent','percentiles_81_90'),('91-to-95','91st to 95th percent','percentiles_91_95'),('96-to-99','96th to 99th percent','percentiles_96_99'),('top-1-percent','Top 1%','top_1_percent')]
+GR=[('lowest-20','Lowest 20%','lowest_quintile'),('second-20','Second 20%','second_quintile'),('middle-20','Middle 20%','middle_quintile'),('fourth-20','Fourth 20%','fourth_quintile'),
+ ('next-10','Next 10%','percentiles_81_90'),('next-5','Next 5%','percentiles_91_95'),('next-4','Next 4%','percentiles_96_99'),('top-1-percent','Top 1%','top_1_percent')]
 KIND=['individual_inc_tax','payroll_taxes','corporate_inc_tax','excise_taxes']; hh=at(demo,'all_quintiles','num_households')
 # CBO reports every year in 2023 dollars; one GDP price step brings that to 2027 dollars. Values in $ millions
 up=gd.loc['2027']/gd.loc['2023']; total={c:at(tax,'all_quintiles',c)*hh*up for c in ['federal_taxes']+KIND}
 two=mins[mins.household_size.eq(2)].set_index('year').loc[cy]
 who=[dict(id=i,name=n,tax=[round(x) for x in total['federal_taxes']*at(shr,g,'federal_taxes')/100],inc=at(inc,g,'inc_before_transfers_taxes').tolist(),share=at(shr,g,'federal_taxes').tolist(),
-  rate=at(rate,g,'federal_taxes').tolist(),kinds=[[round(x) for x in total[c]*at(shr,g,c)/100] for c in KIND],floor=[int(x) for x in two[g]]) for i,n,g in GR]
+  rate=at(rate,g,'federal_taxes').tolist(),kinds=[[round(x) for x in total[c]*at(shr,g,c)/100] for c in KIND],floor=[round(x*up,-3) for x in two[g]],
+  # millions of people and households; share who are children and 65 or older; average household dollars, in 2027 dollars
+  people=at(demo,g,'num_people').tolist(),homes=at(demo,g,'num_households').tolist(),kids=[round(100*x) for x in at(demo,g,'num_children')/at(demo,g,'num_people')],old=[round(100*x) for x in at(demo,g,'num_elderly')/at(demo,g,'num_people')],
+  avg=[[round(x*up,-2) for x in at(avg,g,c)] for c in('inc_before_transfers_taxes','means_tested_transfers','federal_taxes','inc_after_transfers_taxes')]) for i,n,g in GR]
 w=pd.read_csv(f'{F}/dfa-networth-shares.csv'); w['y']=w.Date.str[:4].astype(int); w=w.pivot(index='Date',columns='Category',values='Net worth')
 W={}
 for q in w.index: W[q[:4]]=[q[5:],round(w.loc[q,'Bottom50'],1),round(w.loc[q,'Next40'],1),round(w.loc[q,'Next9'],1),round(w.loc[q,'RemainingTop1'],1),round(w.loc[q,'TopPt1'],1)]
