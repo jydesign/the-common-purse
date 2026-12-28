@@ -60,12 +60,12 @@ You need Python with pandas and openpyxl.
 | Income and taxes by income group | Congressional Budget Office, [The Distribution of Household Income, 2023](https://www.cbo.gov/publication/62761) |
 | Wealth and debt, yearly | Federal Reserve, [Distributional Financial Accounts](https://www.federalreserve.gov/releases/z1/dataviz/dfa) |
 | Women and men, debt detail, typical households | Federal Reserve, [Survey of Consumer Finances](https://www.federalreserve.gov/econres/scfindex.htm) |
-| Tax on reported income and on all gains | Fox and Liscow, [The Role of Unrealized Gains and Borrowing in the Taxation of the Rich](https://conference.nber.org/conf_papers/f211138/f211138.pdf), Table 1 |
+| Tax on reported income and on all gains | Fox and Liscow, [How Much Do Unrealized Gains and Borrowing Reduce the Income Taxes of the Rich?](https://conference.nber.org/conf_papers/f211138/f211138.pdf), draft of October 14, 2024, Table 1. A January 2025 draft is titled "The Role of Unrealized Gains and Borrowing in the Taxation of the Rich". |
 
 ## Before relying on it
 
 - 2027 is the President's request, not law. 2026 is an estimate.
-- The six pairs of figures in the Definition lens still need a check against the paper's own Table 1.
+- The Definition lens uses an October 2024 draft of one study. Its figures match that draft's Table 1, but a later draft may differ.
 - The map shows proportions and changes. It does not show causes, and it does not argue for a policy.
 
 [CONTEXT.md](CONTEXT.md) covers the goal, the design decisions, how the numbers work, and ideas that are still open.
