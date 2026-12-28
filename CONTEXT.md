@@ -1,0 +1,60 @@
+# Context
+
+## The goal
+
+Most people never see the federal budget in proportion. This project takes the core idea of the *Death and Taxes* poster, circles sized by dollars, and asks what it could do if it moved: open up, play through time, and answer the next question a viewer has.
+
+The rules it tries to keep:
+
+- **Real proportion.** If a topic is tiny beside Defense or Medicare, it stays tiny and you zoom in. That is part of the point.
+- **No invented narrative.** Show what the data shows, say what it cannot show, and leave the judgment to the viewer.
+- **Plain language.** Labels say "Lowest 20%", not "first quintile".
+
+## How it grew
+
+1. The 2027 request as circles, grouped or all at once, with topic tabs.
+2. Every year back to 1976, with play and compare.
+3. Money in, because people ask where the money comes from.
+4. Who pays, by income group, and Defense beside everything else in the yearly vote.
+5. The number of people behind each income group, since shares alone felt abstract.
+6. Income, taxes and what is left as one simple row, replacing shades and inner circles that confused people.
+7. What counts as income, to look at the claim that the very rich pay little tax.
+8. What wealth is made of, including debt, race and ethnicity, and gender.
+9. Controls reordered so each row decides what the next one holds.
+
+## Design decisions
+
+- Federal first, states later. Grouping by purpose (18 topics) rather than department should make states easier to compare.
+- Circle area equals dollars, always at one scale. Small topics stay tiny and you zoom in, on purpose.
+- Two views: Grouped (open circles by double-clicking) and Every circle.
+- Controls read top to bottom: money out or in, then the view and its options, then the topic tabs that belong to that view.
+- Topic tabs zoom in and dim the rest. Solid colors mark families of topics. Icons are Lucide.
+- Yearly vote switch shows only what Congress votes on each year, close to the poster's main map.
+- Timeline from 1976 to 2027 with play. Compare with the year before, 10 years before, or a set year: blue grew, orange shrank, dashed outline is the earlier size.
+- Amounts are in 2027 dollars by default.
+- Money in / Money out switch at one shared dollar scale. Money in is revenue by source plus borrowing.
+- Money in can also be split by who pays: eight income groups, 1979 to 2023. One row, lowest to highest, in one color. A switch sizes the circles by income, taxes paid, or what is left after taxes and aid, all at one dollar scale. An earlier version used shades and an inner outline, which was hard to read. Wealth is a separate strip in the side panel because it ranks households differently.
+- Left means income plus aid minus federal taxes. Aid includes health coverage at its cost to the government, so it is not cash. State and local taxes are not subtracted.
+- Each income group shows one dark dot per million adults and one pale dot per million children under its circle. Names are Lowest 20% up to Top 1%, replacing "fifths". Panels add households, children, people 65 or older, and the average household's income, aid, taxes and remainder. This view uses its own fixed dollar scale, shown in the corner key, so the grid stays still through the years.
+- Experimental view, What counts as income: federal income tax per $100 of reported income, or per $100 of all gains including unsold ones, by wealth group. Six pairs of figures from Fox and Liscow, Table 1 (2004 to 2022 averages), typed into index.html as LAB. They were read through a web reader, so check them against the paper before relying on them. No named people. The panel says what it cannot show and what data would make it accurate.
+- What wealth is made of: homes, stocks and private businesses, retirement, everything else, and debt. Split by wealth, by race and ethnicity, or by couples, single women and single men. Shown per $100 owned, at true size for the average household, or as debt up close. Yearly from 1989 by wealth and race; every three years for women and men, debt detail and typical households, which come from the survey.
+- Gender is shown for single people only, because wealth is recorded by household. Race is shown for wealth only, because the IRS does not collect race or ethnicity. Household debt and interest are never added to taxes, and are kept apart from federal borrowing.
+- No circle for a wealth tax, because any size would mean inventing a rate. The page says so and leaves the judgment to the viewer.
+- Yearly vote can be arranged as Defense beside everything else, with two lines on the timeline. The page says "equals" and "share", never "could pay for".
+
+## How the numbers work
+
+- Figures are budget authority: what agencies may commit, not what they spent. Through 2025 is actual, 2026 is an estimate, 2027 is the President's request, not law.
+- Payments the government makes to itself are removed so they are not counted twice. Foreign customers' arms-sale deposits are netted against that fund.
+- Premiums, fees and cancelled funds are not subtracted from circles. For 2027 the circles total $8.94 trillion and the official net is $8.35 trillion. The build script prints this reconciliation for every year.
+- Money in adds up to actual spending ($8.09 trillion in 2027), so it does not equal the money out total. Borrowing is the yearly deficit; 1998 to 2001 had none.
+- Who pays: dollars are published averages times households times shares, moved from 2023 to 2027 dollars with the GDP price index. It covers income, payroll, company and excise taxes only, so it totals less than all revenue.
+- Defense and everything else counts only yearly-vote money. In 2027 another $396 billion for Defense sits outside it.
+- Renamed or merged accounts can look new or gone. Military detail is thin before 1984.
+
+## Ideas
+
+- Next in line: "About the same size" as a short side-panel list, with no suggestion of a trade.
+- Parked: personal tax view; moving money between buckets.
+- A short opening for first-time visitors: from the whole budget, to where the money comes from, to who pays.
+- Later: one state beside the federal view, then all 50, with federal grants separated out.
