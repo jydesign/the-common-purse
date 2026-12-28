@@ -26,6 +26,7 @@ It is inspired by the idea behind the *Death and Taxes* poster by Jess Bachman, 
 ## What you can do
 
 - **Spending:** 18 topics and about 1,000 accounts. Double-click a circle to open it, or show every circle at once. It opens on 2025, the last finished year, and a button by the timeline shows the President's 2027 request.
+- **Spending, with tax breaks:** for 2025, each topic as two halves at one scale, money paid out beside tax that was never collected. Open a topic to see the actual tax breaks. Links such as `#tax-breaks-homes` open one directly.
 - **Yearly vote:** only what Congress votes on each year, by topic or with Defense beside everything else.
 - **Source:** taxes, borrowing and other revenue, at the same dollar scale as spending.
 - **People:** income, federal taxes and what is left, for eight income groups since 1979.
@@ -35,6 +36,8 @@ It is inspired by the idea behind the *Death and Taxes* poster by Jess Bachman, 
 - **States:** any of the 50 states beside the federal government, beside another state, or on its own, per person, from 2012 to 2024. The part paid by federal grants is marked. Beside the federal government it adds an approximate combined total that counts those grants once. Beside another state it shows the difference. Links such as `#ohio` and `#ohio-and-texas` open a comparison directly.
 
 Scale, time and compare work as tools across the lenses: zoom in, play the years, or compare any two where the data allows.
+
+![Spending with tax breaks: each topic as two halves, paid out on the left and tax breaks on the right](screenshots/tax-breaks.png)
 
 ![The People lens: who paid federal taxes in 2023, by income group](screenshots/people.png)
 
@@ -54,7 +57,7 @@ Then open http://localhost:8000. There is no build step. It loads the d3 library
 
 ## Rebuild the data
 
-You need Python with pandas and openpyxl.
+You need Python with pandas and openpyxl, and `pdftotext` (part of poppler) for the tax breaks.
 
     python3 data/build_data.py data/BUDGET-2027-DB-1.xlsx data/BUDGET-2027-TAB-11-1.xlsx budget.json data/BUDGET-2027-DB-3.xlsx data/BUDGET-2027-DB-2.xlsx data/BUDGET-2027-TAB-2-1.xlsx data/income-and-wealth
 
@@ -62,10 +65,11 @@ You need Python with pandas and openpyxl.
 
     python3 data/build_survey.py that_folder data/income-and-wealth/scf-groups.json
 
-The Whole and States lenses are added last, because `build_data.py` starts `budget.json` over:
+The Whole and States lenses and the tax breaks are added last, because `build_data.py` starts `budget.json` over:
 
     python3 data/build_state.py data/states
     python3 data/build_place.py data/BUDGET-2027-DB-2.xlsx data/states budget.json
+    python3 data/build_tax_breaks.py data/BUDGET-2027-PER-4-6.pdf data/BUDGET-2027-DB-1.xlsx budget.json
 
 [data/states/README.md](data/states/README.md) covers the state data and its gaps.
 
@@ -79,7 +83,8 @@ The Whole and States lenses are added last, because `build_data.py` starts `budg
 | Women and men, debt detail, typical households | Federal Reserve, [Survey of Consumer Finances](https://www.federalreserve.gov/econres/scfindex.htm) |
 | State spending, grants and revenue | Census Bureau, [Annual Survey of State Government Finances](https://www.census.gov/programs-surveys/state.html), and its population estimates |
 | Local spending, 2024 | Census Bureau, [Annual Survey of State and Local Government Finances](https://www.census.gov/programs-surveys/gov-finances.html) |
-| Size of tax breaks | Joint Committee on Taxation, as [reported by the Committee for a Responsible Federal Budget](https://www.crfb.org/blogs/jct-projects-tax-expenditures-will-be-23t-2026) |
+| Tax breaks by purpose, 2025 | Treasury estimates in the 2027 budget's [Analytical Perspectives, Table 10-1](https://www.govinfo.gov/content/pkg/BUDGET-2027-PER/pdf/BUDGET-2027-PER-4-6.pdf) |
+| Overall size of tax breaks | Joint Committee on Taxation, as [reported by the Committee for a Responsible Federal Budget](https://www.crfb.org/blogs/jct-projects-tax-expenditures-will-be-23t-2026) |
 | Tax on reported income and on all gains | Fox and Liscow, [How Much Do Unrealized Gains and Borrowing Reduce the Income Taxes of the Rich?](https://conference.nber.org/conf_papers/f211138/f211138.pdf), draft of October 14, 2024, Table 1. A January 2025 draft is titled "The Role of Unrealized Gains and Borrowing in the Taxation of the Rich". |
 
 ## Before relying on it
@@ -87,6 +92,7 @@ The Whole and States lenses are added last, because `build_data.py` starts `budg
 - 2027 is the President's request, not law. 2026 is an estimate.
 - The Definition lens uses an October 2024 draft of one study. Its figures match that draft's Table 1, but a later draft may differ.
 - The same program can have two numbers. Spending shows what agencies were allowed to commit, before premiums and fees come off. Whole and States show what was spent, after they come off.
+- Tax breaks are estimates, and what counts as one is partly a judgment. They affect each other, so their totals are rough sizes.
 - The map shows proportions and changes. It does not show causes, and it does not argue for a policy.
 
 [CONTEXT.md](CONTEXT.md) covers the goal, the design decisions, how the numbers work, and ideas that are still open.
