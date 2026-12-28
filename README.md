@@ -87,6 +87,10 @@ The Whole and States lenses and the tax breaks are added last, because `build_da
 
 The data was last checked in December 2026. It needs a main update each spring, after the new federal budget comes out, and a smaller check each fall. [UPDATING.md](UPDATING.md) lists every source, what the map has now, when to expect more, and the steps.
 
+## Work on it
+
+[AGENTS.md](AGENTS.md) is the place to start, for people and AI assistants alike: what to read, the rules to keep, and how the page is put together. [`tests/`](tests/README.md) has checks that use every lens in a real browser.
+
 ## Sources
 
 | What | Source |

@@ -38,6 +38,7 @@ The rules it tries to keep:
 15. A home page with one tile per question, because a newcomer had no obvious place to start among eight lenses.
 16. A Reset button in every lens, and separate full-height views for circles and details on phones, before going live.
 17. Tax breaks for every year from 1996 to 2025, with a timeline.
+18. A line on the home page saying when the data was last checked, plus browser checks and [AGENTS.md](AGENTS.md), so anyone can continue from this repository alone.
 
 ## Design decisions
 

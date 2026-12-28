@@ -8,6 +8,9 @@
 - **One year typed by hand:** four rows of the 2005 edition are broken across lines in the source, so they are typed into `read_editions.py`.
 - **Changes over time:** the list, the names and the way amounts are estimated all change, and old years are not redone. The largest example is the rent homeowners save, which joins the list for 2004 and is below zero for 2008.
 
-To remake the file, save each edition's tax expenditures chapter in one folder as `e1998.htm` to `e2009.htm`, `e2012.xls`, `e2026.xlsx`, and `e2010.pdf`, `e2011.pdf` and `e2013.pdf` to `e2025.pdf`. For 2010, 2011, 2013 and 2014 that is the whole volume. Then run, with pdftotext, xlrd and openpyxl installed:
+To remake the file, download the editions into a new folder and read them. This needs curl, pdftotext, xlrd and openpyxl:
 
-    python3 data/tax-breaks/read_editions.py that_folder data/tax-breaks/history.csv
+    sh data/tax-breaks/download.sh a_new_folder
+    python3 data/tax-breaks/read_editions.py a_new_folder data/tax-breaks/history.csv
+
+For 2010, 2011, 2013 and 2014 the download is the whole volume, because govinfo has no separate chapter.

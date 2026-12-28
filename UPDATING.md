@@ -17,6 +17,8 @@ Last checked: December 28, 2026.
 | [Survey of Consumer Finances](https://www.federalreserve.gov/econres/scfindex.htm) | Women and men, debt detail and typical households in Wealth | 1989 to 2025 | Every three years. Next is the 2028 survey, probably out in 2029 | October 2029 |
 | Fox and Liscow study | Definition | Draft of October 2024 | One study, with no schedule. Look for a final version | April |
 
+If a check finds nothing new, only the two "checked" dates change: "Last checked" here and "Data checked" on the home page.
+
 ## The April update
 
 The new budget moves the whole map forward a year, so do these together.
@@ -26,7 +28,7 @@ The new budget moves the whole map forward a year, so do these together.
 3. For tax breaks, add the year that is now one back to `data/tax-breaks/history.csv`, and check the row numbers in `TOPICS`, `PLAIN` and `SAME`. The Treasury renumbers its list when items come and go.
 4. Rebuild with the commands in the [README](README.md#rebuild-the-data), in that order.
 5. In `index.html`, change `DONE` (the last finished year) and `ASKED` (the request year). Then search for the old years, because many notes name one, such as "In 2027 dollars".
-6. Update the "Now in the map" column above, and the README's sources and screenshots.
+6. Update the "Data checked" line at the bottom of the home page (class `asof` in `index.html`), "Last checked" and the "Now in the map" column above, and the README's sources and screenshots.
 
 Every past amount will change a little, because the dollar year moves. That is expected.
 
@@ -35,5 +37,5 @@ Every past amount will change a little, because the dollar year moves. That is e
 - The scripts stop if totals do not match their source. Do not loosen a check without finding out why it failed.
 - Look for sudden jumps in the newest year. A renamed account or a new heading can look like a real change. If a year has no usable data, show the message for that instead of the number.
 - Reread the notes that explain a jump or name a law. Some will no longer fit.
-- Open every lens on a computer and a phone.
+- Run the [browser checks](tests/README.md), then open every lens on a computer and a phone.
 - Upload both `index.html` and `budget.json` to the website.

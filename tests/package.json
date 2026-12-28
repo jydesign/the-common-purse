@@ -1,0 +1,7 @@
+{
+  "name": "the-common-purse-tests",
+  "private": true,
+  "description": "Browser checks for The Common Purse. The page itself needs none of this.",
+  "scripts": { "test": "node check.cjs" },
+  "dependencies": { "d3": "7.9.0", "playwright": "^1.50.0" }
+}
