@@ -24,7 +24,7 @@ For any person, AI assistant or tool picking this up. Everything needed to conti
 
 One page with no build step and no framework: `index.html` holds the markup, styles and script, and loads `budget.json`. It uses d3 from a CDN and the Figtree font from Google. Icons are Lucide paths in the `ICON` constant.
 
-`budget.json` is generated. Do not edit it by hand. The README's four commands rebuild it, and with the files in `data/` the result is identical to the one here. The study figures behind Definition are the only data typed into the page (`LAB`).
+`budget.json` is generated. Do not edit it by hand. The README's commands rebuild it, and with the files in `data/` the result is identical to the one here. The survey step is the exception: it needs a large download, and is only for bringing in a new survey. The study figures behind Definition are the only data typed into the page (`LAB`).
 
 The script in `index.html` is divided by comment headings. To find your way:
 
