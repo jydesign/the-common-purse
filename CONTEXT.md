@@ -64,8 +64,7 @@ The rules it tries to keep:
 
 ## Ideas
 
+Work that is ready to pick up is tracked as [issues](https://github.com/jydesign/the-common-purse/issues). These are looser ideas that are not:
+
 - Next in line: "About the same size" as a short side-panel list, with no suggestion of a trade.
-- Reset all: one visible action that returns a lens to its default view. After zooming in, comparing years and searching, above all in Spending, it can take many clicks to find the way back. It should clear the search, comparison, zoom, open circles and selected topic together, and probably the year.
 - Parked: personal tax view; moving money between buckets.
-- A short opening for first-time visitors: from the whole budget, to where the money comes from, to who pays.
-- Later, as the Place lens: one state beside the federal view, then all 50, with federal grants separated out.
