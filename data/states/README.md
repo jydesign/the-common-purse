@@ -12,7 +12,9 @@ Each JSON file holds one state's government finances for 2012 to 2024, from the 
 - Every state was searched for single years that break from the years on both sides, for large amounts that vanish for a year, and for years that copy the one before. The first and last years have only one neighbor, so they are checked less well.
 - Total 2024 spending matches a second Census file, the State and Local Government Finances public use file, for all 50 states. That file combines the natural resources items into groups.
 
-## Years left out of the lens
+## Years shown as "No usable data"
+
+The timeline still stops at these years, with a message in place of the state's circles.
 
 | State | Year | Why |
 |---|---|---|
