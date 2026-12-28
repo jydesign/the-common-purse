@@ -12,7 +12,7 @@ An interactive map of United States federal money from 1976 to the President's 2
 | **People** | Who pays, and what's left? |
 | **Definition** (experimental) | What counts as income? |
 | **Wealth** | What do people own and owe? |
-| **Place** (Massachusetts so far) | How does my state compare? |
+| **Place** | How does my state compare? |
 
 Every lens also says what it leaves out.
 
@@ -29,7 +29,7 @@ It is inspired by the idea behind the *Death and Taxes* poster by Jess Bachman, 
 - **Definition:** tax rates on reported income beside rates on all gains, sold or not.
 - **Wealth:** homes, stocks, retirement and debt since 1989, by wealth, by race and ethnicity, and for couples, single women and single men.
 
-- **Place:** Massachusetts state spending beside federal spending, per person, from 2012 to 2024, with the part paid by federal grants marked and an approximate combined total that counts those grants once.
+- **Place:** any of the 50 states beside the federal government, beside another state, or on its own, per person, from 2012 to 2024. The part paid by federal grants is marked. Beside the federal government it adds an approximate combined total that counts those grants once. Beside another state it shows the difference. Links such as `#ohio` and `#ohio-and-texas` open a comparison directly.
 
 Scale, time and compare work as tools across the lenses: zoom in, play the years, or compare any two where the data allows.
 
@@ -59,7 +59,7 @@ You need Python with pandas and openpyxl.
 
 The Place lens is added last, because `build_data.py` starts `budget.json` over:
 
-    python3 data/build_state.py data/states 25 data/states/massachusetts.json
+    python3 data/build_state.py data/states
     python3 data/build_place.py data/BUDGET-2027-DB-2.xlsx data/states budget.json
 
 [data/states/README.md](data/states/README.md) covers the state data and its gaps.

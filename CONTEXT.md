@@ -17,7 +17,7 @@ The rules it tries to keep:
 - A **lens** is a view with its own question. Scale, time and compare are tools that work through the lenses, not lenses themselves.
 - Every lens has a section called "What this lens leaves out". A lens can suggest a slant, so each one is open about its limits.
 - Wealth is background. It is what households own and owe, not public money, and the page says so.
-- State data is the seventh lens, Place: how does my state compare? Massachusetts is the first state.
+- State data is the seventh lens, Place: how does my state compare? Massachusetts came first, then all 50.
 
 ## How it grew
 
@@ -32,6 +32,7 @@ The rules it tries to keep:
 9. Controls reordered so each row decides what the next one holds.
 10. Renamed The Common Purse, with the views reorganized as six lenses. It was called Federal budget in circles before.
 11. Place, a seventh lens, starting with Massachusetts beside the federal government.
+12. All 50 states, with a picker on each side, so two states can also sit side by side.
 
 ## Design decisions
 
@@ -50,6 +51,9 @@ The rules it tries to keep:
 - Definition lens, experimental: federal income tax per $100 of reported income, or per $100 of all gains including unsold ones, by wealth group. Six pairs of figures from Fox and Liscow, Table 1 (2004 to 2022 averages), typed into index.html as LAB. They were checked against Table 1 of the October 2024 draft; a later draft may differ. No named people. The panel says what it cannot show and what data would make it accurate.
 - Wealth lens: homes, stocks and private businesses, retirement, everything else, and debt. Split by wealth, by race and ethnicity, or by couples, single women and single men. Shown per $100 owned, at true size for the average household, or as debt up close. Yearly from 1989 by wealth and race; every three years for women and men, debt detail and typical households, which come from the survey.
 - Place lens: one state's circles beside the federal ones, in matching topic colors, at one scale of dollars per person. The paler part of a state circle is federal grants, so the two sides do not simply add up. People will add them anyway, so the lens does it for them: state spending, less grants, plus the federal national average. It is called spending per person, never a tax bill, and the panel says what it misses. Federal amounts are net outlays here, and federal rent help is placed with housing.
+- Every state uses the same dollar scale, so switching states never changes what a circle's size means. Two states side by side share a larger scale than a state beside the federal government.
+- States divide work with their towns differently, so rankings of state spending alone can mislead. The panel says so, and state comparisons also give a rough 2024 range that includes what cities and towns spent.
+- Years whose file cannot be compared are skipped, not patched: Alaska 2019 and 2022, Massachusetts 2014, Nevada 2013. State-run liquor stores are kept out of spending.
 - Gender is shown for single people only, because wealth is recorded by household. Race is shown for wealth only, because the IRS does not collect race or ethnicity. Household debt and interest are never added to taxes, and are kept apart from federal borrowing.
 - No circle for a wealth tax, because any size would mean inventing a rate. The page says so and leaves the judgment to the viewer.
 - Yearly vote can be arranged as Defense beside everything else, with two lines on the timeline. The page says "equals" and "share", never "could pay for".

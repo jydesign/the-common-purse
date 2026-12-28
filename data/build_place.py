@@ -30,8 +30,12 @@ FEDERAL = [
     ('international', 'International', [(150, 159)]),
     ('other', 'Everything else', [(250, 259), (270, 279), (350, 359), (370, 379), (453, 453)]),
 ]
-# Massachusetts 2014: the Census file records most school aid under financial administration.
-SKIP = {'Massachusetts': [2014]}
+# Years whose Census file cannot be compared with the years around it.
+SKIP = {
+    'Alaska': [2019, 2022],     # no state aid to schools recorded: $0, against about $1.2 billion a year either side
+    'Massachusetts': [2014],    # most school aid recorded under financial administration
+    'Nevada': [2013],           # most amounts are copies of 2012
+}
 states = [json.load(open(f)) for f in sorted(glob.glob(os.path.join(folder, '*.json')))]
 years = states[0]['years']
 assert all(s['years'] == years for s in states)
@@ -63,7 +67,7 @@ def local(s):
         for line in z.read('24statetypepu.txt').decode().splitlines():
             if line[:3] == s['fips'] + '3':
                 kind, v = line[4], float(line[8:20]) / 1e3
-                spent += v if kind in 'EFGIJ' else 0
+                spent += v if kind in 'EFGIJ' and line[5:7] != '90' else 0  # 90: town liquor stores
                 aid += v if kind == 'C' else 0
                 grants += v if kind == 'B' else 0
     sent = sum(i[3][-1] for t in s['topics'] for i in t['items'] if i[2] == 'to-local')
@@ -88,10 +92,11 @@ budget['place'] = {'years': years, 'federal': federal, 'unassigned': each(left, 
                 'kinds': {k: each([sum(x) for x in zip(*[i[3] for i in t['items'] if i[2] == k])], s['people'])
                           for k in dict.fromkeys(i[2] for i in t['items'])}} for t in s['topics']],
     'grants': each(s['sources']['federal-grants'], s['people']), 'loose': each(s['federal_other'], s['people']),
-    'local': local(s),
+    'local': local(s), 'liquor': each(s['liquor'], s['people']),
     'trust': each([sum(x) for x in zip(*s['trust'].values())], s['people']),
     'sources': [[k, v[-1]] for k, v in s['sources'].items()]} for s in states]}
 json.dump(budget, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
 for y in (0, 9, -1):
     print(years[y], 'federal per person', sum(f['v'][y] for f in federal), 'unassigned', budget['place']['unassigned'][y],
-          *[(s['name'], sum(t['v'][y] for t in s['topics']), 'grants', s['grants'][y]) for s in budget['place']['states']])
+          len(states), 'states, from', *[f(((sum(t['v'][y] for t in s['topics']), s['name']) for s in budget['place']['states']
+                                  if years[y] not in s['skip'])) for f in (min, max)])
