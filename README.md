@@ -29,7 +29,7 @@ It is inspired by the idea behind the *Death and Taxes* poster by Jess Bachman, 
 - **Definition:** tax rates on reported income beside rates on all gains, sold or not.
 - **Wealth:** homes, stocks, retirement and debt since 1989, by wealth, by race and ethnicity, and for couples, single women and single men.
 
-- **Place:** Massachusetts state spending beside federal spending, per person, from 2012 to 2024, with the part paid by federal grants marked.
+- **Place:** Massachusetts state spending beside federal spending, per person, from 2012 to 2024, with the part paid by federal grants marked and an approximate combined total that counts those grants once.
 
 Scale, time and compare work as tools across the lenses: zoom in, play the years, or compare any two where the data allows.
 

@@ -15,11 +15,11 @@ The number is the state's two-digit FIPS code, so the same command works for oth
 
 ## Gaps to know about
 
-- **It is the state government only.** Cities, towns and counties are not included, except as money the state sends them.
+- **It is the state government only.** Cities, towns and counties are not included, except as money the state sends them. `build_place.py` estimates what they spent from their own money in 2024 from `24statetypepu.zip`, as a range, because the state ($14.9 billion) and the local governments ($12.2 billion) report different amounts of state aid. The local side is a survey estimate.
 - **It stops at fiscal 2024.** The federal side runs to the 2027 request.
 - **It shows purposes, not programs.** From 2022, health coverage and cash help are reported as one "welfare" amount, so MassHealth cannot be separated from the rest.
 - **Federal grants are matched to purposes approximately.** Some grants ($2.1 billion in 2024) are not tied to any purpose and are kept in `federal_other`.
-- **Federal grants are already in the federal circles.** Adding state and federal totals together would count them twice.
+- **Federal grants are already in the federal circles.** Adding state and federal totals together would count them twice, so the lens takes grants out of the state side before it adds the two.
 - **Pensions and unemployment benefits are kept apart** in `trust`, because the Census Bureau stopped counting them in total spending from 2022.
 - **State spending is money spent. The federal Spending lens shows money agencies were allowed to commit.** The Place lens uses federal outlays, so both sides show money spent.
 - **2014 is left out of the lens.** That year's file records about $6.6 billion, mostly school aid, under financial administration, so its topics do not compare with other years.

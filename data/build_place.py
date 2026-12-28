@@ -5,7 +5,7 @@
 Run it after build_data.py and build_state.py. Federal amounts are net outlays, so both sides show money
 actually spent. Dollars per person are in 2027 dollars.
 """
-import csv, glob, json, os, sys
+import csv, glob, json, os, sys, zipfile
 import pandas as pd
 
 outlays, folder, out = sys.argv[1:4]
@@ -52,6 +52,24 @@ def each(values, pop):
     return [round(v * 1e6 / p / price[y]) for v, p, y in zip(values, pop, years)]
 
 
+def local(s):
+    """What cities, towns and counties spent in 2024 from their own money, as a low and a high estimate.
+
+    State aid is taken out because it is already in the state's spending, and direct federal grants because they are
+    already in federal spending. The state and the local governments report different amounts of aid, hence two figures.
+    """
+    spent = aid = grants = 0
+    with zipfile.ZipFile(os.path.join(folder, '24statetypepu.zip')) as z:
+        for line in z.read('24statetypepu.txt').decode().splitlines():
+            if line[:3] == s['fips'] + '3':
+                kind, v = line[4], float(line[8:20]) / 1e3
+                spent += v if kind in 'EFGIJ' else 0
+                aid += v if kind == 'C' else 0
+                grants += v if kind == 'B' else 0
+    sent = sum(i[3][-1] for t in s['topics'] for i in t['items'] if i[2] == 'to-local')
+    return sorted(round((spent - grants - a) * 1e6 / s['people'][-1] / price[2024]) for a in (aid, sent))
+
+
 us = [people[y] for y in years]
 used, federal = pd.Series(False, index=d.index), []
 for id_, name, codes in FEDERAL:
@@ -70,6 +88,7 @@ budget['place'] = {'years': years, 'federal': federal, 'unassigned': each(left, 
                 'kinds': {k: each([sum(x) for x in zip(*[i[3] for i in t['items'] if i[2] == k])], s['people'])
                           for k in dict.fromkeys(i[2] for i in t['items'])}} for t in s['topics']],
     'grants': each(s['sources']['federal-grants'], s['people']), 'loose': each(s['federal_other'], s['people']),
+    'local': local(s),
     'trust': each([sum(x) for x in zip(*s['trust'].values())], s['people']),
     'sources': [[k, v[-1]] for k, v in s['sources'].items()]} for s in states]}
 json.dump(budget, open(out, 'w'), ensure_ascii=False, separators=(',', ':'))
