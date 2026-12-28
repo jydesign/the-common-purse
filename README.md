@@ -79,7 +79,7 @@ The Whole and States lenses and the tax breaks are added last, because `build_da
     python3 data/build_place.py data/BUDGET-2027-DB-2.xlsx data/states budget.json
     python3 data/build_tax_breaks.py data/BUDGET-2027-PER-4-6.pdf data/BUDGET-2027-DB-1.xlsx data/tax-breaks/history.csv budget.json
 
-[data/tax-breaks/README.md](data/tax-breaks/README.md) covers the earlier years of tax breaks, and the one year that is missing.
+[data/tax-breaks/README.md](data/tax-breaks/README.md) covers the earlier years of tax breaks.
 
 [data/states/README.md](data/states/README.md) covers the state data and its gaps.
 
@@ -94,7 +94,7 @@ The Whole and States lenses and the tax breaks are added last, because `build_da
 | Women and men, debt detail, typical households | Federal Reserve, [Survey of Consumer Finances](https://www.federalreserve.gov/econres/scfindex.htm) |
 | State spending, grants and revenue | Census Bureau, [Annual Survey of State Government Finances](https://www.census.gov/programs-surveys/state.html), and its population estimates |
 | Local spending, 2024 | Census Bureau, [Annual Survey of State and Local Government Finances](https://www.census.gov/programs-surveys/gov-finances.html) |
-| Tax breaks by purpose, 1996 to 2025 | Treasury estimates printed in the 1998 to 2025 budgets, and for 2025 the 2027 budget's [Analytical Perspectives, Table 10-1](https://www.govinfo.gov/content/pkg/BUDGET-2027-PER/pdf/BUDGET-2027-PER-4-6.pdf) |
+| Tax breaks by purpose, 1996 to 2025 | Treasury estimates printed in the 1998 to 2025 budgets, the [Treasury's own tables](https://home.treasury.gov/policy-issues/tax-policy/tax-expenditures) for 2024, and for 2025 the 2027 budget's [Analytical Perspectives, Table 10-1](https://www.govinfo.gov/content/pkg/BUDGET-2027-PER/pdf/BUDGET-2027-PER-4-6.pdf) |
 | Overall size of tax breaks | Joint Committee on Taxation, as [reported by the Committee for a Responsible Federal Budget](https://www.crfb.org/blogs/jct-projects-tax-expenditures-will-be-23t-2026) |
 | Tax on reported income and on all gains | Fox and Liscow, [How Much Do Unrealized Gains and Borrowing Reduce the Income Taxes of the Rich?](https://conference.nber.org/conf_papers/f211138/f211138.pdf), draft of October 14, 2024, Table 1. A January 2025 draft is titled "The Role of Unrealized Gains and Borrowing in the Taxation of the Rich". |
 

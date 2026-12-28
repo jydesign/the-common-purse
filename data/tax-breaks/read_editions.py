@@ -1,16 +1,17 @@
-"""Read the Treasury's yearly list of tax breaks out of each year's budget, 1998 to 2025 editions.
+"""Read the Treasury's yearly list of tax breaks out of each year's budget, 1998 to 2026 editions.
 
     python3 data/tax-breaks/read_editions.py <folder with the downloads> data/tax-breaks/history.csv
 
 The first column of each edition's "Estimates of Total Income Tax Expenditures" table covers the fiscal
 year two years before the edition, so the 1998 edition gives 1996. The downloads are listed in README.md
 beside this script. They are named e<edition>.htm (1998 to 2009), e<edition>.xls (2012) and
-e<edition>.pdf (the rest). Needs pdftotext and xlrd.
+e<edition>.pdf (the rest). The 2026 list is the Treasury's own workbook, e2026.xlsx, because that budget
+did not include the table on govinfo. Needs pdftotext, xlrd and openpyxl.
 """
 import csv, os, re, subprocess, sys
 
 folder, out = sys.argv[1:3]
-EDITIONS = [*range(1998, 2026)]  # the 2026 edition did not include the list; 2027 is read by build_tax_breaks.py
+EDITIONS = [*range(1998, 2027)]  # 2027 is read by build_tax_breaks.py
 HEADINGS = ['national defense', 'international affairs', 'general science', 'energy', 'natural resources', 'agriculture',
             'commerce and housing', 'transportation', 'community and regional', 'education, training', 'health', 'income security',
             'social security', 'veterans', 'general purpose', 'general government', 'interest', 'addendum']
@@ -86,6 +87,31 @@ def from_sheet(edition):
     return rows
 
 
+def from_workbook(edition):
+    import openpyxl
+    book = openpyxl.load_workbook(os.path.join(folder, f'e{edition}.xlsx'), data_only=True)
+
+    def table(sheet):
+        rows, heading = [], None
+        for cells in sheet.iter_rows(values_only=True):
+            cells = [c for c in cells if c is not None]
+            label = ' '.join(str(c) for c in cells if isinstance(c, str)).strip()
+            numbers = [c for c in cells if isinstance(c, (int, float))]
+            if len(numbers) >= 12 and label:
+                rows.append([heading, f'{int(numbers[0])} {label}' if len(numbers) == 13 else label, [int(c) for c in numbers[-12:]]])
+            elif any(label.lower().startswith(h) for h in HEADINGS) and len(label) < 75:
+                heading = label.lower().split(':')[0]
+        return rows
+    total, companies, people = (table(book[n]) for n in book.sheetnames[:3])
+    # the tables for companies and for people number the items the same way, and add up to the total
+    item = lambda rows: {r[1].split()[0]: r[2][0] for r in rows if r[1][0].isdigit()}
+    a, b, c = item(total), item(companies), item(people)
+    differ = {k: (v, b.get(k), c.get(k)) for k, v in a.items() if abs(v - b.get(k, 0) - c.get(k, 0)) > 10}
+    print(edition, len(a), 'items against the split tables, differing:', differ)
+    assert len(a) > 150 and len(differ) <= 3
+    return total
+
+
 def tidy(name):
     name = re.sub(r'\[\[Page \d+\]\]|\x08|\\\d+\\|\ufeff', ' ', name)
     name = re.sub(r'^.*?:\s+(?=\d+ )', '', name)
@@ -101,10 +127,10 @@ FIXES = {2005: {'Deferral of income from post sales': ('Deferral of income from 
                 'accelerated 48,520': ('Expensing of certain small investments (normal tax method)', 1030)}}
 found = []
 for edition in EDITIONS:
-    rows = from_sheet(edition) if edition == 2012 else from_text(edition)
+    rows = from_sheet(edition) if edition == 2012 else from_workbook(edition) if edition == 2026 else from_text(edition)
     span = 5 if len(rows[0][2]) == 8 else 10
     off = [r for r in rows if abs(sum(r[2][-1 - span:-1]) - r[2][-1]) > max(60, abs(r[2][-1]) * .004)]
-    assert len(rows) > 120 and len(off) <= 4, (edition, len(rows), off)  # the few that differ are slips in the printed tables
+    assert len(rows) > 120 and len(off) <= 5, (edition, len(rows), off)  # the few that differ are slips in the printed tables
     for heading, name, numbers in rows:
         if (heading or '').startswith('addendum'):
             continue

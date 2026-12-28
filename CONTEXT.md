@@ -37,7 +37,7 @@ The rules it tries to keep:
 14. Tax breaks beside spending, for 2025, as a switch inside Spending.
 15. A home page with one tile per question, because a newcomer had no obvious place to start among eight lenses.
 16. A Reset button in every lens, and separate full-height views for circles and details on phones, before going live.
-17. Tax breaks for every year from 1996 to 2025 except 2024, with a timeline.
+17. Tax breaks for every year from 1996 to 2025, with a timeline.
 
 ## Design decisions
 
@@ -86,7 +86,7 @@ The rules it tries to keep:
 - Who pays: dollars are published averages times households times shares, moved from 2023 to 2027 dollars with the GDP price index. It covers income, payroll, company and excise taxes only, so it totals less than all revenue.
 - Defense and everything else counts only yearly-vote money. In 2027 another $396 billion for Defense sits outside it.
 - The whole purse is $10.52 trillion in 2024 dollars: 64% federal, 20% state, 16% local. States report sending $871 billion to local governments, which report receiving $744 billion. The states' figure is used. The other would add about 1%.
-- For 2025, tax breaks are the 175 items in Table 10-1. For 1996 to 2023 they come from the same table in each year's budget two years later (`data/tax-breaks`), and are matched to the 2025 wording in `build_tax_breaks.py`. 2024 has no list yet and shows a message. Old estimates are never redone, so jumps can come from the list, the law or the economy, and the panel explains the largest. The build script checks each row's sum and matches it to Table 10-2. Only income tax is counted. Credits that pay refunds appear on the paid side for the refund part (Table 10-4), so nothing is counted twice. Two items estimated below zero are left out.
+- For 2025, tax breaks are the 175 items in Table 10-1. For 1996 to 2024 they come from the same table in each year's budget two years later (`data/tax-breaks`), and are matched to the 2025 wording in `build_tax_breaks.py`. 2024 comes from the Treasury's own workbook. A year with no list would show a message. Old estimates are never redone, so jumps can come from the list, the law or the economy, and the panel explains the largest. The build script checks each row's sum and matches it to Table 10-2. Only income tax is counted. Credits that pay refunds appear on the paid side for the refund part (Table 10-4), so nothing is counted twice. Two items estimated below zero are left out.
 - Renamed or merged accounts can look new or gone. Military detail is thin before 1984.
 
 ## Ideas
@@ -94,5 +94,4 @@ The rules it tries to keep:
 Work that is ready to pick up is tracked as [issues](https://github.com/jydesign/the-common-purse/issues). These are looser ideas that are not:
 
 - Next in line: "About the same size" as a short side-panel list, with no suggestion of a trade.
-- Tax breaks for 2024. The Treasury's own report should have the list, but it was not reachable when the others were read. Add its rows to `data/tax-breaks/history.csv` as fiscal year 2024 and rebuild.
 - Parked: personal tax view; moving money between buckets.
