@@ -28,7 +28,7 @@ The rules it tries to keep:
 5. The number of people behind each income group, since shares alone felt abstract.
 6. Income, taxes and what is left as one simple row, replacing shades and inner circles that confused people.
 7. What counts as income, to look at the claim that the very rich pay little tax.
-8. What wealth is made of, including debt, race and ethnicity, and gender.
+8. What households own and owe, and how that compares by wealth group, by race and ethnicity, and between single women and single men.
 9. Controls reordered so each row decides what the next one holds.
 10. Renamed The Common Purse, with the views reorganized as six lenses. It was called Federal budget in circles before.
 11. Place, a seventh lens, starting with Massachusetts beside the federal government.
