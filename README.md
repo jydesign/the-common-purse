@@ -83,6 +83,10 @@ The Whole and States lenses and the tax breaks are added last, because `build_da
 
 [data/states/README.md](data/states/README.md) covers the state data and its gaps.
 
+## Keep it current
+
+The data was last checked in December 2026. It needs a main update each spring, after the new federal budget comes out, and a smaller check each fall. [UPDATING.md](UPDATING.md) lists every source, what the map has now, when to expect more, and the steps.
+
 ## Sources
 
 | What | Source |

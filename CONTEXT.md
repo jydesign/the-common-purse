@@ -89,6 +89,10 @@ The rules it tries to keep:
 - For 2025, tax breaks are the 175 items in Table 10-1. For 1996 to 2024 they come from the same table in each year's budget two years later (`data/tax-breaks`), and are matched to the 2025 wording in `build_tax_breaks.py`. 2024 comes from the Treasury's own workbook. A year with no list would show a message. Old estimates are never redone, so jumps can come from the list, the law or the economy, and the panel explains the largest. The build script checks each row's sum and matches it to Table 10-2. Only income tax is counted. Credits that pay refunds appear on the paid side for the refund part (Table 10-4), so nothing is counted twice. Two items estimated below zero are left out.
 - Renamed or merged accounts can look new or gone. Military detail is thin before 1984.
 
+## Keeping it current
+
+Twice a year, in mid-April and mid-October. [UPDATING.md](UPDATING.md) has the sources, dates and steps.
+
 ## Ideas
 
 Work that is ready to pick up is tracked as [issues](https://github.com/jydesign/the-common-purse/issues). These are looser ideas that are not:
