@@ -2,7 +2,7 @@
 
 **Public money through different lenses.**
 
-An interactive map of United States federal money from 1976 to the President's 2027 request. Every circle's area is its dollars, so you can see what is small beside what is large. Each lens looks at that money from a different angle and asks one question.
+An interactive look at public money in the United States: the federal budget from 1976 to the President's 2027 request, and spending in all 50 states from 2012 to 2024. Every circle's area is its dollars, so you can see what is small beside what is large. Each lens looks at that money from a different angle and asks one question.
 
 | Lens | Question |
 |---|---|
