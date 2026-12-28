@@ -1,6 +1,6 @@
 # State data
 
-The data behind the Place and Whole lenses. `data/build_place.py` turns it into dollars per person for Place, adds up all three levels of government for Whole, and puts both in `budget.json`.
+The data behind the States and Whole lenses. `data/build_place.py` turns it into dollars per person for States, adds up all three levels of government for Whole, and puts both in `budget.json`.
 
 Each JSON file holds one state's government finances for 2012 to 2024, from the Census Bureau's [Annual Survey of State Government Finances](https://www.census.gov/programs-surveys/state.html). To rebuild all 50:
 
@@ -32,6 +32,6 @@ Other jumps were kept, because they could be real. Many are in 2021, when pandem
 - **Federal grants are matched to purposes approximately.** Some grants are not tied to any purpose and are kept in `federal_other`.
 - **Federal grants are already in the federal circles.** Adding state and federal totals together would count them twice, so the lens takes grants out of the state side before it adds the two.
 - **Pensions and unemployment benefits are kept apart** in `trust`, because the Census Bureau stopped counting them in total spending from 2022.
-- **State spending is money spent. The federal Spending lens shows money agencies were allowed to commit.** The Place lens uses federal outlays, so both sides show money spent.
+- **State spending is money spent. The federal Spending lens shows money agencies were allowed to commit.** The States lens uses federal outlays, so both sides show money spent.
 - **State-run liquor stores are kept apart** in `liquor`. 16 states recorded some in 2024, and they mostly buy stock and sell it again. The Census Bureau does not count them in general spending.
 - **Grants can exceed spending on a topic in some years,** mostly for housing. The lens caps the shaded part at the whole circle.

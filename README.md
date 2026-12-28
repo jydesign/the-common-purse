@@ -15,7 +15,7 @@ An interactive look at public money in the United States: the federal budget fro
 | **Wealth** | What do people own and owe? |
 | **Definition** (experimental) | What counts as income? |
 | **Whole** | How big is the whole purse? |
-| **Place** | How does my state compare? |
+| **States** | How does my state compare? |
 
 Every lens also says what it leaves out.
 
@@ -32,7 +32,7 @@ It is inspired by the idea behind the *Death and Taxes* poster by Jess Bachman, 
 - **Definition:** tax rates on reported income beside rates on all gains, sold or not.
 - **Wealth:** homes, stocks, retirement and debt since 1989, by wealth, by race and ethnicity, and for couples, single women and single men.
 - **Whole:** all federal, state and local spending for 2024 together, by government or by topic, with each dollar counted once.
-- **Place:** any of the 50 states beside the federal government, beside another state, or on its own, per person, from 2012 to 2024. The part paid by federal grants is marked. Beside the federal government it adds an approximate combined total that counts those grants once. Beside another state it shows the difference. Links such as `#ohio` and `#ohio-and-texas` open a comparison directly.
+- **States:** any of the 50 states beside the federal government, beside another state, or on its own, per person, from 2012 to 2024. The part paid by federal grants is marked. Beside the federal government it adds an approximate combined total that counts those grants once. Beside another state it shows the difference. Links such as `#ohio` and `#ohio-and-texas` open a comparison directly.
 
 Scale, time and compare work as tools across the lenses: zoom in, play the years, or compare any two where the data allows.
 
@@ -40,7 +40,7 @@ Scale, time and compare work as tools across the lenses: zoom in, play the years
 
 ![The Wealth lens: what each group owns per $100, by wealth group](screenshots/wealth.png)
 
-![The Place lens: Massachusetts and federal spending per person in 2024, side by side](screenshots/place.png)
+![The States lens: Massachusetts and federal spending per person in 2024, side by side](screenshots/place.png)
 
 ![The Whole lens: federal, state and local spending in 2024 as three circles](screenshots/whole.png)
 
@@ -62,7 +62,7 @@ You need Python with pandas and openpyxl.
 
     python3 data/build_survey.py that_folder data/income-and-wealth/scf-groups.json
 
-The Whole and Place lenses are added last, because `build_data.py` starts `budget.json` over:
+The Whole and States lenses are added last, because `build_data.py` starts `budget.json` over:
 
     python3 data/build_state.py data/states
     python3 data/build_place.py data/BUDGET-2027-DB-2.xlsx data/states budget.json
@@ -86,7 +86,7 @@ The Whole and Place lenses are added last, because `build_data.py` starts `budge
 
 - 2027 is the President's request, not law. 2026 is an estimate.
 - The Definition lens uses an October 2024 draft of one study. Its figures match that draft's Table 1, but a later draft may differ.
-- The same program can have two numbers. Spending shows what agencies were allowed to commit, before premiums and fees come off. Whole and Place show what was spent, after they come off.
+- The same program can have two numbers. Spending shows what agencies were allowed to commit, before premiums and fees come off. Whole and States show what was spent, after they come off.
 - The map shows proportions and changes. It does not show causes, and it does not argue for a policy.
 
 [CONTEXT.md](CONTEXT.md) covers the goal, the design decisions, how the numbers work, and ideas that are still open.

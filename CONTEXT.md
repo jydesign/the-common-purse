@@ -17,7 +17,7 @@ The rules it tries to keep:
 - A **lens** is a view with its own question. Scale, time and compare are tools that work through the lenses, not lenses themselves.
 - Every lens has a section called "What this lens leaves out". A lens can suggest a slant, so each one is open about its limits.
 - Wealth is background. It is what households own and owe, not public money, and the page says so.
-- State data is the seventh lens, Place: how does my state compare? Massachusetts came first, then all 50. Whole is the eighth: how big is the whole purse?
+- State data is the seventh lens, States: how does my state compare? Massachusetts came first, then all 50. Whole is the eighth: how big is the whole purse?
 
 ## How it grew
 
@@ -31,7 +31,7 @@ The rules it tries to keep:
 8. What households own and owe, and how that compares by wealth group, by race and ethnicity, and between single women and single men.
 9. Controls reordered so each row decides what the next one holds.
 10. Renamed The Common Purse, with the views reorganized as six lenses. It was called Federal budget in circles before.
-11. Place, a seventh lens, starting with Massachusetts beside the federal government.
+11. States (first called Place), a seventh lens, starting with Massachusetts beside the federal government.
 12. All 50 states, with a picker on each side, so two states can also sit side by side.
 13. The whole purse, all three levels of government together, after a review of what was still missing. The same review moved the opening year, moved Definition, and gave tax breaks a size.
 
@@ -48,6 +48,7 @@ The rules it tries to keep:
 - The page opens on 2025, the last finished year, because the first thing people see should be money that was really committed. The 2027 request has its own button by the timeline.
 - Definition sits beside Wealth under Households, not under Money in, because it rests on one study and ranks people by wealth.
 - Where two lenses use different numbers or rank people differently, the line under the question says so, not only the side panel.
+- Tax breaks are named near the top of the Spending panel, with a link to the full note. At the bottom of the panel alone, nobody found them.
 - Whole lens: federal, state and local spending in 2024, the only year with all three levels in the files. By government or by topic, at one scale. A dollar belongs to the government that raised or borrowed it, so grants stay in the federal circle (the paler part) and state aid stays with the states.
 - Spending and Source share one dollar scale. Source is revenue by source plus borrowing.
 - The People lens shows who pays: eight income groups, 1979 to 2023. One row, lowest to highest, in one color. A switch sizes the circles by income, taxes paid, or what is left after taxes and aid, all at one dollar scale. An earlier version used shades and an inner outline, which was hard to read. Wealth is a separate strip in the side panel because it ranks households differently.
@@ -55,7 +56,7 @@ The rules it tries to keep:
 - Each income group shows one dark dot per million adults and one pale dot per million children under its circle. Names are Lowest 20% up to Top 1%, replacing "fifths". Panels add households, children, people 65 or older, and the average household's income, aid, taxes and remainder. This view uses its own fixed dollar scale, shown in the corner key, so the grid stays still through the years.
 - Definition lens, experimental: federal income tax per $100 of reported income, or per $100 of all gains including unsold ones, by wealth group. Six pairs of figures from Fox and Liscow, Table 1 (2004 to 2022 averages), typed into index.html as LAB. They were checked against Table 1 of the October 2024 draft; a later draft may differ. No named people. The panel says what it cannot show and what data would make it accurate.
 - Wealth lens: homes, stocks and private businesses, retirement, everything else, and debt. Split by wealth, by race and ethnicity, or by couples, single women and single men. Shown per $100 owned, at true size for the average household, or as debt up close. Yearly from 1989 by wealth and race; every three years for women and men, debt detail and typical households, which come from the survey.
-- Place lens: one state's circles beside the federal ones, in matching topic colors, at one scale of dollars per person. The paler part of a state circle is federal grants, so the two sides do not simply add up. People will add them anyway, so the lens does it for them: state spending, less grants, plus the federal national average. It is called spending per person, never a tax bill, and the panel says what it misses. Federal amounts are net outlays here, and federal rent help is placed with housing.
+- States lens: one state's circles beside the federal ones, in matching topic colors, at one scale of dollars per person. The paler part of a state circle is federal grants, so the two sides do not simply add up. People will add them anyway, so the lens does it for them: state spending, less grants, plus the federal national average. It is called spending per person, never a tax bill, and the panel says what it misses. Federal amounts are net outlays here, and federal rent help is placed with housing.
 - The logo is drawn to scale, like everything else. The large circle is all state spending in 2024, its paler part is the 33.5% covered by federal grants, and the dot is transportation, 7% of the same spending. It avoids drawing a purse, coin or lens. Other concepts are kept in `design/logo-concepts/`.
 - Every state uses the same dollar scale, so switching states never changes what a circle's size means. Two states side by side share a larger scale than a state beside the federal government.
 - States divide work with their towns differently, so rankings of state spending alone can mislead. The panel says so, and state comparisons also give a rough 2024 range that includes what cities and towns spent.

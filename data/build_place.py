@@ -1,4 +1,4 @@
-"""Add the Place lens to budget.json: state and federal spending per person, by matching topics.
+"""Add the States lens (called place in the code) to budget.json: state and federal spending per person, by matching topics.
 
     python3 data/build_place.py data/BUDGET-2027-DB-2.xlsx data/states budget.json
 
