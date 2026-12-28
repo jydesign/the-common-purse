@@ -51,6 +51,7 @@ The rules it tries to keep:
 - Where two lenses use different numbers or rank people differently, the line under the question says so, not only the side panel.
 - Tax breaks are named near the top of the Spending panel, with a link to the full note. At the bottom of the panel alone, nobody found them.
 - With tax breaks: each topic is split in half, solid for paid out and paler for tax breaks, all at one dollar scale. It is a switch in Spending, not a ninth lens. There is no overall total or hub, because the Treasury gives none: the breaks affect each other.
+- Tax breaks by purpose belong to Spending; who gets them belongs to People, and the two views link to each other. Taxes in People are already after tax breaks, so a note explains that and no circle is added, which would count them twice.
 - In that view housing aid moves from Income support to Homes and rent, so homes do not look more lopsided than they are. Untaxed rent on an owner's own home is on the official list and is the largest item there, so the panel explains it.
 - Whole lens: federal, state and local spending in 2024, the only year with all three levels in the files. By government or by topic, at one scale. A dollar belongs to the government that raised or borrowed it, so grants stay in the federal circle (the paler part) and state aid stays with the states.
 - Spending and Source share one dollar scale. Source is revenue by source plus borrowing.

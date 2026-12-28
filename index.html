@@ -558,7 +558,7 @@ function bPanel(){const s=$('side'),st=s.scrollTop,f=[],T=bT(),y=data.breaks.yea
   else{const t=T.find(t=>t.id===bt),list=(a,g)=>{const n=a.slice(0,12),r=d3.sum(a.slice(12),g);return el('ul',{className:'keyed'},...n.map(x=>el('li',{},x[0],el('b',{},bm(bv(g(x)))))),r>0?el('li',{},`${a.length-12} smaller`,el('b',{},bm(bv(r)))):'')};
     f.push(el('div',{className:'crumb'},el('button',{onclick:()=>bOpen('')},'All topics')),el('h2',{},t.name),el('ul',{className:'keyed'},el('li',{},`Paid out, ${y}`,el('b',{},bm(t.p))),el('li',{},`Tax breaks, ${y}`,el('b',{},bm(t.l)))));if(BN[bt])f.push(P(BN[bt]));
     if(t.lost.length)f.push(H('Tax breaks'),list(t.lost,x=>x[1]));if(t.paid.length)f.push(H('Paid out'),list(t.paid,x=>x[2]))}
-  f.push(H('What this view leaves out'),P('Who gets the tax breaks. They are listed by purpose, not by person.'),P('Tax breaks that reduce payroll and other taxes. Only income taxes are counted.'),P('Whether ending one would bring in this much. People would change what they do, so it often would not.'),
+  f.push(H('What this view leaves out'),P('Who gets the tax breaks. They are listed by purpose, not by person. The People lens has a note on that.'),el('button',{className:'link',style:'display:block',onclick:()=>flow('who')},'See who pays, by income'),P('Tax breaks that reduce payroll and other taxes. Only income taxes are counted.'),P('Whether ending one would bring in this much. People would change what they do, so it often would not.'),
     el('details',{},el('summary',{},'What these numbers are'),P('Tax breaks are the Treasury\'s estimates, from the ',A('https://www.govinfo.gov/content/pkg/BUDGET-2027-PER/pdf/BUDGET-2027-PER-4-6.pdf','2027 budget, Table 10-1'),`, for ${y}. What counts as a tax break is partly a judgment: it is anything that differs from a standard income tax, and people disagree about that standard. Names here are shortened. Hover over or tap a circle inside a topic to see the official wording.`),
       P('Money paid out uses the same figures as the Spending circles. The one change is that housing aid is moved from Income support to Homes and rent.'),
       P('Some tax credits also pay refunds. Refunds are spending, so they are on the paid side and not counted again. A separate list from Congress\'s tax staff, which includes them, adds up to about $2.3 trillion for 2026. Two small items estimated below zero are left out.')));
@@ -714,6 +714,11 @@ function whoPanel(n){const f=[],y=yr(yi),g=n.g;
   const nm=['Income tax','Payroll tax','Company tax','Fuel and other excise taxes'],v=g.kinds.map(k=>k[gi()]);
   f.push(el('h3',{},'Which taxes, for the whole group'),el('ul',{className:'keyed'},...nm.map((a,i)=>el('li',{},a,el('b',{},v[i]<0?'−'+short(-v[i]):short(v[i]))))));
   if(v[0]<0)f.push(el('p',{className:'m'},'Income tax is below zero because refundable tax credits paid this group more than it owed.'));return f}
+// tax breaks are already inside these figures, so they get a note here and never a circle
+const whoBreaks=()=>[el('h3',{},'Tax breaks are already counted'),
+  el('p',{},'The taxes in this lens are what people paid after using their tax breaks. So the breaks already show up as lower taxes, and as more left over.'),
+  el('p',{},'In 2019, about half the benefit of the major income tax breaks for people went to the 20% with the highest incomes, and 9% went to the lowest 20%. Compared with income, they were worth more at the bottom: 16% of income for the lowest 20%, and 7% for the highest. That count includes refunds from tax credits, and leaves out breaks that go to companies. (',A('https://www.cbo.gov/publication/57413','Congressional Budget Office'),')'),
+  el('button',{className:'link',style:'display:block',onclick:()=>openBreaks()},'See what tax breaks are for')];
 const whoNotes=()=>[el('h3',{},'What this lens leaves out'),
   el('p',{},'Each year is a snapshot. People move between groups as they age, change jobs or retire, so this shows how concentrated income and taxes are, not whether people are stuck.'),
   el('p',{},'Experts disagree about the very richest. ',A('https://eml.berkeley.edu/~saez/BSYZ2025NBER.pdf','One study'),' puts the 400 richest at about 24% of their income in total taxes, against 30% for everyone. ',A('https://taxfoundation.org/blog/super-rich-pay-effective-tax-rates/','Another reading'),' finds higher rates for the wealthy. Much depends on what counts as income.'),
@@ -764,7 +769,7 @@ function panel(n,keep){if(labOn){labOn==='brk'?bPanel():labOn==='whole'?wPanel()
       if(u.length)f.push(el('h3',{},'Single accounts that grew most'),el('ul',{},...u.map(k=>row(k,m))));
       if(d.length)f.push(el('h3',{},'Single accounts that shrank most'),el('ul',{},...d.map(k=>row(k,m))));
       f.push(el('p',{className:'m'},'An account can show as new or gone because it was renamed or merged into another one.'))}}
-  if(n===root&&side==='who'){if(!playing)f.push(...wealth());f.push(...whoNotes())}
+  if(n===root&&side==='who'){f.push(...whoBreaks());if(!playing)f.push(...wealth());f.push(...whoNotes())}
   const nb=i=>i/(adj?j.deflator[yi]:1);
   if(n===root&&side!=='who')f.push(el('h3',{id:'leaves'},'What this lens leaves out'),...(side==='in'?['Who ends up paying. Part of a tax on a company or an import is passed on to workers, investors and shoppers.','State and local taxes, and tax breaks, which are money never collected.']:voteOn?['Most of the budget. Social Security, Medicare, most of Medicaid and interest on the debt are paid under standing law, so they are tiny here or missing.','It shows how much was approved, not how hard anyone argued over it.']:[TAXB,'State and local spending, and whether the money did any good.']).map(t=>el('p',{},...[t].flat())));
   if(n===root&&side==='in')f.push(el('details',{},el('summary',{},'What these numbers are'),

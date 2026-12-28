@@ -79,6 +79,7 @@ The Whole and States lenses and the tax breaks are added last, because `build_da
 |---|---|
 | Spending, receipts, borrowing, inflation | White House budget office, [Public Budget Database, 2027](https://www.govinfo.gov/app/details/BUDGET-2027-DB) and Historical Tables |
 | Income and taxes by income group | Congressional Budget Office, [The Distribution of Household Income, 2023](https://www.cbo.gov/publication/62761) |
+| Who benefits from tax breaks, 2019 | Congressional Budget Office, [The Distribution of Major Tax Expenditures in 2019](https://www.cbo.gov/publication/57413) |
 | Wealth and debt, yearly | Federal Reserve, [Distributional Financial Accounts](https://www.federalreserve.gov/releases/z1/dataviz/dfa) |
 | Women and men, debt detail, typical households | Federal Reserve, [Survey of Consumer Finances](https://www.federalreserve.gov/econres/scfindex.htm) |
 | State spending, grants and revenue | Census Bureau, [Annual Survey of State Government Finances](https://www.census.gov/programs-surveys/state.html), and its population estimates |
