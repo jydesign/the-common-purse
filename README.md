@@ -39,7 +39,7 @@ It is inspired by the idea behind the *Death and Taxes* poster by Jess Bachman, 
 - **Whole:** all federal, state and local spending for 2024 together, by government or by topic, with each dollar counted once.
 - **States:** any of the 50 states beside the federal government, beside another state, or on its own, per person, from 2012 to 2024. The part paid by federal grants is marked. Beside the federal government it adds an approximate combined total that counts those grants once. Beside another state it shows the difference. Links such as `#ohio` and `#ohio-and-texas` open a comparison directly.
 
-Scale, time and compare work as tools across the lenses: zoom in, play the years, or compare any two where the data allows. Once you change a view, a Reset button beside its question puts it back.
+Scale, time and compare work as tools across the lenses: zoom in, play the years, or compare any two where the data allows. Once you change a view, a Reset button beside its question puts it back. On phones, a switch at the bottom moves between the circles and the details.
 
 ![Spending with tax breaks: each topic as two halves, paid out on the left and tax breaks on the right](screenshots/tax-breaks.png)
 

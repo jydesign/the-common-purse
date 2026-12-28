@@ -36,6 +36,7 @@ The rules it tries to keep:
 13. The whole purse, all three levels of government together, after a review of what was still missing. The same review moved the opening year, moved Definition, and gave tax breaks a size.
 14. Tax breaks beside spending, for 2025, as a switch inside Spending.
 15. A home page with one tile per question, because a newcomer had no obvious place to start among eight lenses.
+16. A Reset button in every lens, and separate full-height views for circles and details on phones, before going live.
 
 ## Design decisions
 
