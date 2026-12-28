@@ -1,3 +1,5 @@
+<img src="logo.svg" width="88" alt="">
+
 # The Common Purse
 
 **Public money through different lenses.**
