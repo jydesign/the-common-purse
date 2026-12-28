@@ -2,7 +2,7 @@
 
 # The Common Purse
 
-**Public money through different lenses.**
+**Public money through different lenses.** See it live at [jydesign.com/the-common-purse](https://jydesign.com/the-common-purse/).
 
 An interactive look at public money in the United States: the federal budget from 1976 to the President's 2027 request, and spending in all 50 states from 2012 to 2024. Every circle's area is its dollars, so you can see what is small beside what is large. Each lens looks at that money from a different angle and asks one question.
 
@@ -58,6 +58,10 @@ The page loads its data from a file beside it, so it needs a small local server:
     python3 -m http.server 8000
 
 Then open http://localhost:8000. There is no build step. It loads the d3 library and the Figtree font from the internet.
+
+## Host it
+
+Put `index.html` and `budget.json` together in a folder on any web server. Both are needed, and nothing has to be installed. The live site is a copy, so upload both files again after a change. Include `THIRD_PARTY.md` to keep the notices for the icons and libraries.
 
 ## Rebuild the data
 

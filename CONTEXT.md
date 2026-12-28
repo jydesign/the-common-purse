@@ -12,7 +12,7 @@ The rules it tries to keep:
 
 ## The name and the lenses
 
-"The Common Purse" is money that belongs to everyone. It leaves room for state data later, and does not take a side. The tagline, "Public money through different lenses", describes how the project works: the same dollars look different depending on where you stand.
+"The Common Purse" is money that belongs to everyone. It leaves room for state data, and does not take a side. The tagline, "Public money through different lenses", describes how the project works: the same dollars look different depending on where you stand.
 
 - A **lens** is a view with its own question. Scale, time and compare are tools that work through the lenses, not lenses themselves.
 - Every lens has a section called "What this lens leaves out". A lens can suggest a slant, so each one is open about its limits.
