@@ -37,6 +37,7 @@ The rules it tries to keep:
 14. Tax breaks beside spending, for 2025, as a switch inside Spending.
 15. A home page with one tile per question, because a newcomer had no obvious place to start among eight lenses.
 16. A Reset button in every lens, and separate full-height views for circles and details on phones, before going live.
+17. Tax breaks for every year from 1996 to 2025 except 2024, with a timeline.
 
 ## Design decisions
 
@@ -56,6 +57,7 @@ The rules it tries to keep:
 - Definition sits beside Wealth under Households, not under Money in, because it rests on one study and ranks people by wealth.
 - Where two lenses use different numbers or rank people differently, the line under the question says so, not only the side panel.
 - Tax breaks are named near the top of the Spending panel, with a link to the full note. At the bottom of the panel alone, nobody found them.
+- With tax breaks, over time: one dollar scale holds for every year, and each topic keeps the space its largest year needs, so nothing moves while it plays. Inside a topic, circles are packed again each year at that same scale.
 - With tax breaks: each topic is split in half, solid for paid out and paler for tax breaks, all at one dollar scale. It is a switch in Spending, not a ninth lens. There is no overall total or hub, because the Treasury gives none: the breaks affect each other.
 - Tax breaks by purpose belong to Spending; who gets them belongs to People, and the two views link to each other. Taxes in People are already after tax breaks, so a note explains that and no circle is added, which would count them twice.
 - In that view housing aid moves from Income support to Homes and rent, so homes do not look more lopsided than they are. Untaxed rent on an owner's own home is on the official list and is the largest item there, so the panel explains it.
@@ -84,7 +86,7 @@ The rules it tries to keep:
 - Who pays: dollars are published averages times households times shares, moved from 2023 to 2027 dollars with the GDP price index. It covers income, payroll, company and excise taxes only, so it totals less than all revenue.
 - Defense and everything else counts only yearly-vote money. In 2027 another $396 billion for Defense sits outside it.
 - The whole purse is $10.52 trillion in 2024 dollars: 64% federal, 20% state, 16% local. States report sending $871 billion to local governments, which report receiving $744 billion. The states' figure is used. The other would add about 1%.
-- Tax breaks are the 175 items in Table 10-1 for fiscal 2025. The build script checks each row's sum and matches it to Table 10-2. Only income tax is counted. Credits that pay refunds appear on the paid side for the refund part (Table 10-4), so nothing is counted twice. Two items estimated below zero are left out.
+- For 2025, tax breaks are the 175 items in Table 10-1. For 1996 to 2023 they come from the same table in each year's budget two years later (`data/tax-breaks`), and are matched to the 2025 wording in `build_tax_breaks.py`. 2024 has no list yet and shows a message. Old estimates are never redone, so jumps can come from the list, the law or the economy, and the panel explains the largest. The build script checks each row's sum and matches it to Table 10-2. Only income tax is counted. Credits that pay refunds appear on the paid side for the refund part (Table 10-4), so nothing is counted twice. Two items estimated below zero are left out.
 - Renamed or merged accounts can look new or gone. Military detail is thin before 1984.
 
 ## Ideas
@@ -92,5 +94,5 @@ The rules it tries to keep:
 Work that is ready to pick up is tracked as [issues](https://github.com/jydesign/the-common-purse/issues). These are looser ideas that are not:
 
 - Next in line: "About the same size" as a short side-panel list, with no suggestion of a trade.
-- Tax breaks for earlier years. The same chapter exists for each budget back to at least the 1998 edition, but the list and the tax law change, so each year needs matching by hand.
+- Tax breaks for 2024. The Treasury's own report should have the list, but it was not reachable when the others were read. Add its rows to `data/tax-breaks/history.csv` as fiscal year 2024 and rebuild.
 - Parked: personal tax view; moving money between buckets.
