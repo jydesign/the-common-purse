@@ -35,9 +35,12 @@ The rules it tries to keep:
 12. All 50 states, with a picker on each side, so two states can also sit side by side.
 13. The whole purse, all three levels of government together, after a review of what was still missing. The same review moved the opening year, moved Definition, and gave tax breaks a size.
 14. Tax breaks beside spending, for 2025, as a switch inside Spending.
+15. A home page with one tile per question, because a newcomer had no obvious place to start among eight lenses.
 
 ## Design decisions
 
+- Home leads with questions, not lens names, since "Source" or "Definition" means little to a newcomer. Each tile's picture is drawn from the data at its own scale. Tax breaks get a tile because they are hard to find inside Spending. The state picker opens a state directly. Money out comes before Money in, as in the top row: it is the question people are most likely to arrive with, though that has not been tested.
+- The bare address opens home, and `#spending` opens Spending. A link to any view skips home. The logo and the Back button both return to it. There is no guided tour, since the tiles do that job.
 - Federal first, states later. Grouping by purpose (18 topics) rather than department should make states easier to compare.
 - Circle area equals dollars, always at one scale. Small topics stay tiny and you zoom in, on purpose.
 - Two views: Grouped (open circles by double-clicking) and Every circle.

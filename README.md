@@ -19,6 +19,10 @@ An interactive look at public money in the United States: the federal budget fro
 
 Every lens also says what it leaves out.
 
+The home page has a tile for each question, plus one for tax breaks, and the logo always leads back to it.
+
+![The home page: one tile for each question, each with a small picture drawn to scale](screenshots/home.png)
+
 ![The Spending lens: the 2025 federal budget as circles, with Social Security, Medicare and Defense the largest](screenshots/spending.png)
 
 It is inspired by the idea behind the *Death and Taxes* poster by Jess Bachman, which drew the budget in proportion. This is an independent project with its own design, code and data work. It is not affiliated with the poster or its publisher.
