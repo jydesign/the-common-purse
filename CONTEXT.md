@@ -41,6 +41,7 @@ The rules it tries to keep:
 
 - Home leads with questions, not lens names, since "Source" or "Definition" means little to a newcomer. Each tile's picture is drawn from the data at its own scale. Tax breaks get a tile because they are hard to find inside Spending. The state picker opens a state directly. Money out comes before Money in, as in the top row: it is the question people are most likely to arrive with, though that has not been tested.
 - The bare address opens home, and `#spending` opens Spending. A link to any view skips home. The logo and the Back button both return to it. There is no guided tour, since the tiles do that job.
+- Reset sits beside the question in every lens and appears only when the view differs from how it opens. It clears the year, comparison, search, zoom, open circles and topic. In States it keeps the chosen states, since those are the question being asked. It is not on the home page, where every tile opens its view fresh instead.
 - Federal first, states later. Grouping by purpose (18 topics) rather than department should make states easier to compare.
 - Circle area equals dollars, always at one scale. Small topics stay tiny and you zoom in, on purpose.
 - Two views: Grouped (open circles by double-clicking) and Every circle.

@@ -39,7 +39,7 @@ It is inspired by the idea behind the *Death and Taxes* poster by Jess Bachman, 
 - **Whole:** all federal, state and local spending for 2024 together, by government or by topic, with each dollar counted once.
 - **States:** any of the 50 states beside the federal government, beside another state, or on its own, per person, from 2012 to 2024. The part paid by federal grants is marked. Beside the federal government it adds an approximate combined total that counts those grants once. Beside another state it shows the difference. Links such as `#ohio` and `#ohio-and-texas` open a comparison directly.
 
-Scale, time and compare work as tools across the lenses: zoom in, play the years, or compare any two where the data allows.
+Scale, time and compare work as tools across the lenses: zoom in, play the years, or compare any two where the data allows. Once you change a view, a Reset button beside its question puts it back.
 
 ![Spending with tax breaks: each topic as two halves, paid out on the left and tax breaks on the right](screenshots/tax-breaks.png)
 
@@ -61,7 +61,7 @@ Then open http://localhost:8000. There is no build step. It loads the d3 library
 
 ## Host it
 
-Put `index.html` and `budget.json` together in a folder on any web server. Both are needed, and nothing has to be installed. The live site is a copy, so upload both files again after a change. Include `THIRD_PARTY.md` to keep the notices for the icons and libraries.
+Put `index.html` and `budget.json` together in a folder on any web server. Both are needed, and nothing has to be installed. The live site is a copy, so upload both files again after a change. Include `LICENSE` and `THIRD_PARTY.md` to keep the license and the notices for the icons.
 
 ## Rebuild the data
 
@@ -105,5 +105,9 @@ The Whole and States lenses and the tax breaks are added last, because `build_da
 - The map shows proportions and changes. It does not show causes, and it does not argue for a policy.
 
 [CONTEXT.md](CONTEXT.md) covers the goal, the design decisions, how the numbers work, and ideas that are still open.
+
+## License
+
+The code, the written text and the logo are under the [MIT License](LICENSE). It does not cover the source data, which comes from the publishers listed under Sources, or the third-party parts listed in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 Built with [Claude Code](https://claude.com/claude-code). Icons are from [Lucide](https://lucide.dev); see [THIRD_PARTY.md](THIRD_PARTY.md).
