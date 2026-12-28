@@ -12,25 +12,26 @@ An interactive look at public money in the United States: the federal budget fro
 | **Yearly vote** | What does Congress decide each year? |
 | **Source** | Where does it come from? |
 | **People** | Who pays, and what's left? |
-| **Definition** (experimental) | What counts as income? |
 | **Wealth** | What do people own and owe? |
+| **Definition** (experimental) | What counts as income? |
+| **Whole** | How big is the whole purse? |
 | **Place** | How does my state compare? |
 
 Every lens also says what it leaves out.
 
-![The Spending lens: the 2027 federal budget as circles, with Social Security, Defense and Medicare the largest](screenshots/spending.png)
+![The Spending lens: the 2025 federal budget as circles, with Social Security, Medicare and Defense the largest](screenshots/spending.png)
 
 It is inspired by the idea behind the *Death and Taxes* poster by Jess Bachman, which drew the budget in proportion. This is an independent project with its own design, code and data work. It is not affiliated with the poster or its publisher.
 
 ## What you can do
 
-- **Spending:** 18 topics and about 1,000 accounts. Double-click a circle to open it, or show every circle at once.
+- **Spending:** 18 topics and about 1,000 accounts. Double-click a circle to open it, or show every circle at once. It opens on 2025, the last finished year, and a button by the timeline shows the President's 2027 request.
 - **Yearly vote:** only what Congress votes on each year, by topic or with Defense beside everything else.
 - **Source:** taxes, borrowing and other revenue, at the same dollar scale as spending.
 - **People:** income, federal taxes and what is left, for eight income groups since 1979.
 - **Definition:** tax rates on reported income beside rates on all gains, sold or not.
 - **Wealth:** homes, stocks, retirement and debt since 1989, by wealth, by race and ethnicity, and for couples, single women and single men.
-
+- **Whole:** all federal, state and local spending for 2024 together, by government or by topic, with each dollar counted once.
 - **Place:** any of the 50 states beside the federal government, beside another state, or on its own, per person, from 2012 to 2024. The part paid by federal grants is marked. Beside the federal government it adds an approximate combined total that counts those grants once. Beside another state it shows the difference. Links such as `#ohio` and `#ohio-and-texas` open a comparison directly.
 
 Scale, time and compare work as tools across the lenses: zoom in, play the years, or compare any two where the data allows.
@@ -40,6 +41,8 @@ Scale, time and compare work as tools across the lenses: zoom in, play the years
 ![The Wealth lens: what each group owns per $100, by wealth group](screenshots/wealth.png)
 
 ![The Place lens: Massachusetts and federal spending per person in 2024, side by side](screenshots/place.png)
+
+![The Whole lens: federal, state and local spending in 2024 as three circles](screenshots/whole.png)
 
 ## Run it
 
@@ -59,7 +62,7 @@ You need Python with pandas and openpyxl.
 
     python3 data/build_survey.py that_folder data/income-and-wealth/scf-groups.json
 
-The Place lens is added last, because `build_data.py` starts `budget.json` over:
+The Whole and Place lenses are added last, because `build_data.py` starts `budget.json` over:
 
     python3 data/build_state.py data/states
     python3 data/build_place.py data/BUDGET-2027-DB-2.xlsx data/states budget.json
@@ -75,12 +78,15 @@ The Place lens is added last, because `build_data.py` starts `budget.json` over:
 | Wealth and debt, yearly | Federal Reserve, [Distributional Financial Accounts](https://www.federalreserve.gov/releases/z1/dataviz/dfa) |
 | Women and men, debt detail, typical households | Federal Reserve, [Survey of Consumer Finances](https://www.federalreserve.gov/econres/scfindex.htm) |
 | State spending, grants and revenue | Census Bureau, [Annual Survey of State Government Finances](https://www.census.gov/programs-surveys/state.html), and its population estimates |
+| Local spending, 2024 | Census Bureau, [Annual Survey of State and Local Government Finances](https://www.census.gov/programs-surveys/gov-finances.html) |
+| Size of tax breaks | Joint Committee on Taxation, as [reported by the Committee for a Responsible Federal Budget](https://www.crfb.org/blogs/jct-projects-tax-expenditures-will-be-23t-2026) |
 | Tax on reported income and on all gains | Fox and Liscow, [How Much Do Unrealized Gains and Borrowing Reduce the Income Taxes of the Rich?](https://conference.nber.org/conf_papers/f211138/f211138.pdf), draft of October 14, 2024, Table 1. A January 2025 draft is titled "The Role of Unrealized Gains and Borrowing in the Taxation of the Rich". |
 
 ## Before relying on it
 
 - 2027 is the President's request, not law. 2026 is an estimate.
 - The Definition lens uses an October 2024 draft of one study. Its figures match that draft's Table 1, but a later draft may differ.
+- The same program can have two numbers. Spending shows what agencies were allowed to commit, before premiums and fees come off. Whole and Place show what was spent, after they come off.
 - The map shows proportions and changes. It does not show causes, and it does not argue for a policy.
 
 [CONTEXT.md](CONTEXT.md) covers the goal, the design decisions, how the numbers work, and ideas that are still open.

@@ -17,7 +17,7 @@ The rules it tries to keep:
 - A **lens** is a view with its own question. Scale, time and compare are tools that work through the lenses, not lenses themselves.
 - Every lens has a section called "What this lens leaves out". A lens can suggest a slant, so each one is open about its limits.
 - Wealth is background. It is what households own and owe, not public money, and the page says so.
-- State data is the seventh lens, Place: how does my state compare? Massachusetts came first, then all 50.
+- State data is the seventh lens, Place: how does my state compare? Massachusetts came first, then all 50. Whole is the eighth: how big is the whole purse?
 
 ## How it grew
 
@@ -33,6 +33,7 @@ The rules it tries to keep:
 10. Renamed The Common Purse, with the views reorganized as six lenses. It was called Federal budget in circles before.
 11. Place, a seventh lens, starting with Massachusetts beside the federal government.
 12. All 50 states, with a picker on each side, so two states can also sit side by side.
+13. The whole purse, all three levels of government together, after a review of what was still missing. The same review moved the opening year, moved Definition, and gave tax breaks a size.
 
 ## Design decisions
 
@@ -44,6 +45,10 @@ The rules it tries to keep:
 - The Yearly vote lens shows only what Congress votes on each year, close to the poster's main map.
 - Timeline from 1976 to 2027 with play. Compare with the year before, 10 years before, or a set year: blue grew, orange shrank, dashed outline is the earlier size.
 - Amounts are in 2027 dollars by default.
+- The page opens on 2025, the last finished year, because the first thing people see should be money that was really committed. The 2027 request has its own button by the timeline.
+- Definition sits beside Wealth under Households, not under Money in, because it rests on one study and ranks people by wealth.
+- Where two lenses use different numbers or rank people differently, the line under the question says so, not only the side panel.
+- Whole lens: federal, state and local spending in 2024, the only year with all three levels in the files. By government or by topic, at one scale. A dollar belongs to the government that raised or borrowed it, so grants stay in the federal circle (the paler part) and state aid stays with the states.
 - Spending and Source share one dollar scale. Source is revenue by source plus borrowing.
 - The People lens shows who pays: eight income groups, 1979 to 2023. One row, lowest to highest, in one color. A switch sizes the circles by income, taxes paid, or what is left after taxes and aid, all at one dollar scale. An earlier version used shades and an inner outline, which was hard to read. Wealth is a separate strip in the side panel because it ranks households differently.
 - Left means income plus aid minus federal taxes. Aid includes health coverage at its cost to the government, so it is not cash. State and local taxes are not subtracted.
@@ -67,6 +72,7 @@ The rules it tries to keep:
 - Money in adds up to actual spending ($8.09 trillion in 2027), so it does not equal the money out total. Borrowing is the yearly deficit; 1998 to 2001 had none.
 - Who pays: dollars are published averages times households times shares, moved from 2023 to 2027 dollars with the GDP price index. It covers income, payroll, company and excise taxes only, so it totals less than all revenue.
 - Defense and everything else counts only yearly-vote money. In 2027 another $396 billion for Defense sits outside it.
+- The whole purse is $10.52 trillion in 2024 dollars: 64% federal, 20% state, 16% local. States report sending $871 billion to local governments, which report receiving $744 billion. The states' figure is used. The other would add about 1%.
 - Renamed or merged accounts can look new or gone. Military detail is thin before 1984.
 
 ## Ideas

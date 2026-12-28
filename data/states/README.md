@@ -1,6 +1,6 @@
 # State data
 
-The data behind the Place lens. `data/build_place.py` turns it into dollars per person and adds it to `budget.json`.
+The data behind the Place and Whole lenses. `data/build_place.py` turns it into dollars per person for Place, adds up all three levels of government for Whole, and puts both in `budget.json`.
 
 Each JSON file holds one state's government finances for 2012 to 2024, from the Census Bureau's [Annual Survey of State Government Finances](https://www.census.gov/programs-surveys/state.html). To rebuild all 50:
 
