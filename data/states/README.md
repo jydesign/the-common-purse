@@ -1,6 +1,6 @@
 # State data
 
-First step toward a Place lens. Nothing here is used by the page yet.
+The data behind the Place lens. `data/build_place.py` turns it into dollars per person and adds it to `budget.json`.
 
 `massachusetts.json` holds Massachusetts state government finances for 2012 to 2024, from the Census Bureau's [Annual Survey of State Government Finances](https://www.census.gov/programs-surveys/state.html). To rebuild it:
 
@@ -21,5 +21,5 @@ The number is the state's two-digit FIPS code, so the same command works for oth
 - **Federal grants are matched to purposes approximately.** Some grants ($2.1 billion in 2024) are not tied to any purpose and are kept in `federal_other`.
 - **Federal grants are already in the federal circles.** Adding state and federal totals together would count them twice.
 - **Pensions and unemployment benefits are kept apart** in `trust`, because the Census Bureau stopped counting them in total spending from 2022.
-- **State spending is money spent. The federal Spending lens shows money agencies were allowed to commit.** Comparisons should use shares, or federal outlays.
-- **2014 is broken down differently** in health and welfare. The topic total is not affected.
+- **State spending is money spent. The federal Spending lens shows money agencies were allowed to commit.** The Place lens uses federal outlays, so both sides show money spent.
+- **2014 is left out of the lens.** That year's file records about $6.6 billion, mostly school aid, under financial administration, so its topics do not compare with other years.

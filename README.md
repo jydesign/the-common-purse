@@ -12,6 +12,7 @@ An interactive map of United States federal money from 1976 to the President's 2
 | **People** | Who pays, and what's left? |
 | **Definition** (experimental) | What counts as income? |
 | **Wealth** | What do people own and owe? |
+| **Place** (Massachusetts so far) | How does my state compare? |
 
 Every lens also says what it leaves out.
 
@@ -28,11 +29,15 @@ It is inspired by the idea behind the *Death and Taxes* poster by Jess Bachman, 
 - **Definition:** tax rates on reported income beside rates on all gains, sold or not.
 - **Wealth:** homes, stocks, retirement and debt since 1989, by wealth, by race and ethnicity, and for couples, single women and single men.
 
+- **Place:** Massachusetts state spending beside federal spending, per person, from 2012 to 2024, with the part paid by federal grants marked.
+
 Scale, time and compare work as tools across the lenses: zoom in, play the years, or compare any two where the data allows.
 
 ![The People lens: who paid federal taxes in 2023, by income group](screenshots/people.png)
 
 ![The Wealth lens: what each group owns per $100, by wealth group](screenshots/wealth.png)
+
+![The Place lens: Massachusetts and federal spending per person in 2024, side by side](screenshots/place.png)
 
 ## Run it
 
@@ -52,6 +57,13 @@ You need Python with pandas and openpyxl.
 
     python3 data/build_survey.py that_folder data/income-and-wealth/scf-groups.json
 
+The Place lens is added last, because `build_data.py` starts `budget.json` over:
+
+    python3 data/build_state.py data/states 25 data/states/massachusetts.json
+    python3 data/build_place.py data/BUDGET-2027-DB-2.xlsx data/states budget.json
+
+[data/states/README.md](data/states/README.md) covers the state data and its gaps.
+
 ## Sources
 
 | What | Source |
@@ -60,6 +72,7 @@ You need Python with pandas and openpyxl.
 | Income and taxes by income group | Congressional Budget Office, [The Distribution of Household Income, 2023](https://www.cbo.gov/publication/62761) |
 | Wealth and debt, yearly | Federal Reserve, [Distributional Financial Accounts](https://www.federalreserve.gov/releases/z1/dataviz/dfa) |
 | Women and men, debt detail, typical households | Federal Reserve, [Survey of Consumer Finances](https://www.federalreserve.gov/econres/scfindex.htm) |
+| State spending, grants and revenue | Census Bureau, [Annual Survey of State Government Finances](https://www.census.gov/programs-surveys/state.html), and its population estimates |
 | Tax on reported income and on all gains | Fox and Liscow, [How Much Do Unrealized Gains and Borrowing Reduce the Income Taxes of the Rich?](https://conference.nber.org/conf_papers/f211138/f211138.pdf), draft of October 14, 2024, Table 1. A January 2025 draft is titled "The Role of Unrealized Gains and Borrowing in the Taxation of the Rich". |
 
 ## Before relying on it
