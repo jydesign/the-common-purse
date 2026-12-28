@@ -10,6 +10,15 @@ The rules it tries to keep:
 - **No invented narrative.** Show what the data shows, say what it cannot show, and leave the judgment to the viewer.
 - **Plain language.** Labels say "Lowest 20%", not "first quintile".
 
+## The name and the lenses
+
+"The Common Purse" is money that belongs to everyone. It leaves room for state data later, and does not take a side. The tagline, "Public money through different lenses", describes how the project works: the same dollars look different depending on where you stand.
+
+- A **lens** is a view with its own question. Scale, time and compare are tools that work through the lenses, not lenses themselves.
+- Every lens has a section called "What this lens leaves out". A lens can suggest a slant, so each one is open about its limits.
+- Wealth is background. It is what households own and owe, not public money, and the page says so.
+- State data would become a seventh lens, Place: how does my state compare?
+
 ## How it grew
 
 1. The 2027 request as circles, grouped or all at once, with topic tabs.
@@ -21,23 +30,24 @@ The rules it tries to keep:
 7. What counts as income, to look at the claim that the very rich pay little tax.
 8. What wealth is made of, including debt, race and ethnicity, and gender.
 9. Controls reordered so each row decides what the next one holds.
+10. Renamed The Common Purse, with the views reorganized as six lenses. It was called Federal budget in circles before.
 
 ## Design decisions
 
 - Federal first, states later. Grouping by purpose (18 topics) rather than department should make states easier to compare.
 - Circle area equals dollars, always at one scale. Small topics stay tiny and you zoom in, on purpose.
 - Two views: Grouped (open circles by double-clicking) and Every circle.
-- Controls read top to bottom: money out or in, then the view and its options, then the topic tabs that belong to that view.
+- Controls read top to bottom: the lens, then its question and options, then the topic tabs that belong to it.
 - Topic tabs zoom in and dim the rest. Solid colors mark families of topics. Icons are Lucide.
-- Yearly vote switch shows only what Congress votes on each year, close to the poster's main map.
+- The Yearly vote lens shows only what Congress votes on each year, close to the poster's main map.
 - Timeline from 1976 to 2027 with play. Compare with the year before, 10 years before, or a set year: blue grew, orange shrank, dashed outline is the earlier size.
 - Amounts are in 2027 dollars by default.
-- Money in / Money out switch at one shared dollar scale. Money in is revenue by source plus borrowing.
-- Money in can also be split by who pays: eight income groups, 1979 to 2023. One row, lowest to highest, in one color. A switch sizes the circles by income, taxes paid, or what is left after taxes and aid, all at one dollar scale. An earlier version used shades and an inner outline, which was hard to read. Wealth is a separate strip in the side panel because it ranks households differently.
+- Spending and Source share one dollar scale. Source is revenue by source plus borrowing.
+- The People lens shows who pays: eight income groups, 1979 to 2023. One row, lowest to highest, in one color. A switch sizes the circles by income, taxes paid, or what is left after taxes and aid, all at one dollar scale. An earlier version used shades and an inner outline, which was hard to read. Wealth is a separate strip in the side panel because it ranks households differently.
 - Left means income plus aid minus federal taxes. Aid includes health coverage at its cost to the government, so it is not cash. State and local taxes are not subtracted.
 - Each income group shows one dark dot per million adults and one pale dot per million children under its circle. Names are Lowest 20% up to Top 1%, replacing "fifths". Panels add households, children, people 65 or older, and the average household's income, aid, taxes and remainder. This view uses its own fixed dollar scale, shown in the corner key, so the grid stays still through the years.
-- Experimental view, What counts as income: federal income tax per $100 of reported income, or per $100 of all gains including unsold ones, by wealth group. Six pairs of figures from Fox and Liscow, Table 1 (2004 to 2022 averages), typed into index.html as LAB. They were read through a web reader, so check them against the paper before relying on them. No named people. The panel says what it cannot show and what data would make it accurate.
-- What wealth is made of: homes, stocks and private businesses, retirement, everything else, and debt. Split by wealth, by race and ethnicity, or by couples, single women and single men. Shown per $100 owned, at true size for the average household, or as debt up close. Yearly from 1989 by wealth and race; every three years for women and men, debt detail and typical households, which come from the survey.
+- Definition lens, experimental: federal income tax per $100 of reported income, or per $100 of all gains including unsold ones, by wealth group. Six pairs of figures from Fox and Liscow, Table 1 (2004 to 2022 averages), typed into index.html as LAB. They were read through a web reader, so check them against the paper before relying on them. No named people. The panel says what it cannot show and what data would make it accurate.
+- Wealth lens: homes, stocks and private businesses, retirement, everything else, and debt. Split by wealth, by race and ethnicity, or by couples, single women and single men. Shown per $100 owned, at true size for the average household, or as debt up close. Yearly from 1989 by wealth and race; every three years for women and men, debt detail and typical households, which come from the survey.
 - Gender is shown for single people only, because wealth is recorded by household. Race is shown for wealth only, because the IRS does not collect race or ethnicity. Household debt and interest are never added to taxes, and are kept apart from federal borrowing.
 - No circle for a wealth tax, because any size would mean inventing a rate. The page says so and leaves the judgment to the viewer.
 - Yearly vote can be arranged as Defense beside everything else, with two lines on the timeline. The page says "equals" and "share", never "could pay for".
@@ -57,4 +67,4 @@ The rules it tries to keep:
 - Next in line: "About the same size" as a short side-panel list, with no suggestion of a trade.
 - Parked: personal tax view; moving money between buckets.
 - A short opening for first-time visitors: from the whole budget, to where the money comes from, to who pays.
-- Later: one state beside the federal view, then all 50, with federal grants separated out.
+- Later, as the Place lens: one state beside the federal view, then all 50, with federal grants separated out.
